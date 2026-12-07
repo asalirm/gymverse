@@ -15,7 +15,10 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   // Pages: network first so updates arrive, cached copy when the gym has no signal.
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put("index.html", c)); return r; }).catch(() => caches.match("index.html")));
+    // cache each page under its own address, so the frozen previous version (prev/) never replaces the current app
+    const isRoot = url.pathname === new URL("./", self.registration.scope).pathname || url.pathname.endsWith("/index.html") && !url.pathname.includes("/prev/");
+    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(isRoot ? "index.html" : req, c)); return r; })
+      .catch(() => (isRoot ? caches.match("index.html") : caches.match(req))));
     return;
   }
   // Fonts and app files: cache first, refresh in the background.
@@ -25,4 +28,12 @@ self.addEventListener("fetch", e => {
       return hit || net;
     }));
   }
+});
+
+// Tapping the rest-timer notification brings the app back.
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+    const c = list.find(w => !w.url.includes("/prev/")); return c ? c.focus() : self.clients.openWindow("./");
+  }));
 });

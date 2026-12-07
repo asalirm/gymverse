@@ -1,0 +1,2061 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1626">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icons/icon-192.png" type="image/png">
+<style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,sans-serif;background:#0E1626}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:50;background:#F29A38;color:#0E1626;font:600 13px system-ui,sans-serif;padding:8px 14px;text-align:center;direction:rtl">
+النسخة قبل الأساسي والثانوي (٨ نوفمبر) · نفس بياناتك · <a href="../" style="color:#0E1626;text-decoration:underline">ارجع للنسخة الحالية</a></div>
+<title>قوام</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* QAWAM design system. One dark theme only; every color comes from these tokens.
+   Layout: phone-first single column, sticky brand bar, fixed five-tab bottom navigation. */
+:root{
+  --background:#0E1626; --surface:#162236; --surface-elevated:#22314A;
+  --primary:#1B2D4A; --secondary:#8299BA;
+  --text-primary:#E9E2D6; --text-secondary:#9AA6B8; --border:#2C3B54;
+  --warning:#F29A38; --danger:#D94B3D;
+  /* derived (still from the tokens above) */
+  --secondary-soft:rgba(130,153,186,.16); --cream-soft:rgba(233,226,214,.08);
+  --warning-soft:rgba(242,154,56,.13); --danger-soft:rgba(217,75,61,.14);
+  --font:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --r:16px; --r-sm:11px;
+  /* aliases kept for older component code */
+  --bg:var(--background); --surface-2:var(--surface-elevated); --ink:var(--text-primary); --muted:var(--text-secondary); --line:var(--border);
+  --accent:var(--secondary); --accent-soft:var(--secondary-soft); --good:var(--secondary); --good-soft:var(--secondary-soft);
+  --warn:var(--warning); --warn-soft:var(--warning-soft); --bad:var(--danger); --plate:var(--secondary);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--background)}
+body{color:var(--text-primary);font-family:var(--font);font-size:15px;line-height:1.6;direction:rtl;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 calc(96px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--background)}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:700;letter-spacing:0}
+h2{font-size:22px} h3{font-size:16px}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.muted{color:var(--text-secondary)} .small{font-size:13px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.eyebrow{font-size:12px;color:var(--text-secondary);font-weight:600}
+
+/* brand bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--background);padding-block:12px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px;display:block}
+.brand h1{font-size:21px;font-weight:700;letter-spacing:.3px}
+.brand small{display:block;font-size:10px;letter-spacing:2.5px;color:var(--text-secondary);font-weight:600;line-height:1}
+.sync{font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--text-secondary)}
+.dot.on{background:var(--secondary)} .dot.local{background:var(--warning)}
+.back{background:none;border:0;color:var(--text-secondary);font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
+.back svg{width:18px;height:18px}
+
+/* bottom navigation */
+.nav{position:fixed;inset:auto 0 0 0;z-index:6;background:var(--surface);border-top:1px solid var(--border);
+  padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+.nav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav button{background:none;border:0;padding:9px 2px 11px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--text-secondary);font-weight:500}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current="page"]{color:var(--text-primary);font-weight:700}
+.nav button[aria-current="page"] .ni{background:var(--primary);border-radius:999px}
+.ni{display:grid;place-items:center;width:48px;height:28px}
+
+/* surfaces */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.card.stack,.stack{display:flex;flex-direction:column;gap:12px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec-h h3{font-size:16px}
+.sec-h a,.linkbtn{background:none;border:0;color:var(--secondary);font-weight:600;font-size:13px;padding:0}
+.note{border-radius:var(--r-sm);padding:10px 12px;font-size:14px;background:var(--surface-elevated);color:var(--text-primary)}
+.note.warn{background:var(--warning-soft);color:var(--warning)}
+.note.err{background:var(--danger-soft);color:var(--danger)}
+.empty{text-align:center;padding:26px 16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.empty h2{font-size:19px}
+.empty p{max-width:40ch;color:var(--text-secondary)}
+.skeleton{height:14px;border-radius:7px;background:var(--surface-elevated);opacity:.6}
+
+/* buttons */
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:var(--r-sm);padding:9px 14px;font-weight:600;font-size:14px;color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:var(--surface-elevated)}
+.btn.primary{background:var(--primary);border-color:var(--secondary)}
+.btn.primary:hover{background:#243A5C}
+.btn.cta{background:var(--text-primary);border-color:var(--text-primary);color:var(--background);font-weight:700}
+.btn.cta:hover{background:#f3eee5}
+.btn.big{width:100%;padding:14px;font-size:16px;border-radius:var(--r)}
+.btn.danger{color:var(--danger);border-color:var(--danger);background:transparent}
+.btn.danger.armed{background:var(--danger);color:var(--text-primary)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:18px;height:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);background:transparent;border-radius:999px;padding:6px 13px;font-weight:600;font-size:13.5px;color:var(--text-secondary)}
+.chip[aria-pressed="true"]{background:var(--text-primary);color:var(--background);border-color:var(--text-primary)}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.up{background:var(--secondary-soft);color:var(--secondary)}
+.pill.hold,.pill.new{background:var(--cream-soft);color:var(--text-secondary)}
+.pill.down{background:var(--warning-soft);color:var(--warning)}
+.pill.pr{background:transparent;border:1px solid var(--text-primary);color:var(--text-primary)}
+
+/* home */
+.greet h2{font-size:24px}
+.greet p{color:var(--text-secondary);font-size:13.5px}
+.week{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.wk-side{display:flex;flex-direction:column;gap:5px;min-width:0}
+.wk-side > b{font-size:14.5px;margin-bottom:2px}
+.wk-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--text-secondary);border-top:1px solid var(--border);padding-top:5px}
+.wk-row b{color:var(--text-primary);font-weight:600}
+.ring{width:92px;height:92px;position:relative;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:700;line-height:1.1;text-align:center}
+.ring b small{display:block;font-size:11px;color:var(--text-secondary);font-weight:500}
+.wstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.wd{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary);min-width:0}
+.wd i{width:100%;max-width:38px;aspect-ratio:1;border-radius:9px;border:1px solid var(--border);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--text-secondary)}
+.wd.plan i{border-color:var(--secondary);border-style:dashed}
+.wd.done i{background:var(--secondary);border-color:var(--secondary);color:var(--background);font-weight:700}
+.wd.today span{color:var(--text-primary);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--border);padding-top:12px}
+.kpi b{display:block;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi span{font-size:11.5px;color:var(--text-secondary)}
+.today-card{border-color:var(--secondary)}
+.today-card h2{font-size:28px}
+.exlist{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.exlist li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--border);font-size:14px}
+.exlist li:first-child{border-top:0}
+.exlist .k{min-width:26px;color:var(--secondary);font-weight:700;font-size:12.5px}
+.exlist .n{flex:1;min-width:0}
+.exlist .s{color:var(--text-secondary);font-size:12.5px;white-space:nowrap}
+.sched{display:flex;flex-direction:column}
+.sched-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--border);font-size:14px}
+.sched-row:first-child{border-top:0}
+.activebar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--primary);border:1px solid var(--secondary);border-radius:var(--r);padding:10px 14px}
+.activebar b{font-size:14px}
+
+/* exercise rows, thumbs, library */
+.thumb{flex:none;width:60px;height:60px;border-radius:12px;border:1px solid var(--border);background:var(--surface-elevated);position:relative;display:grid;place-items:center;padding:0;color:var(--text-secondary);overflow:visible}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:11px;display:block;filter:saturate(.75)}
+.thumb .cam{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;font-weight:600}
+.thumb .cam svg{width:20px;height:20px}
+.mark{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:12px;background:var(--text-primary);color:var(--background)}
+.thumb .mark{position:absolute;top:-7px;right:-7px;border:2px solid var(--surface)}
+.ex-name{font-weight:600;line-height:1.35;min-width:0;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:right}
+.ex-en{font-size:12px;color:var(--text-secondary);direction:ltr;text-align:right;unicode-bidi:plaintext}
+.ex-target{font-size:13px;color:var(--text-secondary)}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:0 12px}
+.search svg{width:18px;height:18px;color:var(--text-secondary);flex:none}
+.search input{flex:1;min-width:0;height:46px;border:0;background:transparent;outline:none;font-size:15px}
+.scrollx{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.scrollx::-webkit-scrollbar{display:none}
+.scrollx .chip{flex:none}
+.lib{display:flex;flex-direction:column;gap:10px}
+.lib-item{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px}
+.lib-item .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--text-secondary);margin-top:4px}
+.lib-item .meta b{color:var(--text-primary);font-weight:600}
+
+/* programs */
+.pday{border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+
+.ptpl{display:flex;flex-direction:column;gap:8px}
+.ptpl.current{border-color:var(--secondary)}
+
+/* superset groups (programs editor, workout) */
+.group{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.group.ss{border-inline-start:3px solid var(--secondary)}
+.group-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--surface-elevated);font-size:13px;font-weight:600}
+.ex{padding:14px;display:flex;flex-direction:column;gap:9px}
+.ex + .ex{border-top:1px dashed var(--border)}
+.ex-h{display:flex;align-items:flex-start;gap:12px}
+.sug{font-size:13.5px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;color:var(--text-secondary)}
+.last{font-size:13px;color:var(--text-secondary)}
+.demo{width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--surface-elevated);display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:0}
+.demo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75)}
+.demo.one{grid-template-columns:1fr}
+
+/* workout */
+.wbar{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wbar h2{font-size:24px}
+.clockbox{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.clock{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.progress-line{height:6px;border-radius:3px;background:var(--surface-elevated);overflow:hidden}
+.progress-line i{display:block;height:100%;background:var(--secondary);transition:width .3s}
+.wg-h{width:100%;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;text-align:right}
+.wg-h .n{flex:1;min-width:0;font-weight:600;font-size:14px}
+.wg-h.done{opacity:.7}
+.wg-h .idx{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface-elevated);font-weight:700;font-size:13px;flex:none}
+.wg-h.done .idx{background:var(--secondary);color:var(--background)}
+.current-tag{font-size:11.5px;font-weight:700;color:var(--secondary)}
+.sets{display:flex;flex-direction:column;gap:6px}
+.set,.set-head{display:grid;grid-template-columns:22px 64px 1fr 1fr 46px;gap:6px;align-items:center}
+.set-head{font-size:11.5px;color:var(--text-secondary);font-weight:600;text-align:center}
+.set .i{font-size:13px;color:var(--text-secondary);text-align:center;font-weight:600}
+.prev{height:46px;border-radius:var(--r-sm);background:var(--surface-elevated);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-variant-numeric:tabular-nums}
+.prev b{font-size:15px;font-weight:700}
+.prev small{font-size:11px;color:var(--text-secondary)}
+.prev.none{color:var(--text-secondary);font-size:11.5px}
+.field{position:relative}
+.field input{width:100%;height:46px;border:1px solid var(--border);background:var(--background);border-radius:var(--r-sm);padding:0 8px 0 30px;font-size:18px;font-weight:600;text-align:left;direction:ltr;font-variant-numeric:tabular-nums}
+.field input:focus{border-color:var(--secondary);outline:none}
+.field input::placeholder{color:var(--text-secondary);opacity:.6}
+.field span{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:11.5px;color:var(--text-secondary);pointer-events:none}
+.tick{height:46px;border-radius:var(--r-sm);border:1px solid var(--border);background:transparent;display:grid;place-items:center;color:var(--text-secondary)}
+.tick svg{width:20px;height:20px;opacity:.5}
+.set.done .tick{background:var(--secondary);border-color:var(--secondary);color:var(--background)}
+.set.done .tick svg{opacity:1}
+.set.done input{background:var(--secondary-soft);border-color:transparent}
+.cmp{grid-column:3 / -1;display:flex;align-items:center;gap:8px;font-size:12px;margin-top:-2px}
+.delta{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:1px 9px;font-weight:600;font-size:12px;white-space:nowrap}
+.delta.up{background:var(--secondary);color:var(--background)}
+.delta.same{background:var(--surface-elevated);color:var(--text-secondary)}
+.delta.down{background:var(--warning-soft);color:var(--warning)}
+.delta.fresh,.fire.fresh{animation:pop .4s ease-out}
+.fire{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;background:var(--secondary);color:var(--background);margin-top:4px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.rest{position:fixed;z-index:7;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(74px + env(safe-area-inset-bottom,0px));
+  max-width:616px;margin:0 auto;background:var(--surface-elevated);border:1px solid var(--secondary);color:var(--text-primary);border-radius:var(--r);padding:10px 14px;display:flex;align-items:center;gap:12px}
+.rest .t{font-size:26px;font-weight:700;min-width:72px;direction:ltr;font-variant-numeric:tabular-nums}
+.rest .lbl{flex:1;font-size:13px;line-height:1.3;color:var(--text-secondary)}
+.rest button{background:transparent;border:1px solid var(--border);color:inherit;border-radius:8px;padding:5px 10px;font-weight:600;font-size:13px}
+.rest.over{border-color:var(--text-primary)} .rest.over .lbl{color:var(--text-primary)}
+
+/* muscles, notes, technique */
+.mus{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12.5px;margin-top:3px}
+.mus i{display:inline-block;width:7px;height:7px;margin-inline-end:5px;vertical-align:1px;transform:rotate(45deg)}
+.mus-p{color:var(--text-primary);font-weight:600}.mus-p i{background:var(--secondary)}
+.mus-s{color:var(--text-secondary)}.mus-s i{border:1.5px solid var(--text-secondary)}
+.mus-sheet{display:flex;flex-direction:column;gap:8px}
+.mus-sheet .chips{margin-top:4px}
+.mchip{border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600}
+.mchip.p{background:var(--secondary-soft);color:var(--text-primary);border:1px solid var(--secondary)}
+.mchip.s{background:var(--surface-elevated);color:var(--text-secondary)}
+.exlinks{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.techbtn{background:none;border:0;padding:2px 0;color:var(--secondary);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:4px}
+.techbtn svg{width:15px;height:15px}
+.techbtn.subtle{color:var(--text-secondary);font-weight:500}
+.exnote{display:inline-flex;align-items:flex-start;gap:6px;background:var(--surface-elevated);color:var(--text-primary);border:1px solid var(--border);border-radius:10px;padding:5px 10px;font-size:13px;font-weight:500;text-align:right;margin-top:2px;line-height:1.4}
+.exnote svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--secondary)}
+.note-ed{display:flex;flex-direction:column;gap:6px}
+.note-ed textarea{width:100%;min-height:64px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--background);font-size:15px;resize:vertical}
+.note-ed textarea:focus{border-color:var(--secondary);outline:none}
+.tech{display:flex;flex-direction:column;gap:10px}
+.tech-sec ol,.tech-sec ul{margin:4px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:3px}
+.tech-sec.tips b{color:var(--secondary)}
+.tech-sec.avoid b{color:var(--warning)}
+.stock{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stock figure{margin:0;display:flex;flex-direction:column;gap:4px}
+.stock figcaption{font-size:12px;color:var(--text-secondary);text-align:center;font-weight:600}
+.viewer-img{width:100%;max-height:56vh;object-fit:contain;border-radius:12px;background:var(--surface-elevated);display:block;filter:saturate(.8)}
+.addphoto{height:110px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-elevated);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--text-secondary);font-weight:600}
+.addphoto svg{width:24px;height:24px}
+.factrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fact{background:var(--surface-elevated);border-radius:var(--r-sm);padding:8px 10px}
+.fact b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.fact span{font-size:11.5px;color:var(--text-secondary)}
+
+/* statistics */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px}
+.tile b{display:block;font-size:22px;font-weight:700;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.tile span{font-size:11.5px;color:var(--text-secondary)}
+.seg{display:inline-flex;background:var(--background);border:1px solid var(--border);border-radius:var(--r-sm);padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--text-secondary)}
+.seg button[aria-pressed="true"]{background:var(--surface-elevated);color:var(--text-primary)}
+select.inp{width:100%;height:44px;border:1px solid var(--border);background:var(--background);border-radius:var(--r-sm);padding:0 12px}
+.chart{width:100%;height:auto;display:block;direction:ltr}
+.chart text{font-size:11px;fill:var(--text-secondary);font-family:var(--font)}
+.chart .lbl-end,.chart .bv{fill:var(--text-primary);font-weight:600;font-size:11.5px}
+.hist{display:flex;flex-direction:column}
+.hist-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--border);font-size:14px;align-items:baseline;flex-wrap:wrap}
+.hist-row:first-child{border-top:0}
+.sess{border-top:1px solid var(--border)} .sess:first-child{border-top:0}
+.sess > button{width:100%;background:none;border:0;padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right}
+.sess-body{padding-bottom:12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.sess-body .ex-name{font-weight:500}
+.pr-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--border)}
+.pr-row:first-child{border-top:0}
+.pr-row .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:left}
+.pr-row .d{font-size:12px;color:var(--text-secondary)}
+.cal{display:flex;flex-direction:column;gap:10px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-wd{font-size:11.5px;color:var(--text-secondary);font-weight:600}
+.cal-d{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-size:13.5px;border:0;background:transparent;color:var(--text-primary);padding:0;min-width:0}
+.cal-d.on{background:var(--c);color:var(--ct,var(--background));font-weight:700}
+.cal-d.today{outline:1.5px solid var(--text-primary);outline-offset:-2px}
+.cal-d.sel{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--text-primary)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.cal-detail{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border);padding-top:10px;font-size:14px}
+.vrows{display:flex;flex-direction:column;gap:9px}
+.vrow{display:grid;grid-template-columns:88px 1fr 34px 54px;gap:8px;align-items:center;font-size:13px}
+.vname{font-weight:600;overflow-wrap:anywhere;line-height:1.25}
+.vtrack{position:relative;height:10px;border-radius:5px;background:var(--surface-elevated);overflow:hidden}
+.vzone{position:absolute;top:0;bottom:0;background:var(--secondary-soft);border-inline:1px dashed var(--secondary)}
+.vfill{position:absolute;inset-inline-start:0;top:2px;bottom:2px;border-radius:3px}
+.vfill.ok{background:var(--secondary)} .vfill.low{background:var(--text-secondary);opacity:.6} .vfill.high{background:var(--warning)}
+.vval{text-align:center;font-weight:700}
+.vrow .pill{justify-content:center}
+.body-form{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.body-form label,.form-grid label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--text-secondary);font-weight:600}
+.body-form input,.form-grid input,.form-grid select{height:42px;border:1px solid var(--border);background:var(--background);border-radius:10px;padding:0 10px;font-size:15px;min-width:0;width:100%}
+.body-form .btn{grid-column:1 / -1}
+.big{font-size:30px;font-weight:700}
+
+/* more / profile */
+.profile-h{display:flex;align-items:center;gap:14px}
+.avatar{width:54px;height:54px;border-radius:14px;background:var(--primary);border:1px solid var(--secondary);display:grid;place-items:center;font-size:22px;font-weight:700}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.form-grid .full{grid-column:1 / -1}
+.menu{display:flex;flex-direction:column}
+.menu button{display:flex;align-items:center;gap:12px;background:none;border:0;border-top:1px solid var(--border);padding:13px 2px;text-align:right;font-weight:600}
+.menu button:first-child{border-top:0}
+.menu button svg{width:20px;height:20px;color:var(--secondary);flex:none}
+.menu button span{flex:1}
+.menu button small{color:var(--text-secondary);font-weight:400}
+.gphotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.gphotos figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.gphotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--surface-elevated)}
+.gphotos input{height:36px;border:1px solid var(--border);border-radius:8px;padding:0 8px;background:var(--background);font-size:13px;min-width:0;width:100%}
+textarea.inp{width:100%;min-height:100px;border:1px solid var(--border);background:var(--background);border-radius:var(--r-sm);padding:10px;font-size:12px;direction:ltr}
+
+/* program editor */
+.day-ed{display:flex;flex-direction:column;gap:12px}
+.day-ed > .spread input{font-size:20px;font-weight:700;border:0;background:transparent;border-bottom:1px solid var(--border);padding:2px 0;min-width:0;flex:1}
+.ex-ed{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ex-ed + .ex-ed{border-top:1px dashed var(--border)}
+.ex-ed .nm{flex:1;min-width:0;height:40px;border:1px solid var(--border);background:var(--background);border-radius:var(--r-sm);padding:0 10px;direction:ltr;text-align:left}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nums label{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--text-secondary);font-weight:600}
+.nums input,.nums select{height:38px;border:1px solid var(--border);background:var(--background);border-radius:8px;padding:0 6px;text-align:center;font-size:15px;width:100%;min-width:0}
+.savebar{position:fixed;z-index:7;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(74px + env(safe-area-inset-bottom,0px));max-width:616px;margin:0 auto;
+  background:var(--surface-elevated);border:1px solid var(--secondary);border-radius:var(--r);padding:10px 12px;display:flex;align-items:center;gap:10px}
+.savebar span{flex:1;font-size:13.5px;font-weight:600}
+
+/* coach */
+.chat{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.7;font-size:15px;overflow-wrap:anywhere;min-width:0}
+.msg p{margin:0 0 6px}.msg p:last-child{margin-bottom:0}
+.msg ul,.msg ol{margin:4px 0 6px;padding-inline-start:20px}
+.msg.user{align-self:flex-start;background:var(--primary);border:1px solid var(--secondary);border-start-start-radius:5px}
+.msg.bot{align-self:flex-end;background:var(--surface);border:1px solid var(--border);border-start-end-radius:5px}
+.composer{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;gap:8px;align-items:flex-end;background:var(--background);padding-block:8px}
+.composer textarea{flex:1;min-width:0;min-height:48px;max-height:140px;border:1px solid var(--border);border-radius:14px;padding:12px 14px;background:var(--surface);resize:none;font-size:15px}
+.composer textarea:focus{border-color:var(--secondary);outline:none}
+.composer .btn{height:48px;border-radius:14px}
+.proposal{display:flex;flex-direction:column;gap:8px;border-color:var(--secondary)}
+.proposal ul{margin:4px 0 0;padding-inline-start:18px;font-size:13.5px}
+.dots::after{content:"…";animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* sheet, toast */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(4,8,16,.66);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);border-top:1px solid var(--border);width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:20px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px;max-height:88vh;overflow:auto}
+.sheet h2{font-size:21px}
+.toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));background:var(--text-primary);color:var(--background);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);text-align:center}
+@media (max-width:380px){ .tiles,.factrow{grid-template-columns:1fr 1fr} .nums{grid-template-columns:1fr 1fr} .ring{width:80px;height:80px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+</style>
+
+<div class="wrap" id="app">
+  <header class="top"><div class="brand"><h1>قوام</h1></div><div class="sync"><span class="dot"></span>جاري التحميل</div></header>
+  <div class="card empty"><h2>قوام</h2><p>نحمّل برنامجك…</p></div>
+</div>
+<div id="overlay"></div>
+<div id="toast" class="toast" hidden></div>
+<input type="file" id="photoIn" accept="image/*" hidden>
+<input type="file" id="gpIn" accept="image/*" multiple hidden>
+
+<script>
+(function(){
+"use strict";
+/* ---------- helpers ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const clone = o => JSON.parse(JSON.stringify(o));
+const r1 = n => Math.round(n * 10) / 10;
+const fmt = n => { const v = r1(n); return Number.isInteger(v) ? String(v) : v.toFixed(1); };
+const roundTo = (x, step) => { step = step > 0 ? step : 0.5; return Math.round(x / step) * step; };
+const e1rm = (w, r) => w > 0 && r > 0 ? w * (1 + r / 30) : 0;
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const dateFmt = (iso, opts) => { try { return new Date(iso).toLocaleDateString("ar-SA-u-nu-latn-ca-gregory", opts || { weekday: "short", day: "numeric", month: "short" }); } catch (e) { return iso.slice(0, 10); } };
+const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const rng = e => (e.min === e.max ? String(e.min) : e.min + "–" + e.max);
+const LETTERS = ["أ", "ب", "ج", "د", "هـ", "و", "ز", "ح"];
+const ICON = {
+  today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4M21 10v4M6 7v10M18 7v10M6 12h12"/></svg>',
+  prog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>',
+  plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+  cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  coach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z"/><path d="M12 5.5V19"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z"/></svg>',
+  lib: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 9V15M6 7V17M18 7V17M21 9V15M6 12H18"/></svg>',
+  prog2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 4H19V20H5Z"/><path d="M9 9H15M9 13H15M9 17H12"/></svg>',
+  stats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 20H20"/><path d="M7 16V11M12 16V6M17 16V9"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 12H5.01M12 12H12.01M19 12H19.01"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><path d="M9 6L15 12L9 18"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"><path d="M10.5 4L15.5 4L17 9.5L13 14L8 14L4 9.5Z"/><path d="M14.5 14.5L20 20"/></svg>',
+  tick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+
+/* ---------- template plan (loaded only when the viewer asks) ---------- */
+const E = (id, name, sets, min, max, inc) => ({ id, name, sets, min, max, inc });
+const TEMPLATE = { rest: 90, days: [
+  { id: "push", name: "صدر · أكتاف · تراي", groups: [
+    { id: "pu1", ex: [E("pu-incline", "Plate Loaded Incline Chest Press Machine", 3, 8, 10, 5), E("pu-reardelt", "Rear Delt Machine", 3, 10, 12, 5)] },
+    { id: "pu2", ex: [E("pu-ohp", "Selector Overhead Press Machine, Wide", 3, 8, 10, 5), E("pu-shrug", "Standing Dumbbell Shrugs", 3, 10, 12, 2)] },
+    { id: "pu3", ex: [E("pu-chest", "Selector Chest Press Machine", 3, 10, 12, 5), E("pu-pushdown", "Standing Cable Tricep Pushdown, Straight Bar", 3, 10, 12, 2.5)] },
+    { id: "pu4", ex: [E("pu-tripress", "Triceps Press Machine", 3, 10, 12, 5), E("pu-lateral", "Single Arm Cable Lateral Raise", 3, 10, 12, 2.5)] } ] },
+  { id: "pull", name: "ظهر · باي", groups: [
+    { id: "pl1", ex: [E("pl-pulldown", "Selector Lat Pulldown, Wide Grip", 3, 8, 10, 5), E("pl-cablecurl", "Standing Cable Bicep Curl, Straight Bar", 3, 10, 12, 2.5)] },
+    { id: "pl2", ex: [E("pl-cablerow", "Seated Cable Row, Close Grip (V-Bar)", 3, 8, 10, 5), E("pl-hammer", "Dumbbell Hammer Curl", 3, 10, 12, 2)] },
+    { id: "pl3", ex: [E("pl-machrow", "Plate Loaded Row Machine (Chest Supported)", 3, 8, 10, 5), E("pl-curlmach", "Selector Biceps Curl Machine", 3, 10, 12, 5)] },
+    { id: "pl4", ex: [E("pl-straightarm", "Cable Straight Arm Pulldown", 3, 10, 12, 2.5), E("pl-backext", "Back Extension", 3, 10, 12, 2.5)] } ] },
+  { id: "legs", name: "أرجل", groups: [
+    { id: "lg1", ex: [E("lg-press", "Plate Loaded Leg Press", 3, 8, 10, 10), E("lg-calf", "Standing Calf Raise Machine", 3, 12, 15, 5)] },
+    { id: "lg2", ex: [E("lg-hack", "Plate Loaded Hack Squat", 3, 8, 10, 5), E("lg-curl", "Selector Seated Leg Curl", 3, 10, 12, 5)] },
+    { id: "lg3", ex: [E("lg-rdl", "Dumbbell Romanian Deadlift", 3, 8, 10, 2), E("lg-ext", "Selector Leg Extension", 3, 10, 12, 5)] },
+    { id: "lg4", ex: [E("lg-thrust", "Hip Thrust Machine", 3, 10, 12, 5), E("lg-adduct", "Selector Hip Adduction", 3, 12, 15, 5)] } ] }
+] };
+// Kettlebell conditioning day: one circuit of 7 moves, 3 rounds, cardio required afterwards.
+const KB_DAY = { id: "kb", name: "كتل بيل · دائرة", cardioRequired: true, groups: [
+  { id: "kb1", ex: [E("kb-swing-ru", "Kettlebell Russian Swing", 3, 20, 20, 4), E("kb-lunge", "Kettlebell Goblet Lunge (each leg)", 3, 14, 14, 4),
+    E("kb-row", "Kettlebell Bent-Over Row", 3, 14, 14, 4), E("kb-press", "Kettlebell Goblet Press", 3, 12, 12, 4), E("kb-thruster", "Kettlebell Thruster", 3, 14, 14, 4),
+    E("kb-swing-us", "Kettlebell American Swing", 3, 20, 20, 4), E("kb-atw", "Kettlebell Around the World", 3, 12, 12, 4)] } ] };
+const isCircuit = g => g && g.ex.length > 2;
+
+/* ---------- state ---------- */
+const S = {
+  mode: "loading",  // loading | db | local
+  db: null, plan: null, sessions: [], ready: false, note: "",
+  view: "home", pickDay: null, wOpen: null, libQ: "", libG: "", progEdit: false, statRange: "week", prAll: false, active: lsGet("gv.active"),
+  draft: null, dirty: false, armed: null,
+  fresh: null, cardio: null, notes: {}, body: [], volWeek: 0, bodyMetric: "w", bodyForm: false, assets: null, photoMap: {}, photosLoaded: false, migrated: false, gymPhotos: [], gpBusy: null, calMonth: null, calDay: null, chat: [], coachBusy: false, coachLive: "", coachDraft: "", coachCtl: null, pending: null, sample: null, sampleState: "loading", techCache: {}, techBusy: null, progEx: null, progMetric: "top", openSess: null, rest: null, summary: null, photoView: null, exportText: ""
+};
+try {
+  const OLD = { today: "home", prog: "stats", plan: "programs" };
+  let v = (location.hash || "").slice(1) || lsGet("gv.view") || "home"; v = OLD[v] || v;
+  S.view = ["home", "library", "programs", "stats", "more", "coach", "workout"].includes(v) ? v : "home";
+} catch (e) {}
+
+/* ---------- storage ---------- */
+async function boot() {
+  render();
+  let db = null;
+  if (window.claude && typeof window.claude.use === "function") {
+    try { db = await window.claude.use("db"); } catch (e) { db = null; }
+  }
+  if (db) {
+    S.db = db; S.mode = "db"; subscribe();
+    window.claude.use("assets").then(a => { S.assets = a; maybeMigrate(); if (S.view === "more") softRender(); }).catch(() => {});
+    db.doc("state/active").get().then(sn => {
+      const d = sn.exists ? sn.data() : null;
+      if (d && d.a && d.a.day && (d.a.updatedAt || 0) > ((S.active && S.active.updatedAt) || 0)) { S.active = d.a; lsSet("gv.active", S.active); softRender(); }
+      else if (S.active && !d) pushActive();
+    }).catch(() => {});
+    db.doc("chat/main").get().then(sn => { if (sn.exists && Array.isArray(sn.data().msgs) && !S.chat.length) { S.chat = sn.data().msgs.slice(-40); if (S.view === "coach") render(); } }).catch(() => {});
+  } else {
+    S.mode = "local"; S.plan = lsGet("gv.plan"); S.sessions = lsGet("gv.sessions") || []; S.chat = lsGet("gv.chat") || []; S.notes = lsGet("gv.notes") || {}; S.body = lsGet("gv.body") || []; S.ready = true; render();
+  }
+  let smp = null;
+  if (window.claude && typeof window.claude.use === "function") { try { smp = await window.claude.use("sample"); } catch (e) { smp = null; } }
+  S.sample = smp; S.sampleState = smp ? "ready" : "none";
+  if (S.view === "coach") render();
+  if (S.photoView) renderOverlay();
+}
+function subscribe() {
+  let gotPlan = false, gotSess = false;
+  const timer = setTimeout(() => { if (!S.ready) { S.note = "ما قدرنا نوصل لبياناتك للحين. تأكد من الاتصال، والصفحة بتكمل التحميل لحالها."; render(); } }, 10000);
+  const settle = () => {
+    if (!(gotPlan && gotSess)) return;
+    clearTimeout(timer); S.ready = true; S.note = "";
+    if (!S.dirty && !(document.activeElement && document.activeElement.dataset && document.activeElement.dataset.pf)) S.draft = null;
+    softRender();
+  };
+  const onErr = () => { clearTimeout(timer); S.note = "انقطع الاتصال بالبيانات. افتح الصفحة من جديد بعد شوي."; S.ready = true; render(); };
+  S.db.doc("gym/plan").onSnapshot(snap => { S.plan = snap.exists ? snap.data() : null; gotPlan = true; settle(); }, onErr);
+  S.db.collection("photos").onSnapshot(qs => { const m = {}; qs.docs.forEach(d => { const v = d.data(); if (v && v.asset) m[d.id] = v.asset; }); S.photoMap = m; S.photosLoaded = true; maybeMigrate(); if (S.ready) softRender(); }, () => {});
+  S.db.collection("notes").onSnapshot(qs => { const m = {}; qs.docs.forEach(d => { const v = d.data(); if (v && v.text) m[d.id] = v.text; }); S.notes = m; if (S.ready) softRender(); }, () => {});
+  S.db.collection("body").onSnapshot(qs => { S.body = qs.docs.map(d => d.data()).filter(Boolean); if (S.ready) softRender(); }, () => {});
+  S.db.collection("tech").onSnapshot(qs => { qs.docs.forEach(d => { S.techCache[d.id] = d.data(); }); if (S.ready) softRender(); }, () => {});
+  S.db.collection("gymphotos").onSnapshot(qs => { S.gymPhotos = qs.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => (a.at < b.at ? -1 : 1)); if (S.ready && S.view === "more") softRender(); }, () => {});
+  S.db.collection("sessions").onSnapshot(qs => { S.sessions = qs.docs.map(d => d.data()).filter(Boolean); gotSess = true; settle(); }, onErr);
+}
+function writeErr(e) {
+  const code = e && e.code;
+  toast(code === "invalid_argument" ? "ما عندك صلاحية تعديل هالبيانات." : code === "quota_exceeded" ? "المساحة امتلت. احذف جلسات قديمة." : "ما انحفظ. تحقق من الاتصال وجرّب مرة ثانية.");
+}
+async function putPlan(p) {
+  p = clone(p); p.updatedAt = new Date().toISOString();
+  if (S.mode === "db") { await S.db.doc("gym/plan").set(p); S.plan = p; }
+  else { S.plan = p; lsSet("gv.plan", p); }
+}
+async function putSession(s) {
+  if (S.mode === "db") { await S.db.collection("sessions").doc(s.id).set(s); if (!S.sessions.some(x => x.id === s.id)) S.sessions = S.sessions.concat([s]); }
+  else { S.sessions = S.sessions.filter(x => x.id !== s.id).concat([s]); lsSet("gv.sessions", S.sessions); }
+}
+async function dropSession(id) {
+  if (S.mode === "db") await S.db.collection("sessions").doc(id).delete();
+  S.sessions = S.sessions.filter(x => x.id !== id);
+  if (S.mode === "local") lsSet("gv.sessions", S.sessions);
+}
+
+/* ---------- training logic ---------- */
+const sorted = () => S.sessions.slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+const allEx = p => (p ? p.days.flatMap(d => d.groups.flatMap(g => g.ex)) : []);
+function history(exId) {
+  const out = [];
+  for (const s of sorted()) for (const en of (s.entries || [])) if (en.exId === exId && en.sets && en.sets.length) out.push({ date: s.date, sets: en.sets, name: en.name });
+  return out;
+}
+function cmpSet(c, p) {
+  if (!p) return null;
+  const dw = r1(c.w - p.w);
+  if (dw > 0) return { k: "up", t: "↑ +" + fmt(dw) + " كغ" };
+  if (dw < 0) return e1rm(c.w, c.r) > e1rm(p.w, p.r) + 0.05 ? { k: "up", t: "↑ أقوى" } : { k: "down", t: "↓ " + fmt(-dw) + " كغ أقل" };
+  const dr = c.r - p.r;
+  if (dr > 0) return { k: "up", t: "↑ +" + dr + (dr === 1 ? " عدة" : " عدات") };
+  if (dr < 0) return { k: "down", t: "↓ " + (-dr) + (dr === -1 ? " عدة أقل" : " عدات أقل") };
+  return { k: "same", t: "= نفس آخر مرة" };
+}
+const rowVal = s => ({ w: parseFloat(s.w) || 0, r: parseInt(s.r, 10) || 0 });
+function exImproved(A, exId) {
+  const rows = A.log[exId] || [], pv = (A.prev && A.prev[exId]) || [];
+  return rows.some((s, i) => s.done && (cmpSet(rowVal(s), pv[i]) || {}).k === "up");
+}
+const setsText = sets => sets.map(s => fmt(s.w) + "×" + s.r).join("  ·  ");
+function suggest(ex) {
+  const h = history(ex.id);
+  if (!h.length) return { kind: "new", w: null, r: ex.min, text: "أول مرة: اختر وزن تقدر تكمل فيه " + ex.max + " عدات بأداء نظيف." };
+  const last = h[h.length - 1].sets.filter(s => s.r > 0);
+  if (!last.length) return { kind: "new", w: null, r: ex.min, text: "ما فيه جولات مسجلة آخر مرة." };
+  const topW = Math.max(...last.map(s => s.w));
+  const work = last.filter(s => s.w === topW);
+  const inc = ex.inc > 0 ? ex.inc : 2.5;
+  const allTop = work.length >= ex.sets && work.every(s => s.r >= ex.max);
+  const below = work.some(s => s.r < ex.min);
+  if (allTop) {
+    if (topW === 0) return { kind: "up", w: inc, r: ex.min, text: "كملت " + ex.max + " عدات بوزن جسمك. أضف " + fmt(inc) + " كغ." };
+    return { kind: "up", w: topW + inc, r: ex.min, text: "كملت " + ex.max + " عدات في كل الجولات. ارفع إلى " + fmt(topW + inc) + " كغ وابدأ من " + ex.min + " عدات." };
+  }
+  if (below) {
+    const prev = h.length > 1 ? h[h.length - 2].sets.filter(s => s.r > 0) : [];
+    const prevTop = prev.length ? Math.max(...prev.map(s => s.w)) : null;
+    const prevBelow = prevTop === topW && prev.filter(s => s.w === topW).some(s => s.r < ex.min);
+    if (prevBelow && topW > 0) {
+      const w = Math.max(0, roundTo(topW * 0.9, inc));
+      return { kind: "down", w, r: ex.max, text: "مرتين ما وصلت " + ex.min + " عدات بـ " + fmt(topW) + " كغ. خفف إلى " + fmt(w) + " كغ وارجع ابنِ." };
+    }
+    return { kind: "hold", w: topW, r: ex.min, text: "نفس الوزن " + fmt(topW) + " كغ. هدفك " + ex.min + " عدات على الأقل في كل جولة." };
+  }
+  const minR = Math.min(...work.map(s => s.r));
+  const goal = Math.min(minR + 1, ex.max);
+  return { kind: "hold", w: topW, r: goal, text: "نفس الوزن " + fmt(topW) + " كغ. زد عدة: هدفك " + goal + " عدات في كل جولة." };
+}
+const KIND = { up: "ارفع الوزن", hold: "ثبّت الوزن", down: "خفف", new: "جديد" };
+function nextDay() {
+  if (!S.plan || !S.plan.days.length) return null;
+  const days = S.plan.days, list = sorted();
+  for (let i = list.length - 1; i >= 0; i--) {
+    const idx = days.findIndex(d => d.id === list[i].dayId);
+    if (idx >= 0) return days[(idx + 1) % days.length];
+  }
+  return days[0];
+}
+function lastOfDay(dayId) { const l = sorted().filter(s => s.dayId === dayId); return l.length ? l[l.length - 1] : null; }
+
+/* ---------- machine photos (kept in this browser) ---------- */
+const photoGet = id => { if (S.photoMap && S.photoMap[id]) return "/_blob/" + S.photoMap[id]; try { return localStorage.getItem("gv.img." + id) || ""; } catch (e) { return ""; } };
+function photoSet(id, data) {
+  try { if (data) localStorage.setItem("gv.img." + id, data); else localStorage.removeItem("gv.img." + id); return true; }
+  catch (e) { toast("ما فيه مساحة كافية للصورة. احذف صور ما تحتاجها."); return false; }
+}
+function photoAll() { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("gv.img.") === 0) o[k.slice(7)] = localStorage.getItem(k); } } catch (e) {} return o; }
+const STOCK = new Set(["kb-swing-ru","kb-swing-us","kb-lunge","kb-row","kb-thruster","pu-incline","pu-lateral","pu-chest","pu-reardelt","pu-ohp","pu-shrug","pu-tripress","pu-pushdown","pl-pulldown","pl-cablecurl","pl-cablerow","pl-hammer","pl-machrow","pl-curlmach","pl-straightarm","pl-backext","lg-press","lg-calf","lg-hack","lg-curl","lg-rdl","lg-ext","lg-thrust","lg-adduct"]);
+const stockSrc = (id, n) => STOCK.has(id) ? "../img/" + id + "-" + n + ".jpg" : "";
+function thumb(ex, mark, asSpan) {
+  const src = photoGet(ex.id) || stockSrc(ex.id, 0), tag = asSpan ? "span" : "button";
+  return "<" + tag + ' class="thumb' + (src ? " has" : "") + '"' + (asSpan ? "" : ' data-act="photo" data-ex="' + esc(ex.id) + '" aria-label="' + (src ? "شرح التمرين" : "أضف صورة الجهاز") + '"') + ">" +
+    (src ? '<img src="' + src + '" alt="" loading="lazy">' : '<span class="cam">' + ICON.cam + "صورة</span>") + (mark !== "" && mark != null ? '<span class="mark">' + mark + "</span>" : "") + "</" + tag + ">";
+}
+const techBtn = ex => '<button class="techbtn" data-act="photo" data-ex="' + esc(ex.id) + '">' + ICON.book + "طريقة الأداء</button>";
+function exName(id) {
+  const pools = [S.draft, S.plan, S.active && { days: [S.active.day] }];
+  for (const p of pools) { if (!p) continue; const e = allEx(p).find(x => x.id === id); if (e) return e.name; }
+  return "";
+}
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const M = 560, k = Math.min(1, M / Math.max(im.naturalWidth, im.naturalHeight));
+      const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.72));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("bad image")); };
+    im.src = url;
+  });
+}
+let photoTarget = null;
+function pickPhoto(id) { photoTarget = id; const inp = document.getElementById("photoIn"); if (inp) inp.click(); }
+
+/* ---------- technique notes (Arabic) for the template exercises ---------- */
+const T = (steps, tips, avoid) => ({ steps, tips, avoid });
+const TECH = {
+  "kb-swing-ru": T(["قف والكتل بيل قدامك بشوي، وقدمك أعرض من الكتف.", "انحني من الورك وظهرك مستقيم، ومرّر الكتل بيل بين رجولك.", "ادفع وركك للأمام بقوة، وخل الكتل بيل يطلع لين مستوى الصدر.", "خله ينزل بين رجولك، وأنت ترجع وركك للخلف."], ["القوة من الورك والمؤخرة، مو من الذراع.", "شد بطنك ومؤخرتك فوق."], ["ثني الركبة كأنه سكوات.", "رفع الكتل بيل بالكتف."]),
+  "kb-swing-us": T(["نفس السوينق الروسي في البداية.", "ادفع وركك بقوة وكمّل الحركة لين يصير الكتل بيل فوق راسك وذراعك مفرودة.", "خله ينزل بتحكم بين رجولك."], ["شد بطنك فوق ولا تقوّس ظهرك.", "إذا كتفك يوجعك فوق راسك، وقّف عند مستوى العين."], ["تقويس أسفل الظهر فوق.", "الرفع بالذراع بدال الورك."]),
+  "kb-lunge": T(["امسك الكتل بيل من القرون عند صدرك.", "خذ خطوة للأمام أو للخلف، وانزل لين الركبة الخلفية تقرب من الأرض.", "ادفع بكعب الرجل الأمامية وارجع.", "كمّل ١٤ لكل رجل."], ["خل جسمك مستقيم والكتل بيل قريب منك.", "خل ركبتك الأمامية فوق قدمك."], ["دخول الركبة للداخل.", "الميل للأمام."]),
+  "kb-row": T(["امسك الكتل بيل، وانحني من الورك لين يصير ظهرك شبه موازي للأرض.", "اسحب الكتل بيل لجهة خصرك، وكوعك قريب من جسمك.", "اعصر ظهرك ثانية، ونزّل ببطء."], ["خل ظهرك مستقيم وركبتك منحنية شوي.", "ابدأ السحبة بإنزال لوح الكتف."], ["تقويس الظهر.", "هز الجسم."]),
+  "kb-press": T(["امسك الكتل بيل من القرون عند صدرك.", "اضغطه لفوق راسك لين تفرد ذراعك.", "نزّله ببطء لصدرك."], ["شد بطنك ومؤخرتك.", "خل الكتل بيل قريب من وجهك وأنت تطلعه."], ["تقويس أسفل الظهر.", "دفع الراس للأمام."]),
+  "kb-thruster": T(["امسك الكتل بيل عند صدرك، وقدمك بعرض الكتف.", "انزل سكوات لين يصير فخذك موازي للأرض.", "اطلع بقوة، واستغل الدفعة واضغط الكتل بيل فوق راسك.", "نزّله لصدرك وأنت نازل للسكوات اللي بعدها."], ["الحركة وحدة متصلة من الرجل للذراع.", "خل كعبك على الأرض."], ["الضغط بالذراع لحالها بدون دفعة الرجل.", "تقويس الظهر فوق."]),
+  "kb-atw": T(["قف والكتل بيل في يدك قدام جسمك.", "مرّره حول خصرك من يد ليد.", "كمّل الدوران، وبعدها غيّر الاتجاه."], ["شد بطنك وخل وركك ثابت.", "خل الحركة سلسة ومتحكم فيها."], ["تحريك الورك مع الكتل بيل.", "السرعة على حساب التحكم."]),
+  "pu-incline": T(["اضبط المقعد بحيث تكون المقابض على مستوى أعلى صدرك.", "ثبّت ظهرك على المسند، ورجّع لوحي الكتف للخلف وللأسفل.", "ادفع للأمام وللأعلى لين تقرب تفرد ذراعك، بدون ما تقفل الكوع.", "ارجع ببطء (٢–٣ ثواني) لين تحس بتمدد في الصدر."], ["خل الأكواع بزاوية ٤٥–٦٠ درجة من جسمك.", "ازفر مع الدفع، وخذ نفس وأنت راجع."], ["رفع الكتف أو الظهر عن المسند.", "الارتداد السريع في آخر الحركة تحت."]),
+  "pu-lateral": T(["اضبط البكرة على أسفل شي، وامسك المقبض باليد البعيدة عن الجهاز.", "قف بجنبك للجهاز، والكيبل يمر قدام جسمك.", "ارفع ذراعك للجنب بكوع منحني شوي، لين توصل مستوى الكتف.", "نزّلها ببطء وبتحكم."], ["فكّر إنك ترفع بالكوع مو بالكف.", "ميل خفيف بجسمك بعيد عن الجهاز يزيد مدى الحركة."], ["هز الجسم عشان ترفع الوزن.", "رفع الكتف لجهة الأذن، لأن الترابيس تاخذ الشغل بدال الكتف."]),
+  "pu-chest": T(["اضبط المقعد بحيث تكون المقابض على مستوى منتصف صدرك.", "ظهرك ملاصق للمسند، ولوحا الكتف للخلف.", "ادفع للأمام لين تقرب تفرد ذراعك.", "ارجع ببطء لين تحس بتمدد الصدر."], ["القدمين ثابتة على الأرض.", "اعصر صدرك ثانية في آخر الدفعة."], ["قفل الكوع بقوة في آخر الحركة.", "تقديم الكتف للأمام مع الدفع."]),
+  "pu-reardelt": T(["اجلس ووجهك للمسند، والمقابض على مستوى كتفك.", "امسك المقابض وذراعك قدامك وكوعك منحني شوي.", "افتح ذراعك للخلف بقوس واسع، لين توصل خط جسمك.", "ارجع ببطء."], ["خل انحناءة الكوع ثابتة طول الحركة.", "وزن خفيف وتحكم أحسن من وزن ثقيل."], ["عصر لوحي الكتف بقوة، لأن الشغل يروح للظهر بدال خلفي الكتف.", "الاندفاع أو الرجوع بسرعة."]),
+  "pu-ohp": T(["اضبط المقعد بحيث تكون المقابض على مستوى كتفك أو أعلى بشوي.", "ظهرك ملاصق للمسند، وشد بطنك.", "ادفع للأعلى لين تقرب تفرد ذراعك.", "نزّل ببطء لين مستوى الذقن أو الأذن."], ["خل الرسغ مستقيم وفوق الكوع.", "ازفر مع الدفع."], ["تقويس أسفل الظهر.", "النزول الناقص."]),
+  "pu-shrug": T(["قف وفي كل يد دمبل جنبك.", "ارفع كتفك لفوق باتجاه الأذن، بخط مستقيم.", "ثبّت ثانية فوق.", "نزّل ببطء لآخر المدى."], ["خل ذراعك مستقيمة ولا تثني الكوع.", "خل نظرك للأمام."], ["تدوير الكتف.", "وزن ثقيل بمدى قصير."]),
+  "pu-tripress": T(["اضبط المقعد بحيث تكون المقابض جنب صدرك.", "اضغط للأسفل لين تستقيم ذراعك.", "ارجع ببطء لين يصير كوعك بزاوية ٩٠ درجة تقريباً."], ["خل كوعك قريب من جسمك.", "خل جسمك مستقيم وثابت."], ["الميل للأمام عشان تشغّل صدرك.", "الرجوع بسرعة."]),
+  "pu-pushdown": T(["اضبط البكرة فوق، وامسك البار من فوق بعرض كتفك.", "خل كوعك ملاصق لجنبك.", "ادفع البار لتحت لين تفرد ذراعك.", "ارجع لين يصير ساعدك موازي للأرض تقريباً."], ["انحني شوي للأمام من الورك.", "خل كوعك ثابت ما يتحرك."], ["تقديم الكوع للأمام.", "الدفع بوزن جسمك."]),
+  "pl-pulldown": T(["ثبّت فخذك تحت الوسادة، وامسك البار بقبضة أعرض من كتفك.", "ارفع صدرك وميل للخلف شوي.", "اسحب البار لأعلى صدرك، ونزّل كوعك لتحت.", "ارجع ببطء لين تحس بتمدد ظهرك."], ["ابدأ الحركة بإنزال لوحي الكتف.", "فكّر إنك تسحب بالكوع مو باليد."], ["السحب ورا الرقبة.", "التأرجح بجسمك."]),
+  "pl-cablecurl": T(["اضبط البكرة تحت، وامسك البار من تحت بعرض كتفك.", "خل كوعك ثابت جنبك.", "اثنِ ذراعك لين يقرب البار من كتفك.", "نزّل ببطء لين تقرب تفرد ذراعك."], ["اعصر الباي ثانية فوق.", "خل رسغك مستقيم."], ["تقديم الكوع للأمام.", "التأرجح بظهرك."]),
+  "pl-cablerow": T(["اجلس وقدمك على المسند، وركبتك منحنية شوي.", "خل ظهرك مستقيم وصدرك لفوق.", "اسحب المقبض لأسفل بطنك، واعصر لوحي الكتف.", "ارجع ببطء لين تمتد ذراعك."], ["خل كوعك قريب من جسمك.", "خل جسمك شبه ثابت."], ["الميل الكبير للأمام والخلف.", "تقويس الظهر."]),
+  "pl-hammer": T(["خذ دمبل في كل يد، وكفوفك تقابل بعض.", "اثنِ كوعك وارفع الدمبل لين الكتف.", "نزّل ببطء."], ["خل كوعك ثابت جنبك.", "تقدر تسويها بالتناوب أو باليدين مع بعض."], ["التأرجح بجسمك.", "رفع الكوع للأمام."]),
+  "pl-machrow": T(["خل صدرك على المسند، والمقابض على مدى ذراعك.", "اسحب كوعك للخلف.", "اعصر ظهرك ثانية.", "ارجع ببطء."], ["خل صدرك ملاصق للوسادة طول الوقت.", "خل كتفك لتحت ولا تطلع جهة الأذن."], ["رفع الصدر عن المسند عشان تساعد بجسمك.", "المدى الناقص."]),
+  "pl-curlmach": T(["اضبط المقعد بحيث يكون إبطك على حافة الوسادة.", "امسك المقابض من تحت.", "اثنِ ذراعك لين فوق.", "نزّل ببطء لين تقرب تفرد ذراعك."], ["خل كوعك ثابت على الوسادة.", "النزول البطيء أهم جزء في الحركة."], ["رفع المؤخرة عن المقعد.", "قفل الكوع بقوة تحت."]),
+  "pl-straightarm": T(["اضبط البكرة فوق، وامسك بار أو حبل.", "قف ومِل للأمام شوي، وذراعك شبه مستقيمة.", "اسحب البار بقوس لين يوصل فخذك.", "ارجع ببطء لين مستوى راسك."], ["لازم تحس بالشد في ظهرك (اللاتس)، مو في التراي.", "خل انحناءة الكوع البسيطة ثابتة."], ["ثني الكوع، لأنها تتحول لتمرين تراي.", "هز الجسم."]),
+  "pl-backext": T(["اضبط الوسادة تحت عظم الحوض، وكتّف ذراعك على صدرك.", "انزل من الورك وظهرك مستقيم.", "اطلع لين يصير جسمك خط مستقيم مع رجولك."], ["اعصر المؤخرة فوق.", "إذا تبي تزيد الصعوبة، امسك قرص على صدرك."], ["الطلوع أعلى من خط الجسم، لأن أسفل الظهر يتقوس.", "الحركة السريعة."]),
+  "lg-press": T(["خل ظهرك ومؤخرتك ملاصقة للمسند.", "حط قدمك في نص المنصة بعرض حوضك.", "فك القفل وانزل لين تصير ركبتك ٩٠ درجة أو أعمق، بدون ما يرتفع حوضك.", "ادفع بكعبك لين تقرب تفرد رجولك."], ["خل ركبتك باتجاه أصابع قدمك.", "لا تقفل ركبتك فوق."], ["ارتفاع الحوض عن المقعد تحت.", "دخول الركبتين للداخل."]),
+  "lg-calf": T(["خل كتفك تحت الوسادة، ومقدمة قدمك على الحافة.", "نزّل كعبك لين آخر تمدد.", "اطلع على أطراف أصابعك لأعلى نقطة.", "ثبّت ثانية فوق."], ["وقّف ثانية تحت وثانية فوق.", "خل ركبتك مستقيمة بدون ما تقفلها."], ["الارتداد السريع.", "ثني الركبة."]),
+  "lg-hack": T(["خل ظهرك على المسند وكتفك تحت الوسائد.", "حط قدمك في نص المنصة بعرض كتفك.", "انزل لين يصير فخذك موازي للمنصة أو أعمق.", "ادفع بكامل قدمك."], ["انزل بتحكم في ٢–٣ ثواني.", "إذا رفعت قدمك لأعلى المنصة، يصير التركيز أكثر على المؤخرة."], ["رفع الكعب.", "دخول الركبتين للداخل."]),
+  "lg-curl": T(["اضبط الجهاز بحيث تكون ركبتك على محوره، والوسادة فوق كاحلك.", "ثبّت وسادة الفخذ فوق رجولك.", "اثنِ رجولك لتحت وللخلف لآخر المدى.", "ارجع ببطء."], ["امسك المقابض لين يثبت جسمك.", "خل أصابع قدمك لفوق."], ["الرجوع بسرعة.", "رفع الورك عن المقعد."]),
+  "lg-rdl": T(["قف والدمبل قدام فخذك، وركبتك منحنية شوي وثابتة.", "ادفع وركك للخلف، والدمبل ينزل قريب من رجولك.", "انزل لين تحس بشد في الخلفية (تقريباً نص الساق).", "اطلع وأنت تعصر المؤخرة."], ["خل ظهرك مستقيم ونظرك على الأرض قدامك.", "الحركة تكون من الورك مو من الظهر."], ["تقويس الظهر.", "ثني الركبة كأنه سكوات."]),
+  "lg-ext": T(["خل ظهرك على المسند، وركبتك على محور الجهاز.", "الوسادة فوق كاحلك.", "افرد رجولك لين تقرب تستقيم، واعصر ثانية.", "نزّل ببطء."], ["امسك المقابض.", "خل أصابع قدمك لفوق."], ["الرفس بسرعة.", "رفع المؤخرة عن المقعد."]),
+  "lg-thrust": T(["خل أعلى ظهرك على المسند، والوسادة أو البار على حوضك.", "حط قدمك بعرض حوضك، بحيث تكون ساقك عمودية فوق.", "ادفع حوضك لفوق لين يصير جسمك خط مستقيم من الكتف للركبة.", "اعصر المؤخرة ثانية، وبعدها نزّل بتحكم."], ["دخّل ذقنك وخل نظرك للأمام.", "ادفع بكعبك."], ["تقويس أسفل الظهر فوق.", "القدم بعيدة زيادة، لأن الخلفية تاخذ الشغل."]),
+  "lg-adduct": T(["اضبط مدى الفتح بحيث تحس بتمدد مريح.", "خل ظهرك على المسند.", "ضم رجولك لين تتقابل الوسائد.", "ارجع ببطء."], ["خل الحركة بطيئة ومتحكم فيها.", "خل حوضك ثابت."], ["الفتح أكثر من مرونتك.", "الرجوع بسرعة."])
+};
+
+/* ---------- target muscles (primary / supporting) ---------- */
+const MU = (p, s) => ({ p, s });
+const MUSCLES = {
+  "kb-swing-ru": MU(["المؤخرة", "الخلفية"], ["أسفل الظهر", "الساعد (القبضة)"]),
+  "kb-swing-us": MU(["المؤخرة", "الخلفية"], ["مقدمة الكتف", "أسفل الظهر"]),
+  "kb-lunge": MU(["الفخذ الأمامي", "المؤخرة"], ["الخلفية", "الفخذ الداخلي"]),
+  "kb-row": MU(["المجنص (اللاتس)", "منتصف الظهر"], ["الباي", "خلفي الكتف"]),
+  "kb-press": MU(["مقدمة الكتف"], ["التراي", "الصدر العلوي"]),
+  "kb-thruster": MU(["الفخذ الأمامي", "مقدمة الكتف"], ["المؤخرة", "التراي"]),
+  "kb-atw": MU(["البطن (الجذع)"], ["الساعد (القبضة)", "مقدمة الكتف"]),
+  "pu-incline": MU(["الصدر العلوي"], ["مقدمة الكتف", "التراي"]),
+  "pu-lateral": MU(["الكتف الجانبي"], ["الترابيس", "مقدمة الكتف"]),
+  "pu-chest": MU(["الصدر"], ["مقدمة الكتف", "التراي"]),
+  "pu-reardelt": MU(["خلفي الكتف"], ["أعلى الظهر (المعينية)", "الترابيس الوسطى"]),
+  "pu-ohp": MU(["مقدمة الكتف", "الكتف الجانبي"], ["التراي", "الصدر العلوي"]),
+  "pu-shrug": MU(["الترابيس العلوية"], ["الساعد (القبضة)"]),
+  "pu-tripress": MU(["التراي"], ["الصدر السفلي", "مقدمة الكتف"]),
+  "pu-pushdown": MU(["التراي"], ["الساعد"]),
+  "pl-pulldown": MU(["المجنص (اللاتس)"], ["الباي", "خلفي الكتف", "أعلى الظهر"]),
+  "pl-cablecurl": MU(["الباي"], ["البراكياليس", "الساعد"]),
+  "pl-cablerow": MU(["منتصف الظهر", "المجنص (اللاتس)"], ["الباي", "خلفي الكتف"]),
+  "pl-hammer": MU(["البراكياليس", "الساعد (البراكيوراديالس)"], ["الباي"]),
+  "pl-machrow": MU(["منتصف الظهر (المعينية والترابيس الوسطى)"], ["المجنص (اللاتس)", "خلفي الكتف", "الباي"]),
+  "pl-curlmach": MU(["الباي"], ["البراكياليس"]),
+  "pl-straightarm": MU(["المجنص (اللاتس)"], ["التراي (الرأس الطويل)", "خلفي الكتف"]),
+  "pl-backext": MU(["أسفل الظهر"], ["المؤخرة", "الخلفية"]),
+  "lg-press": MU(["الفخذ الأمامي"], ["المؤخرة", "الفخذ الداخلي"]),
+  "lg-calf": MU(["السمانة"], ["العضلة النعلية (السوليوس)"]),
+  "lg-hack": MU(["الفخذ الأمامي"], ["المؤخرة"]),
+  "lg-curl": MU(["الخلفية"], ["السمانة"]),
+  "lg-rdl": MU(["الخلفية", "المؤخرة"], ["أسفل الظهر", "الفخذ الداخلي"]),
+  "lg-ext": MU(["الفخذ الأمامي"], []),
+  "lg-thrust": MU(["المؤخرة"], ["الخلفية", "الفخذ الأمامي"]),
+  "lg-adduct": MU(["الفخذ الداخلي (الضامة)"], [])
+};
+function musclesFor(id) {
+  if (MUSCLES[id]) return MUSCLES[id];
+  const t = S.techCache[id];
+  return t && Array.isArray(t.primary) && t.primary.length ? { p: t.primary, s: Array.isArray(t.secondary) ? t.secondary : [] } : null;
+}
+function musLine(id) {
+  const m = musclesFor(id); if (!m) return "";
+  return '<div class="mus"><span class="mus-p"><i></i>' + m.p.map(esc).join("، ") + "</span>" + (m.s.length ? '<span class="mus-s"><i></i>' + m.s.map(esc).join("، ") + "</span>" : "") + "</div>";
+}
+function musSheet(id) {
+  const m = musclesFor(id); if (!m) return "";
+  return '<div class="mus-sheet"><div><b>العضلة الأساسية</b><div class="chips">' + m.p.map(x => '<span class="mchip p">' + esc(x) + "</span>").join("") + "</div></div>" +
+    (m.s.length ? '<div><b>العضلات المساندة</b><div class="chips">' + m.s.map(x => '<span class="mchip s">' + esc(x) + "</span>").join("") + "</div></div>" : "") + "</div>";
+}
+
+/* ---------- coach (Claude chat, inside the Claude viewer) ---------- */
+const ARTIFACT_URL = "https://claude.ai/artifact/N7kLwnFtT5zdbSVGcdShsh";
+function md(t) {
+  const lines = esc(t).split(/\n/); let out = "", inList = false;
+  for (let l of lines) {
+    l = l.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    const m = l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/);
+    if (m) { if (!inList) { out += "<ul>"; inList = true; } out += "<li>" + m[1] + "</li>"; continue; }
+    if (inList) { out += "</ul>"; inList = false; }
+    if (/^\s*#+\s*/.test(l)) out += "<p><b>" + l.replace(/^\s*#+\s*/, "") + "</b></p>";
+    else if (l.trim()) out += "<p>" + l + "</p>";
+  }
+  if (inList) out += "</ul>";
+  return out;
+}
+function coachContext() {
+  const list = sorted();
+  const plan = S.plan ? { rest_seconds: S.plan.rest || 90, days: S.plan.days.map(d => ({ id: d.id, name: d.name, groups: d.groups.map(g => g.ex.map(e => ({ id: e.id, name: e.name, muscles: musclesFor(e.id) || undefined, sets: e.sets, reps: e.min + "-" + e.max, increment_kg: e.inc }))) })) } : null;
+  const recent = list.slice(-12).map(s => ({ date: s.date.slice(0, 10), day: s.dayName, minutes: Math.round((s.durationSec || 0) / 60), cardio: s.cardio ? cardioText(s.cardio[0]) : undefined, exercises: (s.entries || []).map(en => en.name + ": " + setsText(en.sets)) }));
+  const trends = allEx(S.plan).map(e => {
+    const h = history(e.id); if (!h.length) return null;
+    const tops = h.map(x => Math.max(...x.sets.map(s => s.w)));
+    return { id: e.id, name: e.name, sessions: h.length, first: h[0].date.slice(0, 10) + " " + setsText(h[0].sets), last: h[h.length - 1].date.slice(0, 10) + " " + setsText(h[h.length - 1].sets), best_top_kg: Math.max(...tops), app_suggestion: suggest(e).text };
+  }).filter(Boolean);
+  return { today: new Date().toISOString().slice(0, 10), body_weight_kg: bodyW() || null, height_cm: (S.plan && S.plan.height) || null, age: (S.plan && S.plan.age) || null, body_log: bodySorted().slice(-10).map(x => { const o = { date: x.date.slice(0, 10) }; BODY_FIELDS.forEach(([k]) => { if (x[k]) o[k] = x[k]; }); return o; }), machine_notes: S.notes, total_sessions: list.length, plan, recent_sessions: recent, exercise_trends: trends };
+}
+const COACH_RULES = "You are the personal strength coach inside the user's workout app \"قوام\" (QAWAM). The user trains a 3-day split (chest/shoulders/triceps, back/biceps, legs; avoid the words push/pull/legs with this user) built from supersets on gym machines. " +
+  "Reply in Saudi Arabic dialect, warm and direct, short paragraphs or short bullet lists, no tables. Use kg. Base every claim on the DATA below; if data is missing, say so plainly. " +
+  "The app already applies double progression (raise weight when all sets reach the top of the rep range). Your job: read trends, spot stalls, explain technique, answer questions, and when a plan change is warranted, call propose_plan with the WHOLE plan. " +
+  "Keep each existing exercise's id when it stays the same exercise so its history stays linked. Each group is 1 exercise, a superset of 2 whose primary muscles differ, or a circuit of 3-8 for conditioning days (never two triceps or two chest moves together). Never claim a change was applied; the user taps Apply. " +
+  "For pain or injury, advise stopping that movement and seeing a professional. Use get_exercise_history when you need more than the summary.";
+const COACH_TOOLS = [
+  { name: "get_exercise_history", description: "Returns every logged session for one exercise as lines 'date: weight×reps …'. Use when the trends summary is not enough.",
+    inputSchema: { type: "object", properties: { exercise_id: { type: "string" } }, required: ["exercise_id"] },
+    execute: i => { const h = history(String(i.exercise_id)); if (!h.length) throw new Error("No history for that exercise id."); return h.map(x => x.date.slice(0, 10) + ": " + setsText(x.sets)).join("\n"); } },
+  { name: "propose_plan", description: "Shows the user a full revised plan as a card with Apply and Dismiss buttons. Pass ALL days. Nothing changes until the user taps Apply. Returns a confirmation that the card is shown.",
+    inputSchema: { type: "object", properties: {
+      summary: { type: "string", description: "Short Arabic summary of what changed and why" },
+      days: { type: "array", items: { type: "object", properties: {
+        id: { type: "string" }, name: { type: "string" },
+        groups: { type: "array", description: "Each group is an array of 1 exercise, or 2 for a superset", items: { type: "array", items: { type: "object", properties: {
+          id: { type: "string" }, name: { type: "string" }, sets: { type: "integer" }, min_reps: { type: "integer" }, max_reps: { type: "integer" }, increment_kg: { type: "number" } }, required: ["name", "sets", "min_reps", "max_reps"] } } } },
+        required: ["name", "groups"] } } },
+      required: ["summary", "days"] },
+    execute: i => {
+      const p = normalizePlan(i);
+      const err = validDraft(p); if (err) throw new Error("Plan rejected: " + err);
+      S.pending = { plan: p, summary: String(i.summary || "") };
+      paintPending();
+      return "The proposal card is now on screen with Apply and Dismiss buttons. Briefly tell the user what changed.";
+    } }
+];
+function normalizePlan(i) {
+  const knownEx = new Map(allEx(S.plan).map(e => [e.id, e]));
+  const knownDays = new Set(S.plan ? S.plan.days.map(d => d.id) : []);
+  const days = (Array.isArray(i.days) ? i.days : []).map(d => ({
+    id: d && knownDays.has(String(d.id)) ? String(d.id) : "d" + uid(),
+    name: String((d && d.name) || "").trim(),
+    groups: (Array.isArray(d && d.groups) ? d.groups : []).map(g => (Array.isArray(g) ? g : [g]).filter(Boolean).slice(0, 8)).filter(g => g.length).map(g => ({
+      id: "g" + uid(),
+      ex: g.map(e => {
+        const old = knownEx.get(String(e.id));
+        const n = (v, dflt) => { const x = Math.round(Number(v)); return x > 0 ? x : dflt; };
+        const inc = Number(e.increment_kg);
+        return { id: old ? old.id : "x" + uid(), name: String(e.name || "").trim(), sets: n(e.sets, 3), min: n(e.min_reps, 8), max: n(e.max_reps, 12), inc: inc > 0 ? inc : (old ? old.inc : 2.5) };
+      })
+    }))
+  }));
+  const P = S.plan || {};
+  return { rest: P.rest || 90, bw: P.bw || 0, height: P.height || 0, age: P.age || 0, sex: P.sex || "m", uname: P.uname || "", trainDays: P.trainDays || [], weekStart: P.weekStart != null ? P.weekStart : 6, title: P.title || "", key: P.key || "", days };
+}
+function pendingHtml() {
+  const P = S.pending; if (!P) return "";
+  return '<div class="card proposal"><span class="eyebrow">تعديل مقترح على الخطة</span><p style="margin:0">' + esc(P.summary) + "</p>" +
+    P.plan.days.map(d => '<div><b>' + esc(d.name) + "</b><ul>" + d.groups.map(g => '<li class="ex-name">' + g.ex.map(e => esc(e.name) + ' <span class="muted num">' + e.sets + "×" + rng(e) + "</span>").join(" + ") + "</li>").join("") + "</ul></div>").join("") +
+    '<div class="row"><button class="btn primary" data-act="applyPlan">طبّق التعديل</button><button class="btn ghost" data-act="dismissPlan">تجاهل</button></div></div>';
+}
+function paintPending() { const el = document.getElementById("pendingBox"); if (el) el.innerHTML = pendingHtml(); }
+const COACH_ERR = { not_granted: "لازم توافق على استخدام Claude عشان يشتغل المدرب.", rate_limited: "طلبات كثيرة ورا بعض. انتظر دقيقة وجرّب.", prompt_too_large: "المحادثة طويلة. امسحها وابدأ من جديد.", session_expired: "انتهت الجلسة. افتح الصفحة من جديد.", sampling_disabled: "استخدام Claude من الصفحات مقفل في حسابك.", refused: "ما قدر يجاوب على هالطلب." };
+const coachErr = c => COACH_ERR[c] || "صار خطأ في الاتصال. جرّب مرة ثانية.";
+async function saveChat() {
+  S.chat = S.chat.slice(-40);
+  if (S.mode === "db") { try { await S.db.doc("chat/main").set({ msgs: S.chat, updatedAt: new Date().toISOString() }); } catch (e) {} }
+  else lsSet("gv.chat", S.chat);
+}
+async function sendCoach(text) {
+  text = String(text || "").trim();
+  if (!text || S.coachBusy || !S.sample) return;
+  S.chat.push({ role: "user", content: text }); S.coachDraft = ""; S.coachBusy = true; S.coachLive = "";
+  render(); scrollEnd();
+  const ctl = new AbortController(); S.coachCtl = ctl;
+  const turns = [{ role: "user", content: COACH_RULES + "\n\nDATA (JSON):\n" + JSON.stringify(coachContext()) }].concat(S.chat.slice(-16));
+  try {
+    const r = await S.sample(turns, { cache: false, signal: ctl.signal, tools: COACH_TOOLS, onText: ({ text }) => { S.coachLive = text; const el = document.getElementById("live"); if (el) { el.innerHTML = md(text); scrollEnd(); } } });
+    S.chat.push({ role: "assistant", content: r.text });
+  } catch (e) {
+    if (e && e.text) S.chat.push({ role: "assistant", content: e.text });
+    if (e && e.code !== "cancelled") toast(coachErr(e.code));
+  } finally {
+    S.coachBusy = false; S.coachCtl = null; S.coachLive = "";
+    await saveChat(); render(); scrollEnd();
+  }
+}
+function scrollEnd() { if (S.view === "coach") window.scrollTo(0, document.documentElement.scrollHeight); }
+const STARTERS = ["حلّل تطوري في آخر ٤ أسابيع", "وش التمارين اللي أنا عالق فيها؟", "عدّل الخطة لأني أقدر أتمرن ٤ أيام بس", "اشرح لي تكنيك الهاك سكوات"];
+function viewCoach() {
+  let h = '<section class="card coach-head"><span class="eyebrow">مدربك الشخصي</span><h2>المدرب</h2><p class="small muted" style="margin:0">يشوف خطتك وكل جلساتك، يحلل تطورك، يشرح التكنيك، ويقترح تعديلات على الخطة تطبقها بضغطة.</p></section>';
+  if (S.sampleState === "loading") return h + '<div class="card empty"><p>نجهّز المدرب…</p></div>';
+  if (S.sampleState === "none") {
+    return h + '<div class="card" style="display:flex;flex-direction:column;gap:10px"><b>المدرب يشتغل داخل نسخة Claude</b>' +
+      '<p class="small muted" style="margin:0">هالنسخة ما تقدر تكلم Claude مباشرة. افتح نسخة Claude (بياناتها منفصلة عن هالجهاز)، أو انسخ تقريرك والصقه لـ Claude في أي محادثة.</p>' +
+      '<div class="row"><a class="btn primary" href="' + ARTIFACT_URL + '" target="_blank" rel="noopener">افتح نسخة Claude</a><button class="btn" data-act="copyReport">انسخ تقرير للمدرب</button></div></div>';
+  }
+  h += '<div class="chat" id="chat">';
+  if (!S.chat.length) h += '<div class="msg bot"><p>هلا! أنا مدربك. اسألني عن تطورك، أو عن تكنيك أي تمرين، أو اطلب تعديل على خطتك.</p></div>';
+  S.chat.forEach(m => { h += '<div class="msg ' + (m.role === "user" ? "user" : "bot") + '">' + (m.role === "user" ? "<p>" + esc(m.content).replace(/\n/g, "<br>") + "</p>" : md(m.content)) + "</div>"; });
+  if (S.coachBusy) h += '<div class="msg bot" id="live">' + (S.coachLive ? md(S.coachLive) : '<p class="muted">يفكر… <span class="dots"></span></p>') + "</div>";
+  h += '</div><div id="pendingBox">' + pendingHtml() + "</div>";
+  if (!S.chat.length && !S.coachBusy) h += '<div class="chips">' + STARTERS.map(t => '<button class="chip" data-act="starter" data-t="' + esc(t) + '">' + esc(t) + "</button>").join("") + "</div>";
+  h += '<form class="composer" id="composer"><textarea id="coachIn" rows="1" placeholder="اكتب سؤالك للمدرب…" aria-label="رسالتك للمدرب">' + esc(S.coachDraft) + "</textarea>" +
+    (S.coachBusy ? '<button type="button" class="btn" data-act="stopCoach">إيقاف</button>' : '<button type="submit" class="btn primary">إرسال</button>') + "</form>";
+  if (S.chat.length && !S.coachBusy) h += '<div class="row"><button class="btn sm ghost ' + (S.armed === "clearChat" ? "danger armed" : "") + '" data-act="clearChat">' + (S.armed === "clearChat" ? "اضغط مرة ثانية لمسح المحادثة" : "امسح المحادثة") + "</button></div>";
+  return h;
+}
+function reportText() {
+  return "أنا أتمرن ببرنامج ٣ أيام (صدر وأكتاف وتراي، ظهر وباي، أرجل) بالسوبر ست وأسجل في تطبيق قوام. هذي بياناتي، حللها وقل لي وش أعدل في خطتي:\n\n" + JSON.stringify(coachContext(), null, 1);
+}
+
+/* ---------- technique sheet ---------- */
+async function loadTech(id) {
+  if (TECH[id] || S.techCache[id] !== undefined || S.mode !== "db") return;
+  S.techCache[id] = null;
+  try { const snap = await S.db.doc("tech/" + id).get(); if (snap.exists) { S.techCache[id] = snap.data(); renderOverlay(); } } catch (e) {}
+}
+async function genTech(id) {
+  if (!S.sample || S.techBusy) return;
+  const name = exName(id); S.techBusy = id; renderOverlay();
+  try {
+    const t = await S.sample.json("Write gym technique notes in Saudi Arabic dialect for the exercise \"" + name + "\". Reply with only JSON: {\"primary\": [1-2 primary target muscles in Arabic], \"secondary\": [0-3 supporting muscles in Arabic], \"steps\": [3-4 short strings, in order], \"tips\": [2 short strings], \"avoid\": [2 short common mistakes]}.", { modelTier: "default" });
+    const clean = k => (Array.isArray(t && t[k]) ? t[k] : []).map(String).slice(0, 5);
+    const data = { primary: clean("primary"), secondary: clean("secondary"), steps: clean("steps"), tips: clean("tips"), avoid: clean("avoid"), name };
+    if (!data.steps.length) throw new Error("empty");
+    S.techCache[id] = data;
+    try { await S.db.doc("tech/" + id).set(data); } catch (e) {}
+  } catch (e) { toast(e && e.code ? coachErr(e.code) : "ما قدرت أجيب الشرح. جرّب مرة ثانية."); }
+  S.techBusy = null; renderOverlay();
+}
+function techHtml(id) {
+  const t = TECH[id] || S.techCache[id];
+  if (t) {
+    const list = (title, arr, cls) => arr && arr.length ? '<div class="tech-sec ' + cls + '"><b>' + title + "</b>" + (cls === "steps" ? "<ol>" : "<ul>") + arr.map(x => "<li>" + esc(x) + "</li>").join("") + (cls === "steps" ? "</ol>" : "</ul>") + "</div>" : "";
+    return '<div class="tech">' + list("طريقة الأداء", t.steps, "steps") + list("نصائح", t.tips, "tips") + list("أخطاء شائعة", t.avoid, "avoid") +
+      '<p class="small muted" style="margin:0">الإيقاع: نزول بطيء ٢–٣ ثواني، وطلوع بقوة وتحكم.</p></div>';
+  }
+  if (S.techBusy === id) return '<div class="note">نجهّز الشرح… <span class="dots"></span></div>';
+  if (S.sample) return '<button class="btn" data-act="genTech" data-ex="' + esc(id) + '">اشرح لي طريقة الأداء والعضلات</button>';
+  return '<div class="note small">ما فيه شرح جاهز لهالتمرين. اسأل المدرب في نسخة Claude.</div>';
+}
+
+/* ---------- account photos, gym photo library, calendar, time and calories ---------- */
+const MET = 5; // resistance training in supersets, moderate-to-vigorous effort
+const timeFmt = iso => { try { return new Date(iso).toLocaleTimeString("ar-SA-u-nu-latn-ca-gregory", { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
+const sessEnd = s => s.endedAt || new Date(new Date(s.date).getTime() + (s.durationSec || 0) * 1000).toISOString();
+const bodyW = () => (S.plan && S.plan.bw > 0 ? S.plan.bw : 0);
+const kcalMET = (met, sec) => { const b = bmr(); if (b) return Math.round(met * b / 24 * sec / 3600); return bodyW() ? Math.round(met * bodyW() * sec / 3600) : null; };
+const kcalFor = sec => { const b = bmr(); if (b) return Math.round(MET * b / 24 * sec / 3600); return bodyW() ? Math.round(MET * bodyW() * sec / 3600) : null; };
+const sessKcal = s => (s.kcal != null ? s.kcal : kcalFor(s.durationSec || 0));
+const canCloud = () => !!(S.assets && S.mode === "db");
+function softRender() { const a = document.activeElement; if (a && app.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; render(); }
+function blobFrom(file, M) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, M / Math.max(im.naturalWidth, im.naturalHeight));
+      const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => (b ? res(b) : rej(new Error("encode"))), "image/jpeg", 0.82);
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("bad image")); };
+    im.src = url;
+  });
+}
+function dataToBlob(u) {
+  const i = u.indexOf(","), head = u.slice(0, i), bin = atob(u.slice(i + 1)), a = new Uint8Array(bin.length);
+  for (let j = 0; j < bin.length; j++) a[j] = bin.charCodeAt(j);
+  return new Blob([a], { type: (head.match(/data:([^;]+)/) || [])[1] || "image/jpeg" });
+}
+async function savePhoto(exId, file) {
+  if (canCloud()) {
+    const blob = await blobFrom(file, 1100);
+    const r = await S.assets.upload(blob, { type: "image/jpeg" });
+    const old = S.photoMap[exId];
+    await S.db.doc("photos/" + exId).set({ asset: r.id, name: exName(exId), at: new Date().toISOString() });
+    S.photoMap[exId] = r.id; photoSet(exId, "");
+    if (old && old !== r.id) S.assets.delete(old).catch(() => {});
+    return true;
+  }
+  return photoSet(exId, await shrink(file));
+}
+async function removePhoto(exId) {
+  const a = S.photoMap[exId];
+  if (a && S.mode === "db") { await S.db.doc("photos/" + exId).delete(); delete S.photoMap[exId]; if (S.assets) S.assets.delete(a).catch(() => {}); }
+  photoSet(exId, "");
+}
+async function maybeMigrate() {
+  if (S.migrated || !canCloud() || !S.photosLoaded) return;
+  S.migrated = true;
+  const all = photoAll(), ids = Object.keys(all);
+  for (const id of ids) {
+    if (S.photoMap[id]) { photoSet(id, ""); continue; }
+    try {
+      const r = await S.assets.upload(dataToBlob(all[id]), { type: "image/jpeg" });
+      await S.db.doc("photos/" + id).set({ asset: r.id, name: exName(id) || id, at: new Date().toISOString() });
+      S.photoMap[id] = r.id; photoSet(id, "");
+    } catch (e) { return; }
+  }
+  if (ids.length) softRender();
+}
+async function addGymPhotos(files) {
+  if (!canCloud()) return;
+  let n = 0;
+  for (const f of files) {
+    n++; S.gpBusy = n + " من " + files.length; render();
+    try {
+      const r = await S.assets.upload(await blobFrom(f, 1400), { type: "image/jpeg" });
+      await S.db.collection("gymphotos").doc("p" + uid()).set({ asset: r.id, note: "", at: new Date().toISOString() });
+    } catch (e) { toast(e && e.code === "quota_exceeded" ? "المساحة امتلت." : "ما قدرت أرفع صورة. كمّل بالباقي."); }
+  }
+  S.gpBusy = null; toast("انرفعت الصور"); render();
+}
+function gymPhotosHtml() {
+  let h = '<section class="card" style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0">صور أجهزة ناديك</h3>' +
+    '<p class="small muted" style="margin:0">ارفع صور الأجهزة اللي في ناديك، واكتب اسم كل جهاز إذا تعرفه. تنحفظ في حسابك بشكل خاص، وClaude يقدر يشوفها ويرتب خطتك عليها.</p>';
+  if (!canCloud()) return h + '<div class="note small">هالميزة تشتغل في نسخة Claude.</div></section>';
+  if (S.gymPhotos.length) h += '<div class="gphotos">' + S.gymPhotos.map(p => '<figure><img src="/_blob/' + esc(p.asset) + '" alt="" loading="lazy">' +
+    '<input id="gp-' + esc(p.id) + '" data-gp="' + esc(p.id) + '" placeholder="اسم الجهاز" aria-label="اسم الجهاز" value="' + esc(p.note || "") + '">' +
+    '<button class="btn sm ghost ' + (S.armed === "gp:" + p.id ? "danger armed" : "") + '" data-act="delGp" data-id="' + esc(p.id) + '">' + (S.armed === "gp:" + p.id ? "متأكد؟ احذف" : "حذف") + "</button></figure>").join("") + "</div>";
+  h += '<div class="row"><button class="btn primary" data-act="addGp"' + (S.gpBusy ? " disabled" : "") + ">" + ICON.cam + " أضف صور</button>" +
+    (S.gpBusy ? '<span class="small muted">نرفع ' + esc(S.gpBusy) + "…</span>" : '<span class="small muted"><span class="num">' + S.gymPhotos.length + "</span> صورة</span>") + "</div></section>";
+  return h;
+}
+const DAY_COLORS = ["#8299BA", "#C8BFAE", "#A9B6CA", "#D6C9A8", "#6F86A8"];
+function dayColor(dayId) { const i = S.plan ? S.plan.days.findIndex(d => d.id === dayId) : -1; return i >= 0 ? DAY_COLORS[i % DAY_COLORS.length] : "var(--muted)"; }
+function sessMeta(s) {
+  const k = sessKcal(s);
+  return "<span>" + esc(timeFmt(s.date)) + " – " + esc(timeFmt(sessEnd(s))) + '</span> · <span class="num">' + Math.round((s.durationSec || 0) / 60) + "</span> د" + (k != null ? ' · <span class="num">' + k + "</span> سعرة" : "") +
+    (s.cardio && s.cardio.length ? "<br>" + esc(cardioText(s.cardio[0])) : "");
+}
+function calendarHtml(list) {
+  if (!S.calMonth) { const d = new Date(); S.calMonth = [d.getFullYear(), d.getMonth()]; }
+  const [y, mo] = S.calMonth, by = {};
+  list.forEach(s => { const d = new Date(s.date); if (d.getFullYear() === y && d.getMonth() === mo) (by[d.getDate()] = by[d.getDate()] || []).push(s); });
+  const offset = (new Date(y, mo, 1).getDay() + 1) % 7, nd = new Date(y, mo + 1, 0).getDate(), now = new Date(), isNow = now.getFullYear() === y && now.getMonth() === mo;
+  let monthName = ""; try { monthName = new Date(y, mo, 1).toLocaleDateString("ar-SA-u-nu-latn-ca-gregory", { month: "long", year: "numeric" }); } catch (e) { monthName = y + "/" + (mo + 1); }
+  const ms = [].concat(...Object.values(by)), mins = ms.reduce((a, s) => a + (s.durationSec || 0), 0) / 60;
+  const kc = bodyW() ? ms.reduce((a, s) => a + (sessKcal(s) || 0), 0) : null;
+  let h = '<section class="card cal"><div class="spread"><button class="btn sm ghost" data-act="calMove" data-dir="-1" aria-label="الشهر اللي قبل">→</button><h3 style="margin:0">' + esc(monthName) + '</h3><button class="btn sm ghost" data-act="calMove" data-dir="1" aria-label="الشهر اللي بعد">←</button></div>';
+  h += '<div class="cal-grid">' + ["س", "ح", "ن", "ث", "ر", "خ", "ج"].map(d => '<span class="cal-wd">' + d + "</span>").join("");
+  for (let i = 0; i < offset; i++) h += "<span></span>";
+  for (let d = 1; d <= nd; d++) {
+    const ss = by[d], today = isNow && now.getDate() === d;
+    h += ss ? '<button class="cal-d on' + (S.calDay === d ? " sel" : "") + (today ? " today" : "") + '" style="--c:' + dayColor(ss[0].dayId) + '" data-act="calDay" data-d="' + d + '" aria-label="' + d + " " + esc(ss.map(x => x.dayName).join("، ")) + '"><span class="num">' + d + "</span></button>"
+      : '<span class="cal-d' + (today ? " today" : "") + '"><span class="num">' + d + "</span></span>";
+  }
+  h += "</div>";
+  if (S.plan) h += '<div class="legend">' + S.plan.days.map(d => '<span><i style="background:' + dayColor(d.id) + '"></i>' + esc(d.name) + "</span>").join("") + "</div>";
+  h += '<div class="row small muted"><span><b class="num">' + ms.length + '</b> تمرين هالشهر</span><span><b class="num">' + Math.round(mins) + "</b> دقيقة</span>" + (kc != null ? '<span><b class="num">' + kc + "</b> سعرة تقديرية</span>" : "") + "</div>";
+  const sel = S.calDay && by[S.calDay];
+  if (sel) h += '<div class="cal-detail">' + sel.map(s => '<div><b>' + esc(s.dayName || "تمرين") + '</b> <span class="small muted">' + sessMeta(s) + "</span>" +
+    '<div class="sess-body" style="padding:6px 0 0">' + (s.entries || []).map(en => '<div class="spread"><span class="ex-name">' + esc(en.name) + '</span><span class="num muted">' + esc(setsText(en.sets)) + "</span></div>").join("") + "</div></div>").join("") + "</div>";
+  return h + "</section>";
+}
+
+/* ---------- machine notes ---------- */
+const noteOf = id => (S.notes[id] || "").trim();
+function noteLine(id) {
+  const n = noteOf(id);
+  return n ? '<button class="exnote" data-act="photo" data-ex="' + esc(id) + '">' + ICON.pin + "<span>" + esc(n) + "</span></button>"
+    : '<button class="techbtn subtle" data-act="photo" data-ex="' + esc(id) + '">' + ICON.pin + "أضف إعدادات الجهاز</button>";
+}
+function noteEditor(id) {
+  return '<div class="note-ed"><label for="noteIn"><b>إعدادات الجهاز وملاحظاتك</b></label>' +
+    '<textarea id="noteIn" data-note="' + esc(id) + '" rows="2" placeholder="مثلاً: المقعد رقم 4، الظهر رقم 2، المقابض الواسعة">' + esc(S.notes[id] || "") + "</textarea>" +
+    '<span class="small muted">تنحفظ تلقائياً وتطلع لك تحت اسم التمرين.</span></div>';
+}
+let noteT = 0, notePending = null;
+function queueNote(id, text) { S.notes[id] = text; notePending = id; clearTimeout(noteT); noteT = setTimeout(() => saveNote(id), 700); }
+function flushNote() { if (notePending) saveNote(notePending); }
+async function saveNote(id) {
+  clearTimeout(noteT); if (notePending === id) notePending = null;
+  const text = (S.notes[id] || "").trim();
+  if (S.mode === "db") { try { if (text) await S.db.doc("notes/" + id).set({ text, at: new Date().toISOString() }); else await S.db.doc("notes/" + id).delete(); } catch (e) { writeErr(e); } }
+  else lsSet("gv.notes", S.notes);
+}
+
+/* ---------- weekly sets per muscle ---------- */
+const GROUPS = [["أسفل الظهر", "أسفل الظهر"], ["البطن", "البطن"], ["الصدر", "الصدر"], ["مقدمة الكتف", "كتف أمامي"], ["الكتف الجانبي", "كتف جانبي"], ["خلفي الكتف", "كتف خلفي"],
+  ["الترابيس", "الترابيس"], ["التراي", "التراي"], ["الباي", "الباي"], ["البراكياليس", "الساعد"], ["الساعد", "الساعد"], ["المجنص", "الظهر"], ["اللاتس", "الظهر"],
+  ["منتصف الظهر", "الظهر"], ["أعلى الظهر", "الظهر"], ["المعينية", "الظهر"], ["الفخذ الأمامي", "الفخذ الأمامي"], ["الخلفية", "الخلفية"], ["المؤخرة", "المؤخرة"],
+  ["الفخذ الداخلي", "الفخذ الداخلي"], ["الضامة", "الفخذ الداخلي"], ["السمانة", "السمانة"], ["النعلية", "السمانة"]];
+const SMALL = new Set(["كتف أمامي", "كتف خلفي", "الترابيس", "الساعد", "أسفل الظهر", "الفخذ الداخلي", "السمانة"]);
+const groupOf = name => { for (const [k, g] of GROUPS) if (name.includes(k)) return g; return name; };
+const rangeOf = g => (SMALL.has(g) ? [6, 16] : [10, 20]);
+function weekStart(offset) { const ws0 = S.plan && S.plan.weekStart != null ? S.plan.weekStart : 6; const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() - ws0 + 7) % 7 + offset * 7); return d; }
+function addSets(vol, m, n) {
+  const seen = {};
+  m.p.forEach(x => { const g = groupOf(x); if (seen[g]) return; seen[g] = 1; vol[g] = (vol[g] || 0) + n; });
+  m.s.forEach(x => { const g = groupOf(x); if (seen[g]) return; seen[g] = 1; vol[g] = (vol[g] || 0) + n * 0.5; });
+}
+function volumeHtml() {
+  const st = weekStart(S.volWeek), en = new Date(st); en.setDate(en.getDate() + 7);
+  const vol = {}, unknown = new Set(); let count = 0;
+  allEx(S.plan).forEach(e => { const m = musclesFor(e.id); if (m) m.p.forEach(x => { vol[groupOf(x)] = vol[groupOf(x)] || 0; }); });
+  sorted().forEach(s => {
+    const t = new Date(s.date); if (t < st || t >= en) return; count++;
+    (s.entries || []).forEach(x => { const m = musclesFor(x.exId); if (m) addSets(vol, m, x.sets.length); else unknown.add(x.name); });
+  });
+  const rows = Object.entries(vol).sort((a, b) => b[1] - a[1]);
+  const top = Math.max(24, ...rows.map(r => r[1]));
+  const last = new Date(en); last.setDate(last.getDate() - 1);
+  let h = '<section class="card vol"><div class="spread"><button class="btn sm ghost" data-act="volMove" data-dir="-1" aria-label="الأسبوع اللي قبل">→</button><div style="text-align:center"><h3 style="margin:0">الجولات الأسبوعية لكل عضلة</h3><span class="small muted">' +
+    esc(dateFmt(st.toISOString(), { day: "numeric", month: "short" })) + " – " + esc(dateFmt(last.toISOString(), { day: "numeric", month: "short" })) + " · " + count + " تمرين</span></div>" +
+    '<button class="btn sm ghost" data-act="volMove" data-dir="1" aria-label="الأسبوع اللي بعده"' + (S.volWeek >= 0 ? " disabled" : "") + ">←</button></div>";
+  if (!rows.length) return h + '<p class="small muted" style="margin:0">ما فيه تمارين بعضلات محددة.</p></section>';
+  h += '<div class="vrows">' + rows.map(([g, v]) => {
+    const [lo, hi] = rangeOf(g), st2 = v < lo ? "low" : v > hi ? "high" : "ok";
+    return '<div class="vrow"><span class="vname">' + esc(g) + '</span><div class="vtrack"><i class="vzone" style="inset-inline-start:' + (lo / top * 100) + "%;width:" + ((hi - lo) / top * 100) + '%"></i><i class="vfill ' + st2 + '" style="width:' + Math.min(100, v / top * 100) + '%"></i></div>' +
+      '<span class="vval num">' + fmt(v) + '</span><span class="pill ' + (st2 === "ok" ? "up" : st2 === "low" ? "new" : "down") + '">' + (st2 === "ok" ? "مناسب" : st2 === "low" ? "أقل" : "عالي") + "</span></div>";
+  }).join("") + "</div>";
+  h += '<p class="small muted" style="margin:0">المنطقة المظللة هي النطاق المناسب لبناء العضل (١٠–٢٠ جولة للعضلات الكبيرة، ٦–١٦ للصغيرة). العضلة الأساسية تنحسب جولة كاملة، والمساندة نص جولة.' +
+    (unknown.size ? " تمارين ما لها عضلات محددة: " + esc([...unknown].join("، ")) + "." : "") + "</p></section>";
+  return h;
+}
+
+/* ---------- body weight and measurements ---------- */
+const BODY_FIELDS = [["w", "الوزن", "كغ"], ["waist", "الخصر", "سم"], ["chest", "الصدر", "سم"], ["arm", "الذراع", "سم"], ["hip", "الورك", "سم"], ["thigh", "الفخذ", "سم"]];
+const bodySorted = () => S.body.slice().sort((a, b) => (a.date < b.date ? -1 : 1));
+async function putBody(e) {
+  if (S.mode === "db") await S.db.collection("body").doc(e.id).set(e);
+  else { S.body = S.body.filter(x => x.id !== e.id).concat([e]); lsSet("gv.body", S.body); }
+}
+async function dropBody(id) {
+  if (S.mode === "db") await S.db.collection("body").doc(id).delete();
+  S.body = S.body.filter(x => x.id !== id); if (S.mode !== "db") lsSet("gv.body", S.body);
+}
+function bodyHtml() {
+  const list = bodySorted(), withW = list.filter(x => x.w > 0);
+  const lastW = withW.length ? withW[withW.length - 1] : null, firstW = withW.length ? withW[0] : null;
+  let h = '<section class="card body-card"><div class="spread"><h3 style="margin:0">جسمك</h3><button class="btn sm ' + (S.bodyForm ? "" : "primary") + '" data-act="bodyForm">' + (S.bodyForm ? "إلغاء" : "+ سجّل وزنك أو قياساتك") + "</button></div>";
+  if (S.bodyForm) {
+    const today = new Date().toISOString().slice(0, 10);
+    h += '<div class="body-form"><label for="bf-date">التاريخ<input id="bf-date" type="date" value="' + today + '" max="' + today + '"></label>' +
+      BODY_FIELDS.map(([k, l, u]) => '<label for="bf-' + k + '">' + l + " (" + u + ')<input id="bf-' + k + '" type="number" inputmode="decimal" step="0.1" min="0"' + (k === "w" && lastW ? ' placeholder="' + fmt(lastW.w) + '"' : "") + "></label>").join("") +
+      '<button class="btn primary" data-act="bodySave">احفظ</button></div>';
+  }
+  if (!list.length) return h + '<p class="small muted" style="margin:0">سجّل وزنك مرة في الأسبوع، الصبح قبل الأكل، عشان تشوف تطورك. وآخر وزن تسجله يتحدث في حساب السعرات تلقائياً.</p></section>';
+  if (lastW) {
+    const d = lastW.w - firstW.w;
+    h += '<div class="row"><span class="big num">' + fmt(lastW.w) + '</span><span class="muted">كغ · ' + esc(dateFmt(lastW.date)) + "</span>" + (withW.length > 1 ? '<span class="pill ' + (d === 0 ? "new" : "hold") + '">' + (d > 0 ? "+" : "") + fmt(d) + " كغ من أول تسجيل</span>" : "") + "</div>";
+  }
+  const avail = BODY_FIELDS.filter(([k]) => list.some(x => x[k] > 0));
+  if (!avail.some(([k]) => k === S.bodyMetric)) S.bodyMetric = avail.length ? avail[0][0] : "w";
+  if (avail.length > 1) h += '<div class="seg" role="group" aria-label="المقياس">' + avail.map(([k, l]) => '<button data-act="bodyMetric" data-v="' + k + '" aria-pressed="' + (S.bodyMetric === k) + '">' + l + "</button>").join("") + "</div>";
+  const f = BODY_FIELDS.find(x => x[0] === S.bodyMetric), pts = list.filter(x => x[S.bodyMetric] > 0).map(x => ({ date: x.date, v: r1(x[S.bodyMetric]) }));
+  if (pts.length) h += '<div style="overflow-x:auto">' + chart(pts, f[2]) + "</div>";
+  h += '<div class="hist">' + list.slice().reverse().slice(0, 8).map(x => '<div class="hist-row"><span>' + esc(dateFmt(x.date)) + '</span><span class="small">' +
+    BODY_FIELDS.filter(([k]) => x[k] > 0).map(([k, l, u]) => l + ' <b class="num">' + fmt(x[k]) + "</b>").join(" · ") + "</span>" +
+    '<button class="btn sm ghost ' + (S.armed === "body:" + x.id ? "danger armed" : "") + '" data-act="bodyDel" data-id="' + esc(x.id) + '">' + (S.armed === "body:" + x.id ? "متأكد؟" : "حذف") + "</button></div>").join("") + "</div>";
+  return h + "</section>";
+}
+async function saveBodyForm() {
+  const val = k => { const el = document.getElementById("bf-" + k); const v = el ? parseFloat(el.value) : NaN; return v > 0 ? r1(v) : 0; };
+  const dEl = document.getElementById("bf-date"), day = dEl && dEl.value ? dEl.value : new Date().toISOString().slice(0, 10);
+  const e = { id: "b" + uid(), date: new Date(day + "T12:00:00").toISOString() };
+  let any = false; BODY_FIELDS.forEach(([k]) => { const v = val(k); if (v) { e[k] = v; any = true; } });
+  if (!any) { toast("اكتب وزنك أو قياس واحد على الأقل."); return; }
+  if (e.w && (e.w < 25 || e.w > 350)) { toast("الوزن لازم يكون بالكيلو، بين 25 و 350."); return; }
+  try {
+    await putBody(e);
+    const lw = bodySorted().filter(x => x.w > 0).pop();
+    if (lw && lw.id === e.id && S.plan && S.plan.bw !== e.w) { const p = clone(S.plan); p.bw = e.w; await putPlan(p); if (!S.dirty) S.draft = null; }
+    S.bodyForm = false; toast("انحفظ"); render();
+  } catch (x) { writeErr(x); }
+}
+
+/* ---------- calories from body profile ---------- */
+function bmr() {
+  const P = S.plan || {}, w = bodyW();
+  if (!(w > 0 && P.height > 0 && P.age > 0)) return 0;
+  return 10 * w + 6.25 * P.height - 5 * P.age + (P.sex === "f" ? -161 : 5);
+}
+
+/* ---------- Arabic exercise names ---------- */
+const AR = {
+  "kb-swing-ru": "سوينق روسي كتل بيل", "kb-swing-us": "سوينق أمريكي كتل بيل", "kb-lunge": "لونجز جوبلت كتل بيل", "kb-row": "تجديف منحني كتل بيل",
+  "kb-press": "جوبلت برس كتل بيل", "kb-thruster": "ثرستر كتل بيل", "kb-atw": "أراوند ذا ورلد كتل بيل",
+  "pu-incline": "ضغط صدر عالي بالجهاز", "pu-lateral": "رفرفة جانبية بالكيبل", "pu-chest": "ضغط صدر بالجهاز", "pu-reardelt": "فراشة عكسية لخلفي الكتف",
+  "pu-ohp": "ضغط أكتاف بالجهاز", "pu-shrug": "هز الأكتاف بالدمبل", "pu-tripress": "ضغط تراي بالجهاز", "pu-pushdown": "تراي بوش داون بالكيبل",
+  "pl-pulldown": "سحب أمامي واسع", "pl-cablecurl": "باي بالكيبل", "pl-cablerow": "سحب أرضي بالكيبل", "pl-hammer": "هامر بالدمبل",
+  "pl-machrow": "تجديف بالجهاز مع سند الصدر", "pl-curlmach": "باي بالجهاز", "pl-straightarm": "سحب بذراع مستقيمة", "pl-backext": "تمديد الظهر",
+  "lg-press": "دفع الأرجل", "lg-calf": "سمانة واقف بالجهاز", "lg-hack": "هاك سكوات", "lg-curl": "رفرفة خلفية جالس",
+  "lg-rdl": "رومانيان ديدلفت بالدمبل", "lg-ext": "رفرفة أمامية", "lg-thrust": "دفع الورك", "lg-adduct": "ضم الفخذ بالجهاز"
+};
+const arName = (id, fallback) => fallback || exName(id) || AR[id] || "تمرين"; // display: English machine names, as named in the gym
+const enName = () => "";
+
+/* ---------- ready-made programs ---------- */
+const libEx = new Map(allEx({ days: TEMPLATE.days.concat([KB_DAY]) }).map(e => [e.id, e]));
+const L = id => clone(libEx.get(id));
+const G = (id, a, b) => ({ id, ex: b ? [L(a), L(b)] : [L(a)] });
+const PROGRAMS = [
+  { key: "ppl", title: "٣ أيام · سوبر ست", desc: "صدر وأكتاف وتراي، ظهر وباي، أرجل. ٣ أيام بالدورة، ٨ تمارين في اليوم مقسمة على ٤ سوبر ستات. مناسب من ٣ إلى ٦ أيام بالأسبوع.", plan: () => clone(TEMPLATE) },
+  { key: "ul", title: "علوي / سفلي · ٤ أيام", desc: "يومين للجزء العلوي ويومين للسفلي، كل عضلة مرتين بالأسبوع. سوبر ست بين عضلات متقابلة.", plan: () => ({ rest: 90, days: [
+    { id: "up1", name: "علوي ١", groups: [G("ua1", "pu-incline", "pl-machrow"), G("ua2", "pu-ohp", "pl-pulldown"), G("ua3", "pu-lateral", "pu-reardelt"), G("ua4", "pu-pushdown", "pl-cablecurl")] },
+    { id: "lo1", name: "سفلي ١", groups: [G("la1", "lg-press", "lg-calf"), G("la2", "lg-rdl", "lg-ext"), G("la3", "lg-thrust", "lg-adduct"), G("la4", "pl-backext")] },
+    { id: "up2", name: "علوي ٢", groups: [G("ub1", "pu-chest", "pl-cablerow"), G("ub2", "pu-tripress", "pl-hammer"), G("ub3", "pl-straightarm", "pu-shrug"), G("ub4", "pl-curlmach", "pu-lateral")] },
+    { id: "lo2", name: "سفلي ٢", groups: [G("lb1", "lg-hack", "lg-curl"), G("lb2", "lg-rdl", "lg-calf"), G("lb3", "lg-ext", "lg-adduct"), G("lb4", "lg-thrust")] }
+  ] }) }
+];
+const PROFILE_KEYS = ["rest", "bw", "height", "age", "sex", "uname", "trainDays", "weekStart"];
+async function applyProgram(key) {
+  const pr = PROGRAMS.find(x => x.key === key); if (!pr) return;
+  const p = pr.plan(); p.title = pr.title; p.key = pr.key;
+  PROFILE_KEYS.forEach(k => { if (S.plan && S.plan[k] != null) p[k] = S.plan[k]; });
+  await putPlan(p); S.draft = null; S.dirty = false; S.progEdit = false;
+}
+
+/* ---------- small shared pieces ---------- */
+const WD = ["ح", "ن", "ث", "ر", "خ", "ج", "س"]; // JS getDay order: Sunday..Saturday
+const WD_FULL = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const SAT_FIRST = [6, 0, 1, 2, 3, 4, 5];
+const LOGO = '<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1B2D4A"/>' +
+  '<circle cx="256" cy="256" r="206" fill="#E9E2D6"/><circle cx="256" cy="256" r="186" fill="none" stroke="#1B2D4A" stroke-width="5"/>' +
+  '<circle cx="256" cy="256" r="84" fill="#1B2D4A"/><circle cx="256" cy="256" r="62" fill="none" stroke="#E9E2D6" stroke-width="5"/><circle cx="256" cy="256" r="30" fill="#1B2D4A"/>' +
+  '<defs><path id="lgT" d="M130 256 A126 126 0 0 1 382 256"/><path id="lgB" d="M126 256 A130 130 0 0 0 386 256"/></defs>' +
+  '<text font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700" font-size="58" fill="#1B2D4A" text-anchor="middle"><textPath href="#lgT" startOffset="50%">قوام</textPath></text>' +
+  '<text font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700" font-size="34" letter-spacing="14" fill="#1B2D4A" text-anchor="middle" dominant-baseline="hanging"><textPath href="#lgB" startOffset="50%">QAWAM</textPath></text>' +
+  '<rect x="58" y="249" width="22" height="14" fill="#1B2D4A"/><rect x="432" y="249" width="22" height="14" fill="#1B2D4A"/></svg>';
+const sessVol = s => (s.entries || []).reduce((a, en) => a + en.sets.reduce((b, x) => b + x.w * x.r, 0), 0);
+const sessSets = s => (s.entries || []).reduce((a, e) => a + e.sets.length, 0);
+const kfmt = v => (v >= 10000 ? fmt(v / 1000) + "k" : String(Math.round(v)));
+const target = () => (S.plan && Array.isArray(S.plan.trainDays) && S.plan.trainDays.length) || (S.plan ? Math.max(1, S.plan.days.length) : 3);
+function estMinutes(day) {
+  const rest = (S.plan && S.plan.rest) || 90;
+  return Math.round(day.groups.reduce((a, g) => a + Math.max(...g.ex.map(e => e.sets)) * (g.ex.length * 50 + rest), 0) / 60);
+}
+function dayFocus(day) {
+  const set = []; day.groups.forEach(g => g.ex.forEach(e => { const m = musclesFor(e.id); if (m) m.p.forEach(x => { const gg = groupOf(x); if (!set.includes(gg)) set.push(gg); }); }));
+  return set;
+}
+function upcoming(n) {
+  if (!S.plan || !S.plan.days.length) return [];
+  const days = S.plan.days, nd = nextDay(); let idx = days.findIndex(d => d.id === nd.id);
+  const td = Array.isArray(S.plan.trainDays) ? S.plan.trainDays : [];
+  const out = [], now = new Date(); now.setHours(0, 0, 0, 0);
+  const doneToday = sorted().some(s => new Date(s.date) >= now);
+  if (!td.length) { for (let i = 0; i < n; i++) out.push({ day: days[(idx + i) % days.length], date: null }); return out; }
+  const d = new Date(now); if (doneToday) d.setDate(d.getDate() + 1);
+  for (let guard = 0; out.length < n && guard < 21; guard++, d.setDate(d.getDate() + 1)) {
+    if (td.includes(d.getDay())) { out.push({ day: days[idx % days.length], date: new Date(d) }); idx++; }
+  }
+  return out;
+}
+function relDay(d) {
+  const t = new Date(); t.setHours(0, 0, 0, 0); const diff = Math.round((d - t) / 864e5);
+  return diff === 0 ? "اليوم" : diff === 1 ? "بكرة" : WD_FULL[d.getDay()] + " " + dateFmt(d.toISOString(), { day: "numeric", month: "short" });
+}
+function emptyState(title, text, btn) { return '<div class="card empty"><h2>' + title + "</h2><p>" + text + "</p>" + (btn || "") + "</div>"; }
+function activeBar() {
+  if (!S.active || S.view === "workout") return "";
+  return '<div class="activebar"><div><span class="eyebrow">تمرين جاري</span><br><b>' + esc(S.active.day.name) + ' · <span class="num" id="elapsed">' + mmss((Date.now() - S.active.start) / 1000) + '</span></b></div><button class="btn cta sm" data-act="go" data-v="workout">كمّل التمرين</button></div>';
+}
+
+/* ---------- cardio (asked when finishing a workout) ---------- */
+const CARDIO = [
+  { k: "run", l: "جري ومشي", met: 9.8 }, { k: "walk", l: "مشي", met: 3.8 }, { k: "bike", l: "دراجة", met: 7 },
+  { k: "elliptical", l: "إليبتكال", met: 5 }, { k: "stairs", l: "درج", met: 8.8 }, { k: "row", l: "تجديف", met: 7 }, { k: "other", l: "ثاني", met: 6 }
+];
+const WALK_MET = 3.8;
+const cardioType = k => CARDIO.find(c => c.k === k) || CARDIO[CARDIO.length - 1];
+function cardioKcal(c) {
+  if (!c) return 0;
+  if (c.type === "run" && c.mode === "details") return (kcalMET(cardioType("run").met, (c.run || 0) * 60) || 0) + (kcalMET(WALK_MET, (c.walk || 0) * 60) || 0);
+  return kcalMET(cardioType(c.type).met, (c.min || 0) * 60) || 0;
+}
+function cardioText(c) {
+  if (!c) return "";
+  const t = cardioType(c.type).l, w = c.when === "before" ? "قبل التمرين" : "بعد التمرين";
+  let d = c.type === "run" && c.mode === "details" ? "جري " + (c.run || 0) + " د + مشي " + (c.walk || 0) + " د" : t + " " + c.min + " د";
+  if (c.dist) d += " · " + fmt(c.dist) + " كم";
+  return "كارديو " + w + ": " + d;
+}
+const sessCardioMin = s => (s.cardio || []).reduce((a, c) => a + (c.min || 0), 0);
+function openCardio() { const req = !!(S.active && S.active.day.cardioRequired); S.cardio = { required: req, step: req ? "form" : "ask", when: "after", type: "run", mode: "details", run: "", walk: "", min: "", dist: "" }; renderOverlay(); }
+function cardioSheet() {
+  const c = S.cardio;
+  if (c.step === "ask") return '<div class="scrim" data-act="cardioClose"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cdh">' +
+    '<span class="eyebrow">قبل ما ننهي التمرين</span><h2 id="cdh">سويت كارديو اليوم؟</h2><p class="small muted">قبل التمرين أو بعده. ينضاف للمدة والسعرات.</p>' +
+    '<button class="btn cta big" data-act="cardioYes">نعم، أضف الكارديو</button><button class="btn big" data-act="cardioNone">لا، أنهِ التمرين</button>' +
+    '<button class="btn ghost" data-act="cardioClose">رجوع للتمرين</button></div></div>';
+  const isRun = c.type === "run", details = c.mode === "details";
+  const f = (k, label, unit, mode) => '<label for="cf-' + k + '">' + label + '<input id="cf-' + k + '" data-cf="' + k + '" type="number" inputmode="' + (mode || "numeric") + '" min="0" step="' + (k === "dist" ? "0.1" : "1") + '" value="' + esc(c[k]) + '" placeholder="' + unit + '"></label>';
+  return '<div class="scrim" data-act="cardioClose"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cdh">' +
+    '<span class="eyebrow">' + (c.required ? "الكارديو إلزامي في هاليوم" : "الكارديو") + '</span><h2 id="cdh">' + (c.required ? "سجّل الكارديو عشان تنهي التمرين" : "تفاصيل الكارديو") + "</h2>" +
+    '<div class="stack"><b class="small">متى؟</b><div class="seg" role="group" aria-label="متى"><button data-act="cf" data-k="when" data-v="before" aria-pressed="' + (c.when === "before") + '">قبل التمرين</button><button data-act="cf" data-k="when" data-v="after" aria-pressed="' + (c.when === "after") + '">بعد التمرين</button></div></div>' +
+    '<div class="stack"><b class="small">النوع</b><div class="chips">' + CARDIO.map(t => '<button class="chip" data-act="cf" data-k="type" data-v="' + t.k + '" aria-pressed="' + (c.type === t.k) + '">' + t.l + "</button>").join("") + "</div></div>" +
+    '<div class="stack"><b class="small">وش تبي تسجل؟</b><div class="seg" role="group" aria-label="التفاصيل"><button data-act="cf" data-k="mode" data-v="details" aria-pressed="' + details + '">بالتفاصيل</button><button data-act="cf" data-k="mode" data-v="time" aria-pressed="' + !details + '">المدة بس</button></div></div>' +
+    '<div class="form-grid">' + (details && isRun ? f("run", "دقايق الجري", "مثلاً 20") + f("walk", "دقايق المشي", "مثلاً 10") : f("min", "المدة (دقيقة)", "مثلاً 25")) +
+    (details ? f("dist", "المسافة (كم) اختياري", "مثلاً 3.5", "decimal") : "") + "</div>" +
+    '<p class="small muted" id="cfK">' + cardioPreview() + "</p>" +
+    '<button class="btn cta big" data-act="cardioSave">احفظ وأنهِ التمرين</button>' + (c.required ? '<button class="btn ghost" data-act="cardioClose">رجوع للتمرين</button>' : '<button class="btn ghost" data-act="cardioBack">رجوع</button>') + "</div></div>";
+}
+function cardioEntry() {
+  const c = S.cardio, n = v => Math.max(0, Math.round(parseFloat(v) || 0)), isRunD = c.type === "run" && c.mode === "details";
+  const e = { when: c.when, type: c.type, mode: c.mode };
+  if (isRunD) { e.run = n(c.run); e.walk = n(c.walk); e.min = e.run + e.walk; } else e.min = n(c.min);
+  const dist = parseFloat(c.dist); if (c.mode === "details" && dist > 0) e.dist = Math.round(dist * 10) / 10;
+  return e;
+}
+function cardioPreview() {
+  const e = cardioEntry(); if (!e.min) return "اكتب المدة عشان نحسب السعرات.";
+  const k = cardioKcal(e); return "المجموع " + e.min + " دقيقة" + (k ? " · ≈ " + k + " سعرة" : "");
+}
+
+/* ---------- superset checks and plan updates ---------- */
+function sharedPrimary(g) {
+  if (!g || g.ex.length !== 2) return "";
+  const sets = g.ex.map(e => { const m = musclesFor(e.id); return m ? m.p.map(groupOf) : []; });
+  const hit = sets[0].find(x => sets.slice(1).every(o => o.includes(x)));
+  return hit || "";
+}
+const OLD_NAMES = { push: ["بوش"], pull: ["بول"], legs: ["ليج"] };
+function planUpdate(P) {
+  if (!P || P.updDismissed === 2) return null;
+  const changes = [], days = P.days || [];
+  const push = days.find(d => d.id === "push");
+  const bad = push && push.groups.find(g => g.ex.length > 1 && g.ex.some(e => e.id === "pu-tripress") && g.ex.some(e => e.id === "pu-pushdown"));
+  if (bad) changes.push("فصل تمريني التراي (Triceps Press و Pushdown) عن بعض، عشان ما يكون السوبر ست على نفس العضلة.");
+  const renames = days.filter(d => OLD_NAMES[d.id] && OLD_NAMES[d.id].includes(d.name));
+  if (renames.length) changes.push("تغيير أسماء الأيام إلى: صدر · أكتاف · تراي، ظهر · باي، أرجل.");
+  return changes.length ? changes : null;
+}
+async function applyPlanUpdate() {
+  const P = clone(S.plan), tpl = new Map(TEMPLATE.days.map(d => [d.id, d]));
+  P.days.forEach(d => {
+    if (OLD_NAMES[d.id] && OLD_NAMES[d.id].includes(d.name)) d.name = tpl.get(d.id).name;
+    if (d.id === "push") {
+      const mine = new Map(d.groups.flatMap(g => g.ex).map(e => [e.id, e]));
+      const want = tpl.get("push").groups;
+      if (want.every(g => g.ex.every(e => mine.has(e.id))) && mine.size === 8) d.groups = want.map(g => ({ id: g.id, ex: g.ex.map(e => mine.get(e.id)) }));
+    }
+  });
+  if (P.title === "بوش بول ليج · سوبر ست") P.title = "٣ أيام · سوبر ست";
+  await putPlan(P); S.draft = null; S.dirty = false;
+}
+function updateCard() {
+  const ch = planUpdate(S.plan); if (!ch) return "";
+  return '<section class="card stack" style="border-color:var(--secondary)"><span class="eyebrow">تحديث مقترح لبرنامجك</span><ul style="margin:0;padding-inline-start:18px;font-size:14px">' + ch.map(c => "<li>" + esc(c) + "</li>").join("") + "</ul>" +
+    '<p class="small muted">أوزانك وسجلك ما يتغيرون.</p><div class="row"><button class="btn cta sm" data-act="planUpd">طبّق التحديث</button><button class="btn ghost sm" data-act="planUpdNo">لا، خلّه مثل ما هو</button></div></section>';
+}
+
+/* ---------- router ---------- */
+const ROUTES = ["home", "library", "programs", "stats", "more", "coach", "workout"];
+const TAB_OF = { coach: "more", workout: "home" };
+function go(v) {
+  if (!ROUTES.includes(v)) v = "home";
+  if (v === "workout" && !S.active) v = "home";
+  S.view = v; lsSet("gv.view", v);
+  if (location.hash !== "#" + v) { try { location.hash = v; } catch (e) {} }
+  render(); window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => {
+  let v = location.hash.slice(1); if (!ROUTES.includes(v)) return;
+  if (v === "workout" && !S.active) v = "home";
+  if (v !== S.view) { S.view = v; lsSet("gv.view", v); render(); window.scrollTo(0, 0); }
+});
+
+/* ---------- render ---------- */
+const app = document.getElementById("app");
+function render() {
+  const keepY = window.scrollY;
+  let body = "";
+  if (!S.ready) body = '<div class="card stack" aria-busy="true"><div class="skeleton" style="width:40%"></div><div class="skeleton" style="width:80%"></div><div class="skeleton" style="width:65%"></div><p class="small muted">نحمّل برنامجك وسجل تمارينك…</p></div>';
+  else if (S.view === "library") body = viewLibrary();
+  else if (S.view === "programs") body = viewPrograms();
+  else if (S.view === "stats") body = viewStats();
+  else if (S.view === "more") body = viewMore();
+  else if (S.view === "coach") body = viewCoach();
+  else if (S.view === "workout" && S.active) body = viewWorkout();
+  else body = viewHome();
+  const dot = S.mode === "db" ? '<span class="dot on"></span>محفوظ في حسابك' : S.mode === "local" ? '<span class="dot local"></span>محفوظ في الجهاز' : '<span class="dot"></span>جاري التحميل';
+  const tab = TAB_OF[S.view] || S.view;
+  app.innerHTML =
+    '<header class="top">' + (S.view === "coach" ? '<button class="back" data-act="go" data-v="more">' + ICON.back + "المزيد</button>" : '<div class="brand">' + LOGO + '<div><h1>قوام</h1><small>QAWAM</small></div></div>') +
+    '<div class="sync">' + dot + "</div></header>" +
+    (S.ready && S.note ? '<div class="note err" role="alert">' + esc(S.note) + "</div>" : "") +
+    (S.ready ? activeBar() : "") + body +
+    '<nav class="nav" aria-label="التنقل"><div class="nav-in">' +
+      navBtn("home", "الرئيسية", ICON.home, tab) + navBtn("library", "التمارين", ICON.lib, tab) + navBtn("programs", "البرامج", ICON.prog2, tab) +
+      navBtn("stats", "إحصائياتي", ICON.stats, tab) + navBtn("more", "المزيد", ICON.more, tab) +
+    "</div></nav>" +
+    ((S.view === "programs" && S.progEdit) || S.view === "more" ? '<div class="savebar" id="savebar"' + (S.dirty ? "" : " hidden") + '><span>التعديلات تنحفظ تلقائياً. أكمل أي خانة فاضية</span><button class="btn sm" data-act="revert">تراجع</button><button class="btn primary sm" data-act="savePlan">احفظ</button></div>' : "") +
+    '<div id="restbox"></div>';
+  renderRest(); renderOverlay();
+  window.scrollTo(0, keepY);
+}
+const navBtn = (v, label, icon, tab) => '<button data-act="go" data-v="' + v + '"' + (tab === v ? ' aria-current="page"' : "") + '><span class="ni">' + icon + "</span><span>" + label + "</span></button>";
+
+function noPlan() {
+  return emptyState("ابدأ ببرنامج", "اختر برنامج جاهز وعدّل عليه براحتك. برنامج ٣ أيام: ٨ تمارين في اليوم، ٤ سوبر ستات.",
+    '<button class="btn cta" data-act="loadTemplate">ابدأ ببرنامج ٣ أيام</button><button class="btn ghost sm" data-act="go" data-v="programs">شوف البرامج</button>');
+}
+
+/* ---------- home ---------- */
+function viewHome() {
+  const P = S.plan, hr = new Date().getHours();
+  const name = P && P.uname ? "، " + esc(P.uname) : "";
+  let h = '<section class="greet"><h2>' + (hr < 12 ? "صباح الخير" : "مساء الخير") + name + "</h2><p>" + esc(dateFmt(new Date().toISOString(), { weekday: "long", day: "numeric", month: "long" })) + "</p></section>";
+  if (!P || !P.days.length) return h + noPlan();
+  const list = sorted(), ws = weekStart(0), we = new Date(ws); we.setDate(we.getDate() + 7);
+  const wk = list.filter(s => { const t = new Date(s.date); return t >= ws && t < we; });
+  const tg = target(), done = wk.length, pct = Math.min(1, done / tg);
+  const mins = wk.reduce((a, s) => a + (s.durationSec || 0), 0) / 60, vol = wk.reduce((a, s) => a + sessVol(s), 0);
+  const kc = bodyW() ? wk.reduce((a, s) => a + (sessKcal(s) || 0), 0) : null;
+  const C = 2 * Math.PI * 42, td = Array.isArray(P.trainDays) ? P.trainDays : [];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const over = done > tg, cardioMin = wk.reduce((a, s) => a + sessCardioMin(s), 0);
+  h += '<section class="card stack"><div class="sec-h"><h3>أسبوعك</h3>' + (td.length ? "" : '<button class="linkbtn" data-act="go" data-v="more">حدد أيام تمرينك</button>') + "</div>" +
+    '<div class="week"><div class="ring" role="img" aria-label="أنجزت ' + done + " من " + tg + '"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--surface-elevated)" stroke-width="9"/>' +
+    (pct > 0 ? '<circle cx="50" cy="50" r="42" fill="none" stroke="var(--secondary)" stroke-width="9" stroke-dasharray="' + (C * pct).toFixed(1) + " " + C.toFixed(1) + '"/>' : "") +
+    '</svg><b><span class="num">' + done + "/" + tg + "</span><small>تمارين</small></b></div>" +
+    '<div class="wk-side"><b>' + (over ? "تجاوزت هدفك بـ " + (done - tg) + (done - tg === 1 ? " تمرين" : " تمارين") : done === tg ? "حققت هدف الأسبوع" : done ? "باقي " + (tg - done) + (tg - done === 1 ? " تمرين" : " تمارين") + " على الهدف" : "ما بديت هالأسبوع") + "</b>" +
+    '<div class="wk-row"><span>المدة</span><b><span class="num">' + Math.round(mins + cardioMin) + "</span> د</b></div>" +
+    '<div class="wk-row"><span>الحجم</span><b><span class="num">' + kfmt(vol) + "</span> كغ</b></div>" +
+    '<div class="wk-row"><span>السعرات</span><b>' + (kc != null ? '<span class="num">' + kc + "</span>" : "—") + "</b></div></div></div>" +
+    '<div class="wstrip">' + [0, 1, 2, 3, 4, 5, 6].map(i => {
+      const d = new Date(ws); d.setDate(d.getDate() + i);
+      const hit = wk.some(s => { const t = new Date(s.date); t.setHours(0, 0, 0, 0); return +t === +d; });
+      return '<div class="wd' + (hit ? " done" : td.includes(d.getDay()) ? " plan" : "") + (+d === +today ? " today" : "") + '"><span>' + WD[d.getDay()] + "</span><i>" + (hit ? "✓" : d.getDate()) + "</i></div>";
+    }).join("") + "</div></section>";
+  h += updateCard();
+  if (!S.active) {
+    const nd = nextDay(), day = P.days.find(d => d.id === S.pickDay) || nd;
+    const restDay = td.length && !td.includes(new Date().getDay());
+    const last = lastOfDay(day.id), focus = dayFocus(day);
+    h += '<section class="card stack today-card"><span class="eyebrow">' + (day.id !== nd.id ? "اخترت يوم ثاني" : restDay ? "اليوم يوم راحة حسب جدولك، والتمرين الجاي:" : "تمرين اليوم") + "</span>" +
+      "<h2>" + esc(day.name) + "</h2>" +
+      '<div class="small muted">' + day.groups.reduce((a, g) => a + g.ex.length, 0) + " تمارين · " + day.groups.filter(g => g.ex.length > 1).length + " سوبر ست · حوالي " + estMinutes(day) + " دقيقة" + (last ? " · آخر مرة " + esc(dateFmt(last.date, { day: "numeric", month: "short" })) : "") + "</div>" +
+      (focus.length ? '<div class="chips">' + focus.slice(0, 6).map(f => '<span class="mchip s">' + esc(f) + "</span>").join("") + "</div>" : "") +
+      '<ul class="exlist">' + day.groups.map((g, gi) => g.ex.map((e, ei) => '<li><span class="k">' + (gi + 1) + (g.ex.length > 1 ? LETTERS[ei] : "") + '</span><span class="n">' + esc(arName(e.id, e.name)) + '</span><span class="s num">' + e.sets + "×" + rng(e) + "</span></li>").join("")).join("") + "</ul>" +
+      '<div class="chips" role="group" aria-label="اختر يوم ثاني">' + P.days.map(d => '<button class="chip" data-act="pickDay" data-id="' + esc(d.id) + '" aria-pressed="' + (d.id === day.id) + '">' + esc(d.name) + "</button>").join("") + "</div>" +
+      '<button class="btn cta big" data-act="start" data-id="' + esc(day.id) + '">ابدأ التمرين</button></section>';
+  }
+  const up = upcoming(3);
+  h += '<section class="card stack"><div class="sec-h"><h3>الجدول الجاي</h3>' + (td.length ? "" : '<button class="linkbtn" data-act="go" data-v="more">حدد أيام تمرينك</button>') + '</div><div class="sched">' +
+    up.map((u, i) => '<div class="sched-row"><span>' + (u.date ? esc(relDay(u.date)) : i === 0 ? "الجاي" : "بعده") + '</span><b>' + esc(u.day.name) + "</b></div>").join("") + "</div></section>";
+  h += '<section class="card stack"><div class="sec-h"><h3>آخر التمارين</h3>' + (list.length ? '<button class="linkbtn" data-act="go" data-v="stats">كل السجل</button>' : "") + "</div>";
+  if (!list.length) h += '<p class="small muted">ما سجلت أي تمرين للحين. أول ما تخلص تمرين يطلع هنا.</p>';
+  else h += '<div class="hist">' + list.slice(-3).reverse().map(s => '<div class="hist-row"><span><b>' + esc(s.dayName || "تمرين") + '</b> <span class="small muted">' + esc(dateFmt(s.date)) + '</span></span><span class="small muted">' + sessSets(s) + " جولة · " + Math.round((s.durationSec || 0) / 60) + " د</span></div>").join("") + "</div>";
+  h += "</section>";
+  if (S.sample) h += '<button class="card spread" style="width:100%;text-align:right" data-act="go" data-v="coach"><span><b>اسأل المدرب</b><br><span class="small muted">يحلل تطورك ويقترح تعديلات على برنامجك</span></span>' + ICON.coach + "</button>";
+  return h;
+}
+
+/* ---------- exercise library ---------- */
+function libraryList() {
+  const m = new Map();
+  libEx.forEach((e, id) => m.set(id, { ex: e, inPlan: false }));
+  allEx(S.plan).forEach(e => m.set(e.id, { ex: e, inPlan: true }));
+  return [...m.values()];
+}
+function libGroups(items) {
+  const set = []; items.forEach(it => { const mm = musclesFor(it.ex.id); if (mm) mm.p.forEach(x => { const g = groupOf(x); if (!set.includes(g)) set.push(g); }); });
+  return set;
+}
+function libMatches(it) {
+  const q = (S.libQ || "").trim().toLowerCase();
+  if (S.libG) { const mm = musclesFor(it.ex.id); if (!mm || !mm.p.some(x => groupOf(x) === S.libG)) return false; }
+  if (!q) return true;
+  const mm = musclesFor(it.ex.id);
+  return [AR[it.ex.id] || "", it.ex.name].concat(mm ? mm.p.concat(mm.s) : []).join(" ").toLowerCase().includes(q);
+}
+function libItemsHtml() {
+  const items = libraryList().filter(libMatches);
+  if (!items.length) return emptyState("ما فيه نتائج", "ما لقينا تمرين بهالاسم أو هالعضلة. جرّب كلمة ثانية أو امسح الفلتر.", '<button class="btn sm" data-act="libClear">امسح البحث</button>');
+  return items.map(({ ex, inPlan }) => {
+    const h = history(ex.id), last = h.length ? Math.max(...h[h.length - 1].sets.map(s => s.w)) : null;
+    return '<div class="lib-item" role="button" tabindex="0" data-act="photo" data-ex="' + esc(ex.id) + '">' + thumb(ex, "", true) + '<div style="flex:1;min-width:0"><div class="ex-name">' + esc(arName(ex.id, ex.name)) + "</div>" +
+      (enName(ex.id, ex.name) ? '<div class="ex-en">' + esc(ex.name) + "</div>" : "") + musLine(ex.id) +
+      '<div class="meta"><span><b class="num">' + ex.sets + "×" + rng(ex) + "</b> عدات</span><span>راحة <b class=\"num\">" + ((S.plan && S.plan.rest) || 90) + "</b> ث</span>" +
+      (last != null ? "<span>آخر وزن <b class=\"num\">" + fmt(last) + "</b> كغ</span>" : "") + (inPlan ? "" : "<span>مو في برنامجك</span>") + "</div></div></div>";
+  }).join("");
+}
+function viewLibrary() {
+  const items = libraryList(), groups = libGroups(items);
+  return '<section class="stack"><div class="sec-h"><h2>مكتبة التمارين</h2><span class="small muted">' + items.length + " تمرين</span></div>" +
+    '<label class="search">' + ICON.search + '<input id="libQ" type="search" placeholder="ابحث بالاسم (عربي أو إنجليزي) أو العضلة" aria-label="بحث" value="' + esc(S.libQ || "") + '"></label>' +
+    '<div class="scrollx" role="group" aria-label="فلتر العضلات"><button class="chip" data-act="libG" data-v="" aria-pressed="' + !S.libG + '">الكل</button>' +
+    groups.map(g => '<button class="chip" data-act="libG" data-v="' + esc(g) + '" aria-pressed="' + (S.libG === g) + '">' + esc(g) + "</button>").join("") + "</div>" +
+    '<div class="lib" id="libList">' + libItemsHtml() + "</div></section>";
+}
+
+/* ---------- programs ---------- */
+function viewPrograms() {
+  if (S.progEdit) return '<section class="spread"><h2>تعديل البرنامج</h2><button class="btn primary sm" data-act="progEdit">تم</button></section>' + editorHtml();
+  const P = S.plan;
+  let h = '<section class="sec-h"><h2>البرامج</h2></section>' + updateCard();
+  if (!P || !P.days.length) h += noPlan();
+  else {
+    h += '<section class="card stack"><div class="spread"><div><span class="eyebrow">برنامجك الحالي</span><h3 style="font-size:19px">' + esc(P.title || "برنامجي") + '</h3><span class="small muted">' + P.days.length + " أيام بالدورة · راحة " + (P.rest || 90) + " ث بين السوبر ستات</span></div>" +
+      '<button class="btn sm" data-act="progEdit">' + ICON.pin + "تعديل</button></div>" +
+      P.days.map(d => {
+        const last = lastOfDay(d.id);
+        return '<div class="pday"><div class="spread"><b>' + esc(d.name) + '</b><span class="small muted">' + (last ? "آخر مرة " + esc(dateFmt(last.date, { day: "numeric", month: "short" })) : "ما تمرنته قبل") + " · ~" + estMinutes(d) + " د</span></div>" +
+          '<ul class="exlist">' + d.groups.map((g, gi) => g.ex.map((e, ei) => '<li><span class="k">' + (gi + 1) + (g.ex.length > 1 ? LETTERS[ei] : "") + '</span><span class="n">' + esc(arName(e.id, e.name)) + '</span><span class="s num">' + e.sets + "×" + rng(e) + "</span></li>").join("")).join("") + "</ul>" +
+          '<button class="btn primary sm" data-act="start" data-id="' + esc(d.id) + '"' + (S.active ? " disabled" : "") + ">ابدأ " + esc(d.name) + "</button></div>";
+      }).join("") + "</section>";
+  }
+  if (P && P.days.length && !P.days.some(d => d.id === "kb")) h += '<section class="card stack"><span class="eyebrow">يوم إضافي</span><b>كتل بيل · دائرة</b><p class="small muted">٧ تمارين ورا بعض (سوينق روسي وأمريكي، لونجز، تجديف، جوبلت برس، ثرستر، أراوند ذا ورلد) × ٣ دورات، وبعدها كارديو إلزامي. ينضاف بعد اليوم الأول عشان يكون بينه وبين يوم الأرجل يوم.</p><div><button class="btn primary sm" data-act="addKB">أضفه لبرنامجي</button></div></section>';
+  h += '<section class="stack"><h3>برامج جاهزة</h3>' + PROGRAMS.map(pr => {
+    const cur = P && P.key === pr.key, armed = S.armed === "prog:" + pr.key;
+    return '<div class="card ptpl' + (cur ? " current" : "") + '"><div class="spread"><b>' + esc(pr.title) + "</b>" + (cur ? '<span class="pill up">برنامجك الحالي</span>' : "") + '</div><p class="small muted">' + esc(pr.desc) + "</p>" +
+      (cur ? "" : '<div><button class="btn sm ' + (armed ? "danger armed" : "") + '" data-act="useProg" data-v="' + pr.key + '">' + (armed ? "بيستبدل برنامجك الحالي (سجلك يبقى). اضغط للتأكيد" : "استخدم هالبرنامج") + "</button></div>") + "</div>";
+  }).join("") + "</section>";
+  return h;
+}
+function editorHtml() {
+  if (!S.plan && !S.draft) return noPlan();
+  if (!S.draft) S.draft = clone(S.plan);
+  const D = S.draft;
+  let h = '<div class="card"><div class="nums" style="grid-template-columns:1fr 1fr"><label for="ttlIn">اسم البرنامج<input id="ttlIn" data-pf="title" value="' + esc(D.title || "") + '" placeholder="برنامجي" style="text-align:right"></label>' +
+    '<label for="restSec">الراحة بعد كل سوبر ست (ث)<input id="restSec" type="number" inputmode="numeric" min="15" max="600" data-pf="rest" value="' + (D.rest || 90) + '"></label></div>' +
+    '<p class="small muted" style="margin-top:8px">زيادة الوزن لكل تمرين: لما تكمل أعلى عدد عدات في كل الجولات، يقترح عليك التطبيق الوزن الجديد بهالمقدار.</p></div>';
+  D.days.forEach((d, di) => {
+    h += '<section class="day-ed"><div class="spread"><input id="dn-' + di + '" aria-label="اسم اليوم" data-pf="dayName" data-d="' + di + '" value="' + esc(d.name) + '">' +
+      '<span class="row" style="gap:4px"><button class="btn sm ghost" data-act="mvD" data-d="' + di + '" data-dir="-1" aria-label="قدّم اليوم"' + (di === 0 ? " disabled" : "") + '>↑</button><button class="btn sm ghost" data-act="mvD" data-d="' + di + '" data-dir="1" aria-label="أخّر اليوم"' + (di === D.days.length - 1 ? " disabled" : "") + ">↓</button>" +
+      '<button class="btn danger sm ' + (S.armed === "day:" + di ? "armed" : "") + '" data-act="delDay" data-d="' + di + '">' + (S.armed === "day:" + di ? "متأكد؟ احذف" : "احذف") + "</button></span></div>" +
+      '<button class="chip" style="align-self:flex-start" data-act="cardioReq" data-d="' + di + '" aria-pressed="' + !!d.cardioRequired + '">' + (d.cardioRequired ? "✓ " : "") + "كارديو إلزامي بعد هاليوم</button>";
+    d.groups.forEach((g, gi) => {
+      const ss = g.ex.length > 1;
+      const shp = sharedPrimary(g);
+      h += '<div class="group' + (ss ? " ss" : "") + '"><div class="group-h"><span>' + (isCircuit(g) ? "دائرة " + (gi + 1) : ss ? "سوبر ست " + (gi + 1) : "تمرين " + (gi + 1)) + (shp ? ' <span class="pill down" title="التمرينين يشغلون نفس العضلة الأساسية">نفس العضلة: ' + esc(shp) + "</span>" : "") + '</span><span class="row" style="gap:4px">' +
+        '<button class="btn sm ghost" data-act="mvG" data-d="' + di + '" data-g="' + gi + '" data-dir="-1" aria-label="فوق"' + (gi === 0 ? " disabled" : "") + ">↑</button>" +
+        '<button class="btn sm ghost" data-act="mvG" data-d="' + di + '" data-g="' + gi + '" data-dir="1" aria-label="تحت"' + (gi === d.groups.length - 1 ? " disabled" : "") + ">↓</button>" +
+        (ss ? '<button class="btn sm ghost" data-act="unlink" data-d="' + di + '" data-g="' + gi + '">فك السوبر ست</button>' :
+          (gi < d.groups.length - 1 && d.groups[gi + 1].ex.length === 1 ? '<button class="btn sm ghost" data-act="link" data-d="' + di + '" data-g="' + gi + '">اربطه مع اللي تحته</button>' : "")) +
+        "</span></div>";
+      g.ex.forEach((ex, ei) => {
+        const p = 'data-d="' + di + '" data-g="' + gi + '" data-e="' + ei + '"', id = di + "-" + gi + "-" + ei;
+        h += '<div class="ex-ed"><div class="row" style="flex-wrap:nowrap">' + thumb(ex, ss ? LETTERS[ei] : gi + 1) + '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">' +
+                    '<input class="nm" id="nm-' + id + '" aria-label="اسم التمرين" placeholder="اسم التمرين" data-pf="name" ' + p + ' value="' + esc(ex.name) + '"></div>' +
+          '<button class="btn sm ghost" data-act="delEx" ' + p + ' aria-label="احذف التمرين" style="color:var(--danger)">' + (S.armed === "ex:" + id ? "متأكد؟" : "✕") + "</button></div>" +
+          '<div class="nums">' +
+          '<label for="st-' + id + '">جولات<input id="st-' + id + '" type="number" inputmode="numeric" min="1" max="10" data-pf="sets" ' + p + ' value="' + ex.sets + '"></label>' +
+          '<label for="mn-' + id + '">أقل عدات<input id="mn-' + id + '" type="number" inputmode="numeric" min="1" max="50" data-pf="min" ' + p + ' value="' + ex.min + '"></label>' +
+          '<label for="mx-' + id + '">أعلى عدات<input id="mx-' + id + '" type="number" inputmode="numeric" min="1" max="50" data-pf="max" ' + p + ' value="' + ex.max + '"></label>' +
+          '<label for="in-' + id + '">زيادة (كغ)<input id="in-' + id + '" type="number" inputmode="decimal" min="0" step="0.5" data-pf="inc" ' + p + ' value="' + ex.inc + '"></label>' +
+          "</div></div>";
+      });
+      if (g.ex.length < 8) h += '<div class="ex-ed" style="padding-top:0"><button class="btn sm ghost" data-act="addToG" data-d="' + di + '" data-g="' + gi + '">' + (g.ex.length < 2 ? "+ حوّله سوبر ست بتمرين ثاني" : g.ex.length === 2 ? "+ حوّله دائرة بتمرين ثالث" : "+ أضف تمرين للدائرة") + "</button></div>";
+      h += "</div>";
+    });
+    h += '<div class="row"><button class="btn sm" data-act="addSS" data-d="' + di + '">+ سوبر ست</button><button class="btn sm" data-act="addEx" data-d="' + di + '">+ تمرين منفرد</button></div></section>';
+  });
+  return h + '<button class="btn" data-act="addDay">+ أضف يوم</button>';
+}
+
+/* ---------- workout ---------- */
+function exLookup(id) { for (const d of S.plan ? S.plan.days : []) for (const g of d.groups) for (const e of g.ex) if (e.id === id) return e; return null; }
+function kcalLiveText() { const k = S.active ? kcalFor((Date.now() - S.active.start) / 1000) : null; return k != null ? "≈ " + k + " سعرة" : "أضف وزنك في المزيد للسعرات"; }
+function groupStatus(A, g) { let t = 0, d = 0; g.ex.forEach(e => (A.log[e.id] || []).forEach(s => { t++; if (s.done) d++; })); return { t, d }; }
+function currentGroup(A) { const i = A.day.groups.findIndex(g => { const s = groupStatus(A, g); return s.d < s.t; }); return i < 0 ? A.day.groups.length - 1 : i; }
+function demoHtml(ex) {
+  const own = photoGet(ex.id);
+  if (own) return '<button class="demo one" data-act="photo" data-ex="' + esc(ex.id) + '" aria-label="شرح التمرين"><img src="' + own + '" alt=""></button>';
+  if (STOCK.has(ex.id)) return '<button class="demo" data-act="photo" data-ex="' + esc(ex.id) + '" aria-label="شرح التمرين"><img src="' + stockSrc(ex.id, 0) + '" alt="بداية الحركة"><img src="' + stockSrc(ex.id, 1) + '" alt="نهاية الحركة"></button>';
+  return "";
+}
+function viewWorkout() {
+  const A = S.active, day = A.day;
+  let total = 0, done = 0;
+  for (const k in A.log) for (const s of A.log[k]) { total++; if (s.done) done++; }
+  const cur = currentGroup(A), open = S.wOpen != null ? S.wOpen : cur;
+  const curNames = day.groups[cur] ? day.groups[cur].ex.map(e => arName(e.id, e.name)).join(" + ") : "";
+  let h = '<section class="card stack"><div class="wbar"><div><span class="eyebrow">تمرين جاري · بدأت ' + esc(timeFmt(new Date(A.start).toISOString())) + "</span><h2>" + esc(day.name) + '</h2></div><div class="clockbox"><span class="clock" id="elapsed">' + mmss((Date.now() - A.start) / 1000) + '</span><span class="small muted" id="kcalLive">' + kcalLiveText() + "</span></div></div>" +
+    '<div class="progress-line" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><i style="width:' + (total ? Math.round(done / total * 100) : 0) + '%"></i></div>' +
+    '<div class="spread small"><span class="muted"><span class="num">' + done + "/" + total + "</span> جولة خلصت</span>" + (done < total ? '<span><span class="muted">الحالي:</span> <b>' + esc(curNames) + "</b></span>" : "<b>خلصت كل الجولات</b>") + "</div></section>";
+  day.groups.forEach((g, gi) => {
+    const st = groupStatus(A, g), ss = g.ex.length > 1, isDone = st.d === st.t;
+    if (gi !== open) {
+      h += '<button class="wg-h' + (isDone ? " done" : "") + '" data-act="wOpen" data-g="' + gi + '"><span class="idx">' + (isDone ? "✓" : gi + 1) + '</span><span class="n">' + (isCircuit(g) ? "دائرة: " + g.ex.length + " تمارين × " + Math.max(...g.ex.map(e => e.sets)) + " دورات" : g.ex.map(e => esc(arName(e.id, e.name))).join(" + ")) + "</span>" +
+        '<span class="small muted num">' + st.d + "/" + st.t + "</span></button>";
+      return;
+    }
+    h += '<div class="group' + (ss ? " ss" : "") + '"><div class="group-h"><span>' + (isCircuit(g) ? "دائرة · " + g.ex.length + " تمارين ورا بعض بدون راحة، وبعدها راحة وتعيد · " + Math.max(...g.ex.map(e => e.sets)) + " دورات" : ss ? "سوبر ست " + (gi + 1) + " · بدّل بين التمرينين بدون راحة" : "تمرين " + (gi + 1)) + "</span>" + (gi === cur && !isDone ? '<span class="current-tag">الحالي</span>' : '<span class="small muted num">' + st.d + "/" + st.t + "</span>") + "</div>";
+    g.ex.forEach((ex, ei) => {
+      const sg = suggest(ex), hist = history(ex.id);
+      const rows = A.log[ex.id] || [], pv = (A.prev && A.prev[ex.id]) || [];
+      const allDone = rows.length && rows.every(x => x.done), better = allDone && exImproved(A, ex.id);
+      h += '<div class="ex">' + demoHtml(ex) + '<div class="ex-h">' + (ss ? '<span class="mark">' + LETTERS[ei] + "</span>" : "") + '<div style="min-width:0;flex:1"><div class="ex-name">' + esc(arName(ex.id, ex.name)) + "</div>" +
+        (enName(ex.id, ex.name) ? '<div class="ex-en">' + esc(ex.name) + "</div>" : "") +
+        '<div class="ex-target"><span class="num">' + ex.sets + " × " + rng(ex) + "</span> عدات</div>" + musLine(ex.id) + '<div class="exlinks">' + techBtn(ex) + noteLine(ex.id) + "</div>" +
+        (better ? '<span class="fire' + (S.fresh === ex.id + ":done" ? " fresh" : "") + '">↑ تحسنت عن آخر مرة</span>' : "") + "</div></div>" +
+        '<div class="sug"><span class="pill ' + sg.kind + '">' + KIND[sg.kind] + "</span><span>" + esc(sg.text) + "</span></div>" +
+        '<div class="sets"><div class="set-head"><span>#</span><span>آخر مرة</span><span>الوزن (كغ)</span><span>العدات</span><span>تم</span></div>';
+      rows.forEach((s, i) => {
+        h += '<div class="set' + (s.done ? " done" : "") + '"><span class="i">' + (i + 1) + "</span>" +
+          (pv[i] ? '<div class="prev" aria-label="آخر مرة ' + fmt(pv[i].w) + " كغ " + pv[i].r + ' عدات"><b class="num">' + fmt(pv[i].w) + '</b><small>كغ × <span class="num">' + pv[i].r + "</span></small></div>" : '<div class="prev none">' + (hist.length ? "—" : "أول مرة") + "</div>") +
+          '<div class="field"><input id="w-' + esc(ex.id) + "-" + i + '" inputmode="decimal" autocomplete="off" aria-label="الوزن للجولة ' + (i + 1) + '" data-in="w" data-ex="' + esc(ex.id) + '" data-i="' + i + '" value="' + esc(s.w) + '" placeholder="' + (sg.w != null ? fmt(sg.w) : "") + '"><span>كغ</span></div>' +
+          '<div class="field"><input id="r-' + esc(ex.id) + "-" + i + '" inputmode="numeric" autocomplete="off" aria-label="العدات للجولة ' + (i + 1) + '" data-in="r" data-ex="' + esc(ex.id) + '" data-i="' + i + '" value="' + esc(s.r) + '" placeholder="' + sg.r + '"><span>عدة</span></div>' +
+          '<button class="tick" data-act="tick" data-ex="' + esc(ex.id) + '" data-i="' + i + '" aria-pressed="' + !!s.done + '" aria-label="خلصت الجولة ' + (i + 1) + '">' + ICON.tick + "</button>";
+        const c = s.done ? cmpSet(rowVal(s), pv[i]) : null;
+        h += (c ? '<div class="cmp"><span class="delta ' + c.k + (S.fresh === ex.id + ":" + i ? " fresh" : "") + '">' + c.t + "</span></div>" : "") + "</div>";
+      });
+      h += '</div><div class="row"><button class="btn sm ghost" data-act="addSet" data-ex="' + esc(ex.id) + '">+ جولة</button>' + (rows.length > 1 ? '<button class="btn sm ghost" data-act="rmSet" data-ex="' + esc(ex.id) + '">− جولة</button>' : "") + "</div></div>";
+    });
+    h += "</div>";
+  });
+  h += '<button class="btn cta big" data-act="finish">إنهاء التمرين وحفظه</button>' +
+    '<button class="btn danger ' + (S.armed === "cancel" ? "armed" : "") + '" data-act="cancel">' + (S.armed === "cancel" ? "اضغط مرة ثانية لإلغاء التمرين بدون حفظ" : "إلغاء التمرين") + "</button>";
+  return h;
+}
+
+/* ---------- charts ---------- */
+function seriesFor(exId, metric) {
+  return history(exId).map(x => {
+    const v = metric === "top" ? Math.max(...x.sets.map(s => s.w)) : metric === "vol" ? x.sets.reduce((a, s) => a + s.w * s.r, 0) : Math.max(...x.sets.map(s => e1rm(s.w, s.r)));
+    return { date: x.date, v: r1(v), sets: x.sets };
+  });
+}
+function niceTicks(min, max, n) {
+  if (min === max) { min = min - 1; max = max + 1; }
+  const raw = (max - min) / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag;
+  const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * mag;
+  const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step, t = [];
+  for (let v = lo; v <= hi + step / 2; v += step) t.push(r1(v));
+  return t;
+}
+function chart(pts, unit) {
+  const W = 360, H = 200, Lm = 18, R = 40, T = 20, B = 26; // RTL: oldest point on the right, newest on the left
+  const vs = pts.map(p => p.v);
+  const ticks = niceTicks(Math.min(...vs), Math.max(...vs), 4);
+  const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+  const X = i => pts.length === 1 ? (Lm + (W - R)) / 2 : (W - R) - i * (W - Lm - R) / (pts.length - 1);
+  const Y = v => T + (H - T - B) * (1 - (v - y0) / (y1 - y0 || 1));
+  let s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="رسم التطور">';
+  ticks.forEach(t => { s += '<line x1="' + Lm + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="var(--border)" stroke-width="1"/><text x="' + (W - R + 8) + '" y="' + (Y(t) + 4) + '" text-anchor="start">' + fmt(t) + "</text>"; });
+  const line = pts.map((p, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p.v).toFixed(1)).join(" ");
+  if (pts.length > 1) {
+    s += '<path d="' + line + " L" + X(pts.length - 1).toFixed(1) + " " + Y(y0) + " L" + X(0).toFixed(1) + " " + Y(y0) + ' Z" fill="var(--secondary)" fill-opacity=".12"/>';
+    s += '<path d="' + line + '" fill="none" stroke="var(--secondary)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  pts.forEach((p, i) => { const end = i === pts.length - 1; s += '<circle cx="' + X(i) + '" cy="' + Y(p.v) + '" r="' + (end ? 5 : 3) + '" fill="' + (end ? "var(--text-primary)" : "var(--surface)") + '" stroke="' + (end ? "var(--text-primary)" : "var(--secondary)") + '" stroke-width="2"/>'; });
+  const li = pts.length - 1, lx = X(li), anchor = pts.length === 1 ? "middle" : "start";
+  s += '<text class="lbl-end" x="' + lx + '" y="' + (Y(pts[li].v) - 11) + '" text-anchor="' + anchor + '">' + fmt(pts[li].v) + " " + unit + "</text>";
+  const dl = d => dateFmt(d, { day: "numeric", month: "short" });
+  s += '<text x="' + X(0) + '" y="' + (H - 8) + '" text-anchor="' + (pts.length === 1 ? "middle" : "end") + '">' + esc(dl(pts[0].date)) + "</text>";
+  if (pts.length > 1) s += '<text x="' + lx + '" y="' + (H - 8) + '" text-anchor="start">' + esc(dl(pts[li].date)) + "</text>";
+  return s + "</svg>";
+}
+function barChart(items, label) {
+  const W = 360, H = 170, Lm = 8, R = 8, T = 20, B = 24, n = items.length;
+  const max = Math.max(1, ...items.map(i => i.v)), bw = (W - Lm - R) / n;
+  let s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(label) + '"><line x1="' + Lm + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="var(--border)"/>';
+  items.forEach((it, i) => {
+    const h = (H - T - B) * it.v / max, x = Lm + (n - 1 - i) * bw + bw * 0.18, w = bw * 0.64, last = i === n - 1;
+    s += '<rect x="' + x.toFixed(1) + '" y="' + (H - B - h).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" rx="3" fill="' + (last ? "var(--text-primary)" : "var(--secondary)") + '"/>';
+    if (it.v > 0) s += '<text class="bv" x="' + (x + w / 2).toFixed(1) + '" y="' + (H - B - h - 5).toFixed(1) + '" text-anchor="middle">' + esc(it.t) + "</text>";
+    s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + esc(it.label) + "</text>";
+  });
+  return s + "</svg>";
+}
+function periodBuckets(range) {
+  const out = [], list = sorted();
+  if (range === "month") {
+    const now = new Date();
+    for (let i = 5; i >= 0; i--) {
+      const st = new Date(now.getFullYear(), now.getMonth() - i, 1), en = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
+      const ss = list.filter(s => { const t = new Date(s.date); return t >= st && t < en; });
+      let lbl = ""; try { lbl = st.toLocaleDateString("ar-SA-u-nu-latn-ca-gregory", { month: "short" }); } catch (e) { lbl = String(st.getMonth() + 1); }
+      out.push({ label: lbl, ss });
+    }
+  } else {
+    for (let i = 7; i >= 0; i--) {
+      const st = weekStart(-i), en = new Date(st); en.setDate(en.getDate() + 7);
+      out.push({ label: st.getDate() + "/" + (st.getMonth() + 1), ss: list.filter(s => { const t = new Date(s.date); return t >= st && t < en; }) });
+    }
+  }
+  return out;
+}
+
+/* ---------- statistics ---------- */
+function prList() {
+  const ids = new Set(); sorted().forEach(s => (s.entries || []).forEach(e => ids.add(e.exId)));
+  return [...ids].map(id => {
+    const h = history(id); if (!h.length) return null;
+    let best = null, bestE = 0;
+    h.forEach(x => x.sets.forEach(st => { if (!best || st.w > best.w || (st.w === best.w && st.r > best.r)) best = { w: st.w, r: st.r, date: x.date }; bestE = Math.max(bestE, e1rm(st.w, st.r)); }));
+    return { id, name: arName(id, h[h.length - 1].name), best, e1: bestE };
+  }).filter(Boolean).sort((a, b) => (a.best.date < b.best.date ? 1 : -1));
+}
+function viewStats() {
+  const list = sorted(), range = S.statRange || "week";
+  let h = '<section class="spread"><h2>إحصائياتي</h2><div class="seg" role="group" aria-label="الفترة"><button data-act="statRange" data-v="week" aria-pressed="' + (range === "week") + '">أسبوعي</button><button data-act="statRange" data-v="month" aria-pressed="' + (range === "month") + '">شهري</button></div></section>';
+  const totalVol = list.reduce((a, s) => a + sessVol(s), 0), prs = prList();
+  h += '<div class="tiles"><div class="tile"><b>' + list.length + '</b><span>كل التمارين</span></div><div class="tile"><b>' + kfmt(totalVol) + '</b><span>الحجم الكلي (كغ)</span></div><div class="tile"><b>' + prs.length + "</b><span>أرقام قياسية</span></div></div>";
+  if (!list.length) return h + calendarHtml(list) + bodyHtml() + emptyState("إحصائياتك بتطلع هنا", "سجّل أول تمرين، وبعدها تشوف عدد تمارينك وحجمها وأرقامك القياسية وتطور كل تمرين.", '<button class="btn cta" data-act="go" data-v="home">ابدأ تمرين</button>');
+  const b = periodBuckets(range);
+  h += '<section class="card stack"><div class="sec-h"><h3>عدد التمارين</h3><span class="small muted">' + (range === "week" ? "آخر ٨ أسابيع" : "آخر ٦ شهور") + "</span></div>" +
+    barChart(b.map(x => ({ label: x.label, v: x.ss.length, t: String(x.ss.length) })), "عدد التمارين") + "</section>";
+  h += '<section class="card stack"><div class="sec-h"><h3>حجم التمرين الكلي</h3><span class="small muted">الوزن × العدات (كغ)</span></div>' +
+    barChart(b.map(x => { const v = x.ss.reduce((a, s) => a + sessVol(s), 0); return { label: x.label, v, t: kfmt(v) }; }), "حجم التمرين") + "</section>";
+  h += calendarHtml(list);
+  // weight progression per exercise
+  const known = new Map();
+  allEx(S.plan).forEach(e => known.set(e.id, arName(e.id, e.name)));
+  list.forEach(s => (s.entries || []).forEach(en => { if (!known.has(en.exId)) known.set(en.exId, arName(en.exId, en.name)); }));
+  const withData = [...known.keys()].filter(id => history(id).length);
+  if (!S.progEx || !known.has(S.progEx)) S.progEx = withData[0] || [...known.keys()][0];
+  const pts = seriesFor(S.progEx, S.progMetric);
+  h += '<section class="card stack"><h3>تطور الأوزان</h3>' +
+    '<select class="inp" id="progEx" data-in="progEx" aria-label="اختر التمرين">' + [...known.entries()].map(([id, n]) => '<option value="' + esc(id) + '"' + (id === S.progEx ? " selected" : "") + ">" + esc(n) + (history(id).length ? "" : " (بدون سجل)") + "</option>").join("") + "</select>" +
+    '<div class="seg" role="group" aria-label="المقياس">' + [["top", "أعلى وزن"], ["e1rm", "القوة التقديرية"], ["vol", "الحجم"]].map(([k, l]) => '<button data-act="metric" data-v="' + k + '" aria-pressed="' + (S.progMetric === k) + '">' + l + "</button>").join("") + "</div>";
+  if (!pts.length) h += '<div class="note">ما فيه سجل لهالتمرين للحين.</div>';
+  else {
+    const diff = pts[pts.length - 1].v - pts[0].v;
+    h += '<div style="overflow-x:auto">' + chart(pts, "كغ") + '</div><div class="row small"><span class="pill ' + (diff > 0 ? "up" : diff < 0 ? "down" : "hold") + '">' + (diff > 0 ? "+" : "") + fmt(diff) + " كغ من أول جلسة</span><span class=\"pill pr\">أفضل " + fmt(Math.max(...pts.map(p => p.v))) + " كغ</span></div>";
+  }
+  h += "</section>";
+  // personal records
+  const shown = S.prAll ? prs : prs.slice(0, 6);
+  h += '<section class="card stack"><div class="sec-h"><h3>أرقامك القياسية</h3>' + (prs.length > 6 ? '<button class="linkbtn" data-act="prAll">' + (S.prAll ? "أقل" : "عرض الكل (" + prs.length + ")") + "</button>" : "") + "</div><div>" +
+    shown.map(p => '<div class="pr-row"><span class="ex-name">' + esc(p.name) + '</span><span class="v">' + fmt(p.best.w) + " كغ × " + p.best.r + '</span><span class="d">' + esc(dateFmt(p.best.date)) + '</span><span class="d" style="text-align:left">قوة تقديرية ' + fmt(p.e1) + " كغ</span></div>").join("") + "</div></section>";
+  h += volumeHtml() + bodyHtml();
+  h += '<section class="card"><h3 style="margin-bottom:6px">سجل التمارين</h3><div>';
+  list.slice().reverse().forEach(s => {
+    const open = S.openSess === s.id;
+    h += '<div class="sess"><button data-act="openSess" data-id="' + esc(s.id) + '" aria-expanded="' + open + '"><span><b>' + esc(s.dayName || "تمرين") + '</b> <span class="muted small">' + esc(dateFmt(s.date)) + '</span></span><span class="muted small"><span class="num">' + sessSets(s) + "</span> جولة</span></button>";
+    if (open) h += '<div class="sess-body"><div class="small muted">' + sessMeta(s) + "</div>" + (s.entries || []).map(en => '<div class="spread"><span class="ex-name">' + esc(arName(en.exId, en.name)) + '</span><span class="num muted">' + esc(setsText(en.sets)) + "</span></div>").join("") +
+      '<div><button class="btn danger sm ' + (S.armed === "del:" + s.id ? "armed" : "") + '" data-act="delSess" data-id="' + esc(s.id) + '">' + (S.armed === "del:" + s.id ? "اضغط مرة ثانية للحذف" : "احذف الجلسة") + "</button></div></div>";
+    h += "</div>";
+  });
+  return h + "</div></section>";
+}
+
+/* ---------- more: profile and settings ---------- */
+function viewMore() {
+  if (S.plan && !S.draft) S.draft = clone(S.plan);
+  const D = S.draft || {};
+  const ini = (D.uname || "ق").trim().charAt(0);
+  const bmrV = D.bw > 0 && D.height > 0 && D.age > 0 ? Math.round(10 * D.bw + 6.25 * D.height - 5 * D.age + (D.sex === "f" ? -161 : 5)) : 0;
+  let h = '<section class="sec-h"><h2>المزيد</h2></section>';
+  if (!S.plan) return h + noPlan();
+  const td = Array.isArray(D.trainDays) ? D.trainDays : [];
+  h += '<section class="card stack"><div class="profile-h"><div class="avatar">' + esc(ini) + '</div><div><b>' + esc(D.uname || "ملفك الشخصي") + '</b><br><span class="small muted">' + (bmrV ? "معدل الحرق وأنت مرتاح ≈ " + bmrV + " سعرة/اليوم" : "أكمل بياناتك عشان تكون السعرات أدق") + "</span></div></div>" +
+    '<div class="form-grid"><label class="full" for="unIn">اسمك<input id="unIn" data-pf="uname" value="' + esc(D.uname || "") + '" placeholder="اسمك للتحية"></label>' +
+    '<label for="bwIn">الوزن (كغ)<input id="bwIn" type="number" inputmode="decimal" min="30" max="300" step="0.5" data-pf="bw" value="' + (D.bw || "") + '" placeholder="80"></label>' +
+    '<label for="htIn">الطول (سم)<input id="htIn" type="number" inputmode="numeric" min="120" max="230" data-pf="height" value="' + (D.height || "") + '" placeholder="175"></label>' +
+    '<label for="ageIn">العمر<input id="ageIn" type="number" inputmode="numeric" min="12" max="100" data-pf="age" value="' + (D.age || "") + '" placeholder="28"></label>' +
+    '<label for="sexIn">الجنس<select id="sexIn" data-pf="sex"><option value="m"' + (D.sex !== "f" ? " selected" : "") + '>ذكر</option><option value="f"' + (D.sex === "f" ? " selected" : "") + ">أنثى</option></select></label></div>" +
+    '<p class="small muted">السعرات تنحسب بمعادلة ميفلين (معدل حرقك) × جهد تمارين المقاومة. وزنك يتحدث تلقائياً لما تسجله في إحصائياتي.</p></section>';
+  h += '<section class="card stack"><div class="sec-h"><h3>أيام التمرين</h3><span class="small muted">' + (td.length ? td.length + " أيام بالأسبوع" : "ما حددت") + '</span></div><div class="chips" role="group" aria-label="أيام التمرين">' +
+    SAT_FIRST.map(d => '<button class="chip" data-act="trainDay" data-d="' + d + '" aria-pressed="' + td.includes(d) + '">' + WD_FULL[d] + "</button>").join("") + "</div>" +
+    '<div class="stack"><b class="small">الأسبوع يبدأ من</b><div class="seg" role="group" aria-label="بداية الأسبوع">' + [[6, "السبت"], [0, "الأحد"], [1, "الاثنين"]].map(([v, l]) => '<button data-act="weekStartSet" data-v="' + v + '" aria-pressed="' + ((D.weekStart != null ? D.weekStart : 6) === v) + '">' + l + "</button>").join("") + "</div></div>" +
+    '<p class="small muted">أيام التمرين تحدد هدفك الأسبوعي (عدد التمارين) وجدول التمارين الجاية. وإذا ما حددتها، الهدف يكون عدد أيام برنامجك.</p></section>';
+  h += '<section class="card"><div class="menu">' +
+    '<button data-act="go" data-v="coach">' + ICON.coach + "<span>المدرب<br><small>اسأله عن تطورك، والتكنيك، وتعديل البرنامج</small></span>‹</button>" +
+    '<button data-act="go" data-v="programs">' + ICON.prog2 + "<span>البرنامج والتمارين<br><small>عدّل الأيام والجولات والعدات</small></span>‹</button>" +
+    '<button data-act="go" data-v="stats">' + ICON.stats + "<span>الوزن والقياسات<br><small>في إحصائياتي</small></span>‹</button></div></section>";
+  h += gymPhotosHtml();
+  h += '<section class="card stack"><h3>نسخة احتياطية</h3><p class="small muted">' + (S.mode === "db" ? "بياناتك محفوظة في حسابك. النسخة الاحتياطية للاحتياط فقط." : "بياناتك محفوظة في هالجهاز بس. انسخ نسخة احتياطية بين فترة وفترة.") + "</p>" +
+    '<div class="row"><button class="btn sm" data-act="exportCopy">انسخ النسخة الاحتياطية</button></div>' +
+    '<textarea class="inp" id="backup" aria-label="النسخة الاحتياطية" placeholder="الصق هنا نسخة احتياطية عشان تسترجعها">' + esc(S.exportText) + "</textarea>" +
+    '<div class="row"><button class="btn sm ' + (S.armed === "import" ? "danger armed" : "") + '" data-act="importRun">' + (S.armed === "import" ? "بيستبدل برنامجك ويضيف الجلسات. اضغط للتأكيد" : "استرجع من النص") + "</button></div></section>";
+  h += '<section class="card stack"><div class="row">' + '<span style="width:40px;height:40px;border-radius:10px;overflow:hidden;display:block">' + LOGO + '</span><div><b>قوام · QAWAM</b><br><span class="small muted">توازن، قوة، وثبات.</span></div></div>' +
+    '<p class="small muted">الصور التوضيحية للتمارين من Free Exercise DB (ملكية عامة). السعرات تقديرية، وساعة تقيس النبض تكون أدق.</p></section>';
+  return h;
+}
+
+/* ---------- overlays ---------- */
+function sheetFacts(id) {
+  const ex = exLookup(id) || libEx.get(id), h = history(id);
+  const last = h.length ? Math.max(...h[h.length - 1].sets.map(s => s.w)) : null, best = h.length ? Math.max(...h.flatMap(x => x.sets.map(s => s.w))) : null;
+  let out = '<div class="factrow"><div class="fact"><b class="num">' + (ex ? ex.sets + "×" + rng(ex) : "—") + '</b><span>جولات × عدات</span></div><div class="fact"><b><span class="num">' + ((S.plan && S.plan.rest) || 90) + '</span> ث</b><span>الراحة</span></div>' +
+    '<div class="fact"><b>' + (last != null ? '<span class="num">' + fmt(last) + "</span> كغ" : "—") + "</b><span>" + (best != null && best > last ? "آخر وزن · أفضل " + fmt(best) : "آخر وزن") + "</span></div></div>";
+  const pts = seriesFor(id, "top");
+  if (pts.length > 1) out += '<div style="overflow-x:auto">' + chart(pts.slice(-12), "كغ") + "</div>";
+  if (ex) { const sg = suggest(ex); out += '<div class="sug"><span class="pill ' + sg.kind + '">' + KIND[sg.kind] + "</span><span>" + esc(sg.text) + "</span></div>"; }
+  return out;
+}
+function renderOverlay() {
+  if (S.cardio) { document.getElementById("overlay").innerHTML = cardioSheet(); return; }
+  const o = document.getElementById("overlay");
+  if (S.photoView) {
+    const id = S.photoView, src = photoGet(id), stock = !src && STOCK.has(id);
+    loadTech(id);
+    o.innerHTML = '<div class="scrim" data-act="closeOv"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="phh">' +
+      '<span class="eyebrow">التمرين</span><div><h2 id="phh">' + esc(arName(id)) + "</h2>" + (AR[id] ? '<div class="ex-en">' + esc(exName(id)) + "</div>" : "") + "</div>" + sheetFacts(id) +
+      (src ? '<img class="viewer-img" src="' + src + '" alt="صورة جهاز ناديك">' : "") +
+      (stock ? '<div class="stock"><figure><img class="viewer-img" src="' + stockSrc(id, 0) + '" alt=""><figcaption>البداية</figcaption></figure><figure><img class="viewer-img" src="' + stockSrc(id, 1) + '" alt=""><figcaption>النهاية</figcaption></figure></div>' : "") +
+      (!src && !stock ? '<button class="addphoto" data-act="photoChange" data-ex="' + esc(id) + '">' + ICON.cam + "أضف صورة الجهاز</button>" : "") +
+      noteEditor(id) + musSheet(id) + techHtml(id) +
+      '<div class="row"><button class="btn" data-act="photoChange" data-ex="' + esc(id) + '">' + (src ? "غيّر الصورة" : "صوّر جهاز ناديك") + "</button>" +
+      (src ? '<button class="btn danger ' + (S.armed === "photo:" + id ? "armed" : "") + '" data-act="photoDel" data-ex="' + esc(id) + '">' + (S.armed === "photo:" + id ? "اضغط مرة ثانية للحذف" : (STOCK.has(id) ? "ارجع للصورة التوضيحية" : "احذف الصورة")) + "</button>" : "") +
+      '<button class="btn ghost" data-act="closeOv">إغلاق</button></div></div></div>';
+    return;
+  }
+  if (!S.summary) { o.innerHTML = ""; return; }
+  const sm = S.summary;
+  o.innerHTML = '<div class="scrim" data-act="closeOv"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sumh">' +
+    '<span class="eyebrow">انحفظ التمرين</span><h2 id="sumh">عاش! خلصت ' + esc(sm.dayName) + "</h2>" +
+    '<div class="tiles"><div class="tile"><b>' + Math.round(sm.min) + '</b><span>دقيقة</span></div><div class="tile"><b>' + (sm.kcal != null ? sm.kcal : "—") + '</b><span>سعرة تقديرية</span></div><div class="tile"><b>' + sm.sets + "</b><span>جولة</span></div></div>" +
+    (sm.cardio ? '<p class="small" style="margin:0">' + esc(cardioText(sm.cardio)) + (sm.cardio.kcal ? " · ≈ " + sm.cardio.kcal + " سعرة" : "") + "</p>" : "") +
+    '<p class="small muted" style="margin:0">من ' + esc(timeFmt(sm.start)) + " إلى " + esc(timeFmt(sm.end)) + ' · الحجم <span class="num">' + Math.round(sm.vol) + "</span> كغ" + (sm.kcal == null ? " · أضف وزنك في الخطة عشان نحسب السعرات" : "") + "</p>" +
+    (sm.prs.length ? '<div style="display:flex;flex-direction:column;gap:6px"><b>أرقام قياسية جديدة</b>' + sm.prs.map(p => '<div class="spread"><span class="ex-name">' + esc(p.name) + '</span><span class="pill pr">' + esc(p.text) + "</span></div>").join("") + "</div>" : "") +
+    ((sm.improved || []).length ? '<div style="display:flex;flex-direction:column;gap:6px"><b>تحسنت عن آخر مرة في</b>' + sm.improved.map(n => '<div class="spread"><span class="ex-name">' + esc(n) + '</span><span class="delta up">↑ تحسن</span></div>').join("") + "</div>" : "") +
+    (!sm.prs.length && !(sm.improved || []).length ? '<p class="muted" style="margin:0">نفس أرقام آخر مرة. الثبات نفسه تقدّم، والجلسة الجاية زد عدة.</p>' : "") +
+    '<button class="btn primary big" data-act="closeOv">تمام</button></div></div>';
+}
+function renderRest() {
+  const box = document.getElementById("restbox");
+  if (!box) return;
+  if (!S.rest) { box.innerHTML = ""; return; }
+  const left = (S.rest.end - Date.now()) / 1000;
+  const over = left <= 0;
+  box.innerHTML = '<div class="rest' + (over ? " over" : "") + '" role="timer" aria-live="off"><span class="t" id="restT">' + (over ? "+" + mmss(-left) : mmss(left)) + '</span><span class="lbl">' + (over ? "خلصت الراحة. ابدأ الجولة الجاية" : "راحة بعد " + esc(S.rest.label)) + "</span>" +
+    '<button data-act="rest15">+15</button><button data-act="restSkip">' + (over ? "تم" : "تخطَّ") + "</button></div>";
+}
+let toastT = 0;
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2800); }
+
+/* ---------- ticker ---------- */
+let audio = null, wake = null;
+function beep() {
+  try { if (!audio) return; const now = audio.currentTime; [0, .25].forEach(d => { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.0001, now + d); g.gain.exponentialRampToValueAtTime(.3, now + d + .02); g.gain.exponentialRampToValueAtTime(.0001, now + d + .18); o.connect(g).connect(audio.destination); o.start(now + d); o.stop(now + d + .2); }); } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+}
+setInterval(() => {
+  const el = document.getElementById("elapsed");
+  if (el && S.active) { el.textContent = mmss((Date.now() - S.active.start) / 1000); const kl = document.getElementById("kcalLive"); if (kl) kl.textContent = kcalLiveText(); }
+  if (S.rest) {
+    const left = (S.rest.end - Date.now()) / 1000;
+    if (left <= 0 && !S.rest.fired) { S.rest.fired = true; beep(); renderRest(); }
+    const t = document.getElementById("restT");
+    if (t) t.textContent = left <= 0 ? "+" + mmss(-left) : mmss(left);
+    if (left < -120) { S.rest = null; renderRest(); }
+  }
+}, 250);
+
+/* ---------- actions ---------- */
+let activeT = 0;
+function saveActive() {
+  if (S.active) S.active.updatedAt = Date.now();
+  lsSet("gv.active", S.active);
+  if (S.mode === "db") { clearTimeout(activeT); activeT = setTimeout(pushActive, 600); }
+}
+async function pushActive() {
+  clearTimeout(activeT);
+  if (S.mode !== "db" || !S.db) return;
+  try { if (S.active) await S.db.doc("state/active").set({ a: S.active }); else await S.db.doc("state/active").delete(); } catch (e) {}
+}
+function startWorkout(dayId) {
+  const day = S.plan.days.find(d => d.id === dayId); if (!day) return;
+  const log = {}, prev = {};
+  day.groups.forEach(g => g.ex.forEach(ex => {
+    const h = history(ex.id), last = h.length ? h[h.length - 1].sets : [], sg = suggest(ex);
+    prev[ex.id] = last;
+    // start from the last weight used; when the plan says go up or down, start from the new weight
+    log[ex.id] = Array.from({ length: ex.sets }, (_, i) => {
+      let w = "";
+      if ((sg.kind === "up" || sg.kind === "down") && sg.w != null) w = fmt(sg.w);
+      else if (last[i]) w = fmt(last[i].w);
+      else if (last.length) w = fmt(last[last.length - 1].w);
+      return { w, r: "", done: false };
+    });
+  }));
+  S.active = { id: uid(), start: Date.now(), day: clone(day), log, prev };
+  saveActive(); S.pickDay = null;
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (AC && !audio) audio = new AC(); } catch (e) {}
+  try { navigator.wakeLock && navigator.wakeLock.request("screen").then(w => { wake = w; }).catch(() => {}); } catch (e) {}
+  S.wOpen = null; go("workout");
+}
+function findInActive(exId) {
+  for (const g of S.active.day.groups) { const i = g.ex.findIndex(e => e.id === exId); if (i >= 0) return { g, ex: g.ex[i], isLast: i === g.ex.length - 1 }; }
+  return null;
+}
+function tick(exId, i) {
+  const row = S.active.log[exId][i];
+  const f = findInActive(exId);
+  if (row.done) { row.done = false; S.fresh = null; saveActive(); render(); return; }
+  const sg = suggest(f.ex);
+  const w = row.w !== "" ? parseFloat(String(row.w).replace(",", ".")) : sg.w;
+  const r = row.r !== "" ? parseInt(row.r, 10) : sg.r;
+  if (w == null || isNaN(w)) { toast("اكتب الوزن أول (اكتب 0 لو بوزن جسمك)"); const el = document.getElementById("w-" + exId + "-" + i); el && el.focus(); return; }
+  if (!r || isNaN(r)) { toast("اكتب عدد العدات"); return; }
+  row.w = fmt(w); row.r = String(r); row.done = true; S.wOpen = null;
+  const pv = (S.active.prev && S.active.prev[exId]) || [];
+  const c = cmpSet(rowVal(row), pv[i]);
+  S.fresh = exId + ":" + i;
+  if (c && c.k === "up") { try { navigator.vibrate && navigator.vibrate(35); } catch (x) {} }
+  if (S.active.log[exId].every(x => x.done) && exImproved(S.active, exId)) { S.fresh = exId + ":done"; toast("↑ تحسنت في " + f.ex.name); }
+  // carry weight forward to the next empty set of the same exercise
+  const nx = S.active.log[exId][i + 1];
+  if (nx && nx.w === "" && !nx.done) nx.w = row.w;
+  saveActive();
+  if (f.isLast) { S.rest = { end: Date.now() + ((S.plan && S.plan.rest) || 90) * 1000, label: f.g.ex.length > 1 ? "السوبر ست" : "الجولة", fired: false }; }
+  render();
+}
+async function finish(cardio) {
+  const A = S.active;
+  const entries = [];
+  A.day.groups.forEach(g => g.ex.forEach(ex => {
+    const sets = (A.log[ex.id] || []).filter(s => s.done).map(s => ({ w: parseFloat(s.w) || 0, r: parseInt(s.r, 10) || 0 }));
+    if (sets.length) entries.push({ exId: ex.id, name: ex.name, sets });
+  }));
+  if (!entries.length) { toast("ما سجلت ولا جولة. اضغط ✓ بعد كل جولة."); return; }
+  const prs = [];
+  entries.forEach(en => {
+    const h = history(en.exId);
+    if (!h.length) return;
+    const prevBest = Math.max(...h.flatMap(x => x.sets.map(s => e1rm(s.w, s.r))));
+    const prevTop = Math.max(...h.flatMap(x => x.sets.map(s => s.w)));
+    const nowBest = Math.max(...en.sets.map(s => e1rm(s.w, s.r)));
+    const nowTop = Math.max(...en.sets.map(s => s.w));
+    if (nowTop > prevTop) prs.push({ name: en.name, text: "أثقل وزن " + fmt(nowTop) + " كغ" });
+    else if (nowBest > prevBest + 0.05) prs.push({ name: en.name, text: "قوة تقديرية " + fmt(nowBest) + " كغ" });
+  });
+  const s = { id: A.id, date: new Date(A.start).toISOString(), dayId: A.day.id, dayName: A.day.name, durationSec: Math.round((Date.now() - A.start) / 1000), endedAt: new Date().toISOString(), entries };
+  if (cardio && cardio.min > 0) { const ck = cardioKcal(cardio); cardio.kcal = ck || null; s.cardio = [cardio]; }
+  s.kcal = kcalFor(s.durationSec);
+  if (s.kcal != null && s.cardio) s.kcal += s.cardio[0].kcal || 0;
+  try { await putSession(s); } catch (e) { writeErr(e); return; }
+  const improved = entries.filter(en => exImproved(A, en.exId) && !prs.some(p => p.name === en.name)).map(en => en.name);
+  S.summary = { cardio: s.cardio ? s.cardio[0] : null, improved, dayName: s.dayName, sets: entries.reduce((a, e) => a + e.sets.length, 0), vol: entries.reduce((a, e) => a + e.sets.reduce((b, x) => b + x.w * x.r, 0), 0), min: s.durationSec / 60, prs, kcal: s.kcal, start: s.date, end: s.endedAt };
+  S.active = null; S.rest = null; saveActive(); S.view = "home"; try { location.hash = "home"; } catch (x) {}
+  try { wake && wake.release(); } catch (e) {} wake = null;
+  render();
+}
+function validDraft(D) {
+  if (!D.days.length) return "أضف يوم واحد على الأقل.";
+  for (const d of D.days) {
+    if (!String(d.name).trim()) return "فيه يوم بدون اسم.";
+    for (const g of d.groups) for (const e of g.ex) {
+      if (!String(e.name).trim()) return "فيه تمرين بدون اسم في يوم " + d.name + ".";
+      if (!(e.sets >= 1)) return "عدد الجولات لازم يكون 1 أو أكثر (" + e.name + ").";
+      if (!(e.min >= 1) || !(e.max >= e.min)) return "أعلى عدات لازم يكون أكبر من أو يساوي الأقل (" + e.name + ").";
+    }
+  }
+  return "";
+}
+const newEx = () => ({ id: "x" + uid(), name: "", sets: 3, min: 10, max: 12, inc: 5 });
+let planT = 0;
+function markDirty() { S.dirty = true; const sb = document.getElementById("savebar"); if (sb) sb.hidden = false; clearTimeout(planT); planT = setTimeout(autoSavePlan, 1200); }
+async function autoSavePlan() {
+  clearTimeout(planT);
+  if (!S.dirty || !S.draft || validDraft(S.draft)) return;
+  try {
+    await putPlan(S.draft); S.dirty = false;
+    const sb = document.getElementById("savebar"); if (sb) sb.hidden = true;
+    toast("انحفظت الخطة");
+  } catch (e) { writeErr(e); }
+}
+function flushAll() { flushNote(); pushActive(); if (S.dirty) autoSavePlan(); }
+addEventListener("pagehide", flushAll);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushAll(); });
+
+app.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.in === "w" || t.dataset.in === "r") {
+    const row = S.active && S.active.log[t.dataset.ex] && S.active.log[t.dataset.ex][+t.dataset.i];
+    if (row) { row[t.dataset.in] = t.value.trim(); saveActive(); }
+    return;
+  }
+  if (t.id === "backup") { S.exportText = t.value; return; }
+  if (t.id === "libQ") { S.libQ = t.value; const l = document.getElementById("libList"); if (l) l.innerHTML = libItemsHtml(); return; }
+  if (t.id === "coachIn") { S.coachDraft = t.value; t.style.height = "auto"; t.style.height = Math.min(140, t.scrollHeight) + "px"; return; }
+  const pf = t.dataset.pf; if (!pf || !S.draft) return;
+  const D = S.draft;
+  if (pf === "rest") D.rest = Math.max(15, parseInt(t.value, 10) || 90);
+  else if (pf === "bw") D.bw = Math.max(0, parseFloat(t.value) || 0);
+  else if (pf === "height" || pf === "age") D[pf] = Math.max(0, parseInt(t.value, 10) || 0);
+  else if (pf === "sex") D.sex = t.value === "f" ? "f" : "m";
+  else if (pf === "dayName") D.days[+t.dataset.d].name = t.value;
+  else if (pf === "uname" || pf === "title") D[pf] = t.value.slice(0, 40);
+  else {
+    const ex = D.days[+t.dataset.d].groups[+t.dataset.g].ex[+t.dataset.e];
+    if (pf === "name") ex.name = t.value;
+    else { const v = parseFloat(t.value); ex[pf] = isNaN(v) ? 0 : (pf === "inc" ? v : Math.round(v)); }
+  }
+  markDirty();
+});
+document.addEventListener("keydown", e => { const t = e.target; if ((e.key === "Enter" || e.key === " ") && t.getAttribute && t.getAttribute("role") === "button") { e.preventDefault(); t.click(); } });
+document.getElementById("overlay").addEventListener("input", e => {
+  const t = e.target; if (!t.dataset) return;
+  if (t.dataset.note) queueNote(t.dataset.note, t.value);
+  if (t.dataset.cf && S.cardio) { S.cardio[t.dataset.cf] = t.value; const k = document.getElementById("cfK"); if (k) k.textContent = cardioPreview(); }
+});
+app.addEventListener("submit", e => {
+  if (e.target.id !== "composer") return;
+  e.preventDefault();
+  const ta = document.getElementById("coachIn");
+  sendCoach(ta ? ta.value : S.coachDraft);
+});
+app.addEventListener("change", e => {
+  const gp = e.target.dataset && e.target.dataset.gp;
+  if (gp && S.db) { S.db.doc("gymphotos/" + gp).update({ note: e.target.value.trim() }).catch(writeErr); return; }
+  if (e.target.dataset.in === "progEx") { S.progEx = e.target.value; render(); }
+});
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act, d = +b.dataset.d, g = +b.dataset.g;
+  if ((act === "closeOv" || act === "cardioClose") && b.classList.contains("scrim") && e.target !== b) return;
+  const prevArmed = S.armed; S.armed = null;
+  const D = S.draft;
+  switch (act) {
+    case "nav": case "go": go(b.dataset.v); break;
+    case "wOpen": S.wOpen = +b.dataset.g; render(); { const el = document.querySelector(".group"); if (el) el.scrollIntoView({ block: "start" }); } break;
+    case "libG": S.libG = b.dataset.v; render(); break;
+    case "libClear": S.libQ = ""; S.libG = ""; render(); break;
+    case "progEdit": S.progEdit = !S.progEdit; if (!S.progEdit && S.dirty) autoSavePlan(); render(); window.scrollTo(0, 0); break;
+    case "useProg": if (prevArmed === "prog:" + b.dataset.v) { try { await applyProgram(b.dataset.v); toast("تم تغيير البرنامج"); } catch (x) { writeErr(x); } } else S.armed = "prog:" + b.dataset.v; render(); break;
+    case "statRange": S.statRange = b.dataset.v; render(); break;
+    case "prAll": S.prAll = !S.prAll; render(); break;
+    case "trainDay": {
+      if (!S.draft && S.plan) S.draft = clone(S.plan); if (!S.draft) break;
+      const d = +b.dataset.d, td = Array.isArray(S.draft.trainDays) ? S.draft.trainDays.slice() : [];
+      const i = td.indexOf(d); if (i >= 0) td.splice(i, 1); else td.push(d);
+      S.draft.trainDays = td.sort(); markDirty(); render(); break;
+    }
+    case "pickDay": S.pickDay = b.dataset.id; render(); break;
+    case "start": startWorkout(b.dataset.id); break;
+    case "tick": tick(b.dataset.ex, +b.dataset.i); break;
+    case "addSet": { const l = S.active.log[b.dataset.ex]; const lw = l.length ? l[l.length - 1].w : ""; l.push({ w: lw, r: "", done: false }); saveActive(); render(); break; }
+    case "rmSet": { const l = S.active.log[b.dataset.ex]; if (l.length > 1) l.pop(); saveActive(); render(); break; }
+    case "finish": openCardio(); break;
+    case "cardioClose": if (b.classList.contains("scrim") && e.target !== b) break; S.cardio = null; renderOverlay(); break;
+    case "cardioNone": S.cardio = null; renderOverlay(); finish(null); break;
+    case "cardioYes": S.cardio.step = "form"; renderOverlay(); break;
+    case "cardioBack": S.cardio.step = "ask"; renderOverlay(); break;
+    case "cf": S.cardio[b.dataset.k] = b.dataset.v; renderOverlay(); break;
+    case "cardioSave": {
+      const ce = cardioEntry();
+      if (!ce.min) { toast(S.cardio.required ? "الكارديو إلزامي في هاليوم. اكتب مدته." : "اكتب مدة الكارديو، أو ارجع واختر لا."); break; }
+      S.cardio = null; renderOverlay(); finish(ce); break;
+    }
+    case "weekStartSet": if (!S.draft && S.plan) S.draft = clone(S.plan); if (S.draft) { S.draft.weekStart = +b.dataset.v; markDirty(); render(); } break;
+    case "cancel": if (prevArmed === "cancel") { S.active = null; S.rest = null; saveActive(); S.view = "home"; try { location.hash = "home"; } catch (x) {} try { wake && wake.release(); } catch (x) {} toast("انلغى التمرين"); } else S.armed = "cancel"; render(); break;
+    case "rest15": if (S.rest) { S.rest.end = Math.max(S.rest.end, Date.now()) + 15000; S.rest.fired = false; renderRest(); } break;
+    case "restSkip": S.rest = null; renderRest(); break;
+    case "closeOv": flushNote(); S.summary = null; S.photoView = null; render(); break;
+    case "photo": S.photoView = b.dataset.ex; renderOverlay(); break;
+    case "genTech": genTech(b.dataset.ex); break;
+    case "volMove": S.volWeek = Math.min(0, S.volWeek + +b.dataset.dir); render(); break;
+    case "bodyForm": S.bodyForm = !S.bodyForm; render(); break;
+    case "bodySave": await saveBodyForm(); break;
+    case "bodyMetric": S.bodyMetric = b.dataset.v; render(); break;
+    case "bodyDel": if (prevArmed === "body:" + b.dataset.id) { try { await dropBody(b.dataset.id); toast("انحذف"); } catch (x) { writeErr(x); } } else S.armed = "body:" + b.dataset.id; render(); break;
+    case "planUpd": try { await applyPlanUpdate(); toast("تحدّث برنامجك"); } catch (x) { writeErr(x); } render(); break;
+    case "planUpdNo": try { const P = clone(S.plan); P.updDismissed = 2; await putPlan(P); S.draft = null; } catch (x) { writeErr(x); } render(); break;
+    case "calMove": { const [y, m] = S.calMonth; const d = new Date(y, m + +b.dataset.dir, 1); S.calMonth = [d.getFullYear(), d.getMonth()]; S.calDay = null; render(); break; }
+    case "calDay": S.calDay = S.calDay === +b.dataset.d ? null : +b.dataset.d; render(); break;
+    case "addGp": { const gi = document.getElementById("gpIn"); if (gi) gi.click(); break; }
+    case "delGp": {
+      const id = b.dataset.id;
+      if (prevArmed === "gp:" + id) { const p = S.gymPhotos.find(x => x.id === id); try { await S.db.doc("gymphotos/" + id).delete(); if (p && S.assets) S.assets.delete(p.asset).catch(() => {}); toast("انحذفت"); } catch (x) { writeErr(x); } }
+      else S.armed = "gp:" + id;
+      render(); break;
+    }
+    case "starter": sendCoach(b.dataset.t); break;
+    case "stopCoach": if (S.coachCtl) S.coachCtl.abort(); break;
+    case "clearChat": if (prevArmed === "clearChat") { S.chat = []; S.pending = null; await saveChat(); } else S.armed = "clearChat"; render(); break;
+    case "dismissPlan": S.pending = null; paintPending(); break;
+    case "applyPlan": {
+      if (!S.pending) break;
+      try { await putPlan(S.pending.plan); S.pending = null; S.draft = null; S.dirty = false; S.chat.push({ role: "assistant", content: "✓ طبّقت الخطة الجديدة. تلقاها في البرامج والرئيسية." }); await saveChat(); toast("تم تطبيق الخطة"); } catch (x) { writeErr(x); }
+      render(); scrollEnd(); break;
+    }
+    case "copyReport": {
+      const txt = reportText();
+      try { await navigator.clipboard.writeText(txt); toast("انسخ التقرير. الصقه لـ Claude."); } catch (x) { toast("ما قدرت أنسخ. جرّب من نسخة Claude."); }
+      break;
+    }
+    case "photoChange": pickPhoto(b.dataset.ex); break;
+    case "photoDel": if (prevArmed === "photo:" + b.dataset.ex) { try { await removePhoto(b.dataset.ex); toast("انحذفت الصورة"); } catch (x) { writeErr(x); } S.photoView = null; render(); } else { S.armed = "photo:" + b.dataset.ex; renderOverlay(); } break;
+    case "metric": S.progMetric = b.dataset.v; render(); break;
+    case "openSess": S.openSess = S.openSess === b.dataset.id ? null : b.dataset.id; render(); break;
+    case "delSess": if (prevArmed === "del:" + b.dataset.id) { try { await dropSession(b.dataset.id); toast("انحذفت الجلسة"); } catch (x) { writeErr(x); } } else S.armed = "del:" + b.dataset.id; render(); break;
+    case "loadTemplate": try { await applyProgram("ppl"); toast("تم تحميل البرنامج"); } catch (x) { writeErr(x); } render(); break;
+    case "savePlan": {
+      const err = validDraft(D); if (err) { toast(err); render(); break; }
+      try { await putPlan(D); S.dirty = false; S.draft = null; toast("انحفظت الخطة"); } catch (x) { writeErr(x); }
+      render(); break;
+    }
+    case "revert": S.draft = null; S.dirty = false; render(); break;
+    case "addDay": D.days.push({ id: "d" + uid(), name: "يوم " + (D.days.length + 1), groups: [{ id: "g" + uid(), ex: [newEx(), newEx()] }] }); markDirty(); render(); break;
+    case "delDay": if (prevArmed === "day:" + d) { D.days.splice(d, 1); markDirty(); } else S.armed = "day:" + d; render(); break;
+    case "addSS": D.days[d].groups.push({ id: "g" + uid(), ex: [newEx(), newEx()] }); markDirty(); render(); break;
+    case "addEx": D.days[d].groups.push({ id: "g" + uid(), ex: [newEx()] }); markDirty(); render(); break;
+    case "addToG": D.days[d].groups[g].ex.push(newEx()); markDirty(); render(); break;
+    case "mvD": { const j = d + +b.dataset.dir; if (j >= 0 && j < D.days.length) { [D.days[d], D.days[j]] = [D.days[j], D.days[d]]; markDirty(); } render(); break; }
+    case "cardioReq": D.days[d].cardioRequired = !D.days[d].cardioRequired; markDirty(); render(); break;
+    case "addKB": {
+      if (!S.plan) break;
+      const P = clone(S.plan); if (P.days.some(x => x.id === "kb")) break;
+      P.days.splice(Math.min(1, P.days.length), 0, clone(KB_DAY));
+      try { await putPlan(P); S.draft = null; toast("انضاف يوم الكتل بيل"); } catch (x) { writeErr(x); }
+      render(); break;
+    }
+    case "mvG": { const gs = D.days[d].groups, j = g + +b.dataset.dir; if (j >= 0 && j < gs.length) { [gs[g], gs[j]] = [gs[j], gs[g]]; markDirty(); } render(); break; }
+    case "link": { const gs = D.days[d].groups; if (gs[g + 1]) { gs[g].ex = gs[g].ex.concat(gs[g + 1].ex); gs.splice(g + 1, 1); markDirty(); } render(); break; }
+    case "unlink": { const gs = D.days[d].groups; const rest = gs[g].ex.slice(1).map(x => ({ id: "g" + uid(), ex: [x] })); gs[g].ex = gs[g].ex.slice(0, 1); gs.splice(g + 1, 0, ...rest); markDirty(); render(); break; }
+    case "delEx": {
+      const key = "ex:" + d + "-" + g + "-" + b.dataset.e;
+      if (prevArmed === key) { const gs = D.days[d].groups; gs[g].ex.splice(+b.dataset.e, 1); if (!gs[g].ex.length) gs.splice(g, 1); markDirty(); }
+      else S.armed = key;
+      render(); break;
+    }
+    case "exportCopy": {
+      const txt = JSON.stringify({ app: "iron-log", version: 1, exportedAt: new Date().toISOString(), plan: S.plan, sessions: S.sessions, photos: photoAll() });
+      S.exportText = txt;
+      const ta = document.getElementById("backup"); if (ta) ta.value = txt;
+      try { await navigator.clipboard.writeText(txt); toast("انسخت. الصقها في الملاحظات واحفظها."); }
+      catch (x) { if (ta) { ta.focus(); ta.select(); } toast("ما قدرت أنسخ تلقائياً. النص محدد، انسخه بنفسك."); }
+      break;
+    }
+    case "importRun": {
+      if (prevArmed !== "import") { S.armed = "import"; render(); break; }
+      let data; try { data = JSON.parse(S.exportText); } catch (x) { toast("النص مو نسخة احتياطية صحيحة."); render(); break; }
+      if (!data || !data.plan || !Array.isArray(data.plan.days)) { toast("النص مو نسخة احتياطية صحيحة."); render(); break; }
+      try {
+        await putPlan(data.plan);
+        for (const s of (data.sessions || [])) if (s && s.id && s.date) await putSession(s);
+        if (data.photos && typeof data.photos === "object") for (const k in data.photos) if (typeof data.photos[k] === "string" && data.photos[k].indexOf("data:image/") === 0) photoSet(k, data.photos[k]);
+        S.draft = null; S.dirty = false; S.exportText = ""; toast("تم الاسترجاع");
+      } catch (x) { writeErr(x); }
+      render(); break;
+    }
+  }
+});
+
+document.getElementById("photoIn").addEventListener("change", async e => {
+  const inp = e.target, f = inp.files && inp.files[0]; inp.value = "";
+  if (!f || !photoTarget) return;
+  if (canCloud()) toast("نرفع الصورة…");
+  try { if (await savePhoto(photoTarget, f)) { S.photoView = null; toast("انحفظت صورة الجهاز"); render(); } }
+  catch (x) { toast(x && x.code === "quota_exceeded" ? "المساحة امتلت." : "ما قدرت أحفظ الصورة. جرّب صورة ثانية."); }
+});
+document.getElementById("gpIn").addEventListener("change", e => {
+  const files = Array.from(e.target.files || []); e.target.value = "";
+  if (files.length) addGymPhotos(files);
+});
+boot();
+})();
+</script>
+
+</body>
+</html>
