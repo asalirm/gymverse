@@ -214,6 +214,11 @@ input,select,textarea{font:inherit;color:var(--text-primary)}
 .delta.fresh,.fire.fresh{animation:pop .4s ease-out}
 .fire{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;background:var(--secondary);color:var(--background);margin-top:4px}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.qw{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center}
+.qbtn{height:48px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface-elevated);font-size:24px;font-weight:600;color:var(--text-primary)}
+.qbtn:active{background:var(--primary)}
+.qv{text-align:center;line-height:1.2}.qv b{font-size:22px;display:block}.qv small{font-size:11.5px;color:var(--text-secondary)}
+.wg-h .pill{flex:none}
 .rest{position:fixed;z-index:7;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(74px + env(safe-area-inset-bottom,0px));
   max-width:616px;margin:0 auto;background:var(--surface-elevated);border:1px solid var(--secondary);color:var(--text-primary);border-radius:var(--r);padding:10px 14px;display:flex;align-items:center;gap:12px}
 .rest .t{font-size:26px;font-weight:700;min-width:72px;direction:ltr;font-variant-numeric:tabular-nums}
@@ -403,30 +408,37 @@ const ICON = {
 };
 
 /* ---------- template plan (loaded only when the viewer asks) ---------- */
-const E = (id, name, sets, min, max, inc) => ({ id, name, sets, min, max, inc });
+const E = (id, name, sets, min, max, inc, pri) => ({ id, name, sets, min, max, inc, pri: pri || "core" });
+const C = "core", X = "extra";
+// Each day: the two "core" supersets come first (the minimum that still trains every muscle of the day),
+// the two "extra" supersets add volume and can be skipped on a busy or tired day.
 const TEMPLATE = { rest: 90, days: [
   { id: "push", name: "صدر · أكتاف · تراي", groups: [
-    { id: "pu1", ex: [E("pu-incline", "Plate Loaded Incline Chest Press Machine", 3, 8, 10, 5), E("pu-reardelt", "Rear Delt Machine", 3, 10, 12, 5)] },
-    { id: "pu2", ex: [E("pu-ohp", "Selector Overhead Press Machine, Wide", 3, 8, 10, 5), E("pu-shrug", "Standing Dumbbell Shrugs", 3, 10, 12, 2)] },
-    { id: "pu3", ex: [E("pu-chest", "Selector Chest Press Machine", 3, 10, 12, 5), E("pu-pushdown", "Standing Cable Tricep Pushdown, Straight Bar", 3, 10, 12, 2.5)] },
-    { id: "pu4", ex: [E("pu-tripress", "Triceps Press Machine", 3, 10, 12, 5), E("pu-lateral", "Single Arm Cable Lateral Raise", 3, 10, 12, 2.5)] } ] },
+    { id: "pu1", ex: [E("pu-incline", "Plate Loaded Incline Chest Press Machine", 3, 8, 10, 5, C), E("pu-reardelt", "Rear Delt Machine", 3, 10, 12, 5, C)] },
+    { id: "pu2", ex: [E("pu-lateral", "Single Arm Cable Lateral Raise", 3, 10, 12, 2.5, C), E("pu-pushdown", "Standing Cable Tricep Pushdown, Straight Bar", 3, 10, 12, 2.5, C)] },
+    { id: "pu3", ex: [E("pu-ohp", "Selector Overhead Press Machine, Wide", 3, 8, 10, 5, X), E("pu-shrug", "Standing Dumbbell Shrugs", 3, 10, 12, 2, X)] },
+    { id: "pu4", ex: [E("pu-chest", "Selector Chest Press Machine", 3, 10, 12, 5, X), E("pu-tripress", "Triceps Press Machine", 3, 10, 12, 5, X)] } ] },
   { id: "pull", name: "ظهر · باي", groups: [
-    { id: "pl1", ex: [E("pl-pulldown", "Selector Lat Pulldown, Wide Grip", 3, 8, 10, 5), E("pl-cablecurl", "Standing Cable Bicep Curl, Straight Bar", 3, 10, 12, 2.5)] },
-    { id: "pl2", ex: [E("pl-cablerow", "Seated Cable Row, Close Grip (V-Bar)", 3, 8, 10, 5), E("pl-hammer", "Dumbbell Hammer Curl", 3, 10, 12, 2)] },
-    { id: "pl3", ex: [E("pl-machrow", "Plate Loaded Row Machine (Chest Supported)", 3, 8, 10, 5), E("pl-curlmach", "Selector Biceps Curl Machine", 3, 10, 12, 5)] },
-    { id: "pl4", ex: [E("pl-straightarm", "Cable Straight Arm Pulldown", 3, 10, 12, 2.5), E("pl-backext", "Back Extension", 3, 10, 12, 2.5)] } ] },
+    { id: "pl1", ex: [E("pl-pulldown", "Selector Lat Pulldown, Wide Grip", 3, 8, 10, 5, C), E("pl-cablecurl", "Standing Cable Bicep Curl, Straight Bar", 3, 10, 12, 2.5, C)] },
+    { id: "pl2", ex: [E("pl-machrow", "Plate Loaded Row Machine (Chest Supported)", 3, 8, 10, 5, C), E("pl-hammer", "Dumbbell Hammer Curl", 3, 10, 12, 2, C)] },
+    { id: "pl3", ex: [E("pl-cablerow", "Seated Cable Row, Close Grip (V-Bar)", 3, 8, 10, 5, X), E("pl-curlmach", "Selector Biceps Curl Machine", 3, 10, 12, 5, X)] },
+    { id: "pl4", ex: [E("pl-straightarm", "Cable Straight Arm Pulldown", 3, 10, 12, 2.5, X), E("pl-backext", "Back Extension", 3, 10, 12, 2.5, X)] } ] },
   { id: "legs", name: "أرجل", groups: [
-    { id: "lg1", ex: [E("lg-press", "Plate Loaded Leg Press", 3, 8, 10, 10), E("lg-calf", "Standing Calf Raise Machine", 3, 12, 15, 5)] },
-    { id: "lg2", ex: [E("lg-hack", "Plate Loaded Hack Squat", 3, 8, 10, 5), E("lg-curl", "Selector Seated Leg Curl", 3, 10, 12, 5)] },
-    { id: "lg3", ex: [E("lg-rdl", "Dumbbell Romanian Deadlift", 3, 8, 10, 2), E("lg-ext", "Selector Leg Extension", 3, 10, 12, 5)] },
-    { id: "lg4", ex: [E("lg-thrust", "Hip Thrust Machine", 3, 10, 12, 5), E("lg-adduct", "Selector Hip Adduction", 3, 12, 15, 5)] } ] }
+    { id: "lg1", ex: [E("lg-hack", "Plate Loaded Hack Squat", 3, 8, 10, 5, C), E("lg-curl", "Selector Seated Leg Curl", 3, 10, 12, 5, C)] },
+    { id: "lg2", ex: [E("lg-rdl", "Dumbbell Romanian Deadlift", 3, 8, 10, 2, C), E("lg-calf", "Standing Calf Raise Machine", 3, 12, 15, 5, C)] },
+    { id: "lg3", ex: [E("lg-press", "Plate Loaded Leg Press", 3, 8, 10, 10, X), E("lg-adduct", "Selector Hip Adduction", 3, 12, 15, 5, X)] },
+    { id: "lg4", ex: [E("lg-ext", "Selector Leg Extension", 3, 10, 12, 5, X), E("lg-thrust", "Hip Thrust Machine", 3, 10, 12, 5, X)] } ] }
 ] };
 // Kettlebell conditioning day: one circuit of 7 moves, 3 rounds, cardio required afterwards.
 const KB_DAY = { id: "kb", name: "كتل بيل · دائرة", cardioRequired: true, groups: [
-  { id: "kb1", ex: [E("kb-swing-ru", "Kettlebell Russian Swing", 3, 20, 20, 4), E("kb-lunge", "Kettlebell Goblet Lunge (each leg)", 3, 14, 14, 4),
-    E("kb-row", "Kettlebell Bent-Over Row", 3, 14, 14, 4), E("kb-press", "Kettlebell Goblet Press", 3, 12, 12, 4), E("kb-thruster", "Kettlebell Thruster", 3, 14, 14, 4),
-    E("kb-swing-us", "Kettlebell American Swing", 3, 20, 20, 4), E("kb-atw", "Kettlebell Around the World", 3, 12, 12, 4)] } ] };
+  { id: "kb1", ex: [E("kb-swing-ru", "Kettlebell Russian Swing", 3, 20, 20, 4, C), E("kb-lunge", "Kettlebell Goblet Lunge (each leg)", 3, 14, 14, 4, C),
+    E("kb-row", "Kettlebell Bent-Over Row", 3, 14, 14, 4, C), E("kb-press", "Kettlebell Goblet Press", 3, 12, 12, 4, X), E("kb-thruster", "Kettlebell Thruster", 3, 14, 14, 4, C),
+    E("kb-swing-us", "Kettlebell American Swing", 3, 20, 20, 4, X), E("kb-atw", "Kettlebell Around the World", 3, 12, 12, 4, X)] } ] };
 const isCircuit = g => g && g.ex.length > 2;
+const DEFAULT_PRI = {}; TEMPLATE.days.concat([KB_DAY]).forEach(d => d.groups.forEach(g => g.ex.forEach(e => { DEFAULT_PRI[e.id] = e.pri; })));
+const priOf = ex => (ex && (ex.pri || DEFAULT_PRI[ex.id])) || "core";
+const groupCore = g => g.ex.some(e => priOf(e) === "core");
+const PRI_WHY = "الأساسي: تمارين مركّبة تشغّل أكثر من مفصل وتعطي أكبر تحفيز للعضلة بأقل وقت، أو تمرين لعضلة ما يغطيها غيره (مثل الكتف الجانبي والخلفية). الثانوي: تمارين عزل أو تكرار لنفس الحركة، تزيد الحجم الأسبوعي لكن تقدر تتخطاها إذا وقتك ضيق أو أنت تعبان.";
 
 /* ---------- state ---------- */
 const S = {
@@ -522,7 +534,10 @@ function cmpSet(c, p) {
   if (dr < 0) return { k: "down", t: "↓ " + (-dr) + (dr === -1 ? " عدة أقل" : " عدات أقل") };
   return { k: "same", t: "= نفس آخر مرة" };
 }
-const rowVal = s => ({ w: parseFloat(s.w) || 0, r: parseInt(s.r, 10) || 0 });
+// Accept Arabic-Indic and Persian digits and Arabic decimal marks in every number field.
+const toEn = v => String(v == null ? "" : v).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٫,،]/g, ".").replace(/[^0-9.\-]/g, "");
+const num = v => parseFloat(toEn(v));
+const rowVal = s => ({ w: num(s.w) || 0, r: Math.round(num(s.r)) || 0 });
 function exImproved(A, exId) {
   const rows = A.log[exId] || [], pv = (A.prev && A.prev[exId]) || [];
   return rows.some((s, i) => s.done && (cmpSet(rowVal(s), pv[i]) || {}).k === "up");
@@ -1041,7 +1056,7 @@ function bodyHtml() {
   if (S.bodyForm) {
     const today = new Date().toISOString().slice(0, 10);
     h += '<div class="body-form"><label for="bf-date">التاريخ<input id="bf-date" type="date" value="' + today + '" max="' + today + '"></label>' +
-      BODY_FIELDS.map(([k, l, u]) => '<label for="bf-' + k + '">' + l + " (" + u + ')<input id="bf-' + k + '" type="number" inputmode="decimal" step="0.1" min="0"' + (k === "w" && lastW ? ' placeholder="' + fmt(lastW.w) + '"' : "") + "></label>").join("") +
+      BODY_FIELDS.map(([k, l, u]) => '<label for="bf-' + k + '">' + l + " (" + u + ')<input id="bf-' + k + '" type="text" inputmode="decimal" step="0.1" min="0"' + (k === "w" && lastW ? ' placeholder="' + fmt(lastW.w) + '"' : "") + "></label>").join("") +
       '<button class="btn primary" data-act="bodySave">احفظ</button></div>';
   }
   if (!list.length) return h + '<p class="small muted" style="margin:0">سجّل وزنك مرة في الأسبوع، الصبح قبل الأكل، عشان تشوف تطورك. وآخر وزن تسجله يتحدث في حساب السعرات تلقائياً.</p></section>';
@@ -1060,7 +1075,7 @@ function bodyHtml() {
   return h + "</section>";
 }
 async function saveBodyForm() {
-  const val = k => { const el = document.getElementById("bf-" + k); const v = el ? parseFloat(el.value) : NaN; return v > 0 ? r1(v) : 0; };
+  const val = k => { const el = document.getElementById("bf-" + k); const v = el ? num(el.value) : NaN; return v > 0 ? r1(v) : 0; };
   const dEl = document.getElementById("bf-date"), day = dEl && dEl.value ? dEl.value : new Date().toISOString().slice(0, 10);
   const e = { id: "b" + uid(), date: new Date(day + "T12:00:00").toISOString() };
   let any = false; BODY_FIELDS.forEach(([k]) => { const v = val(k); if (v) { e[k] = v; any = true; } });
@@ -1131,9 +1146,9 @@ const sessVol = s => (s.entries || []).reduce((a, en) => a + en.sets.reduce((b, 
 const sessSets = s => (s.entries || []).reduce((a, e) => a + e.sets.length, 0);
 const kfmt = v => (v >= 10000 ? fmt(v / 1000) + "k" : String(Math.round(v)));
 const target = () => (S.plan && Array.isArray(S.plan.trainDays) && S.plan.trainDays.length) || (S.plan ? Math.max(1, S.plan.days.length) : 3);
-function estMinutes(day) {
+function estMinutes(day, coreOnly) {
   const rest = (S.plan && S.plan.rest) || 90;
-  return Math.round(day.groups.reduce((a, g) => a + Math.max(...g.ex.map(e => e.sets)) * (g.ex.length * 50 + rest), 0) / 60);
+  return Math.round(day.groups.filter(g => !coreOnly || groupCore(g)).reduce((a, g) => a + Math.max(...g.ex.map(e => e.sets)) * (g.ex.length * 50 + rest), 0) / 60);
 }
 function dayFocus(day) {
   const set = []; day.groups.forEach(g => g.ex.forEach(e => { const m = musclesFor(e.id); if (m) m.p.forEach(x => { const gg = groupOf(x); if (!set.includes(gg)) set.push(gg); }); }));
@@ -1190,7 +1205,7 @@ function cardioSheet() {
     '<button class="btn cta big" data-act="cardioYes">نعم، أضف الكارديو</button><button class="btn big" data-act="cardioNone">لا، أنهِ التمرين</button>' +
     '<button class="btn ghost" data-act="cardioClose">رجوع للتمرين</button></div></div>';
   const isRun = c.type === "run", details = c.mode === "details";
-  const f = (k, label, unit, mode) => '<label for="cf-' + k + '">' + label + '<input id="cf-' + k + '" data-cf="' + k + '" type="number" inputmode="' + (mode || "numeric") + '" min="0" step="' + (k === "dist" ? "0.1" : "1") + '" value="' + esc(c[k]) + '" placeholder="' + unit + '"></label>';
+  const f = (k, label, unit, mode) => '<label for="cf-' + k + '">' + label + '<input id="cf-' + k + '" data-cf="' + k + '" type="text" inputmode="' + (mode || "numeric") + '" min="0" step="' + (k === "dist" ? "0.1" : "1") + '" value="' + esc(c[k]) + '" placeholder="' + unit + '"></label>';
   return '<div class="scrim" data-act="cardioClose"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cdh">' +
     '<span class="eyebrow">' + (c.required ? "الكارديو إلزامي في هاليوم" : "الكارديو") + '</span><h2 id="cdh">' + (c.required ? "سجّل الكارديو عشان تنهي التمرين" : "تفاصيل الكارديو") + "</h2>" +
     '<div class="stack"><b class="small">متى؟</b><div class="seg" role="group" aria-label="متى"><button data-act="cf" data-k="when" data-v="before" aria-pressed="' + (c.when === "before") + '">قبل التمرين</button><button data-act="cf" data-k="when" data-v="after" aria-pressed="' + (c.when === "after") + '">بعد التمرين</button></div></div>' +
@@ -1202,10 +1217,10 @@ function cardioSheet() {
     '<button class="btn cta big" data-act="cardioSave">احفظ وأنهِ التمرين</button>' + (c.required ? '<button class="btn ghost" data-act="cardioClose">رجوع للتمرين</button>' : '<button class="btn ghost" data-act="cardioBack">رجوع</button>') + "</div></div>";
 }
 function cardioEntry() {
-  const c = S.cardio, n = v => Math.max(0, Math.round(parseFloat(v) || 0)), isRunD = c.type === "run" && c.mode === "details";
+  const c = S.cardio, n = v => Math.max(0, Math.round(num(v) || 0)), isRunD = c.type === "run" && c.mode === "details";
   const e = { when: c.when, type: c.type, mode: c.mode };
   if (isRunD) { e.run = n(c.run); e.walk = n(c.walk); e.min = e.run + e.walk; } else e.min = n(c.min);
-  const dist = parseFloat(c.dist); if (c.mode === "details" && dist > 0) e.dist = Math.round(dist * 10) / 10;
+  const dist = num(c.dist); if (c.mode === "details" && dist > 0) e.dist = Math.round(dist * 10) / 10;
   return e;
 }
 function cardioPreview() {
@@ -1221,25 +1236,33 @@ function sharedPrimary(g) {
   return hit || "";
 }
 const OLD_NAMES = { push: ["بوش"], pull: ["بول"], legs: ["ليج"] };
+const tplDay = id => TEMPLATE.days.find(d => d.id === id);
+const order = d => d.groups.map(g => g.ex.map(e => e.id).join("+")).join("|");
+function needsReorder(d) {
+  const t = tplDay(d.id); if (!t) return false;
+  const mine = d.groups.flatMap(g => g.ex.map(e => e.id)).sort().join(), want = t.groups.flatMap(g => g.ex.map(e => e.id)).sort().join();
+  return mine === want && (order(d) !== order(t) || d.groups.some(g => g.ex.some(e => !e.pri)));
+}
 function planUpdate(P) {
-  if (!P || P.updDismissed === 2) return null;
+  if (!P || (P.updDismissed || 0) >= 3) return null;
   const changes = [], days = P.days || [];
   const push = days.find(d => d.id === "push");
   const bad = push && push.groups.find(g => g.ex.length > 1 && g.ex.some(e => e.id === "pu-tripress") && g.ex.some(e => e.id === "pu-pushdown"));
   if (bad) changes.push("فصل تمريني التراي (Triceps Press و Pushdown) عن بعض، عشان ما يكون السوبر ست على نفس العضلة.");
   const renames = days.filter(d => OLD_NAMES[d.id] && OLD_NAMES[d.id].includes(d.name));
   if (renames.length) changes.push("تغيير أسماء الأيام إلى: صدر · أكتاف · تراي، ظهر · باي، أرجل.");
+  if (days.some(needsReorder)) changes.push("ترتيب جديد لأيامك: التمارين الأساسية أول، والثانوية آخر اليوم، وكل تمرين عليه تصنيفه. فإذا وقتك ضيق أو أنت تعبان، تسوي الأساسي بس.");
   return changes.length ? changes : null;
 }
 async function applyPlanUpdate() {
   const P = clone(S.plan), tpl = new Map(TEMPLATE.days.map(d => [d.id, d]));
   P.days.forEach(d => {
     if (OLD_NAMES[d.id] && OLD_NAMES[d.id].includes(d.name)) d.name = tpl.get(d.id).name;
-    if (d.id === "push") {
+    if (needsReorder(d)) {
       const mine = new Map(d.groups.flatMap(g => g.ex).map(e => [e.id, e]));
-      const want = tpl.get("push").groups;
-      if (want.every(g => g.ex.every(e => mine.has(e.id))) && mine.size === 8) d.groups = want.map(g => ({ id: g.id, ex: g.ex.map(e => mine.get(e.id)) }));
+      d.groups = tpl.get(d.id).groups.map(g => ({ id: g.id, ex: g.ex.map(e => Object.assign(mine.get(e.id), { pri: e.pri })) }));
     }
+    if (d.id === "kb") d.groups.forEach(g => g.ex.forEach(e => { if (!e.pri) e.pri = DEFAULT_PRI[e.id] || "core"; }));
   });
   if (P.title === "بوش بول ليج · سوبر ست") P.title = "٣ أيام · سوبر ست";
   await putPlan(P); S.draft = null; S.dirty = false;
@@ -1338,9 +1361,10 @@ function viewHome() {
       "<h2>" + esc(day.name) + "</h2>" +
       '<div class="small muted">' + day.groups.reduce((a, g) => a + g.ex.length, 0) + " تمارين · " + day.groups.filter(g => g.ex.length > 1).length + " سوبر ست · حوالي " + estMinutes(day) + " دقيقة" + (last ? " · آخر مرة " + esc(dateFmt(last.date, { day: "numeric", month: "short" })) : "") + "</div>" +
       (focus.length ? '<div class="chips">' + focus.slice(0, 6).map(f => '<span class="mchip s">' + esc(f) + "</span>").join("") + "</div>" : "") +
-      '<ul class="exlist">' + day.groups.map((g, gi) => g.ex.map((e, ei) => '<li><span class="k">' + (gi + 1) + (g.ex.length > 1 ? LETTERS[ei] : "") + '</span><span class="n">' + esc(arName(e.id, e.name)) + '</span><span class="s num">' + e.sets + "×" + rng(e) + "</span></li>").join("")).join("") + "</ul>" +
+      '<ul class="exlist">' + day.groups.map((g, gi) => g.ex.map((e, ei) => '<li><span class="k">' + (gi + 1) + (g.ex.length > 1 ? LETTERS[ei] : "") + '</span><span class="n">' + esc(arName(e.id, e.name)) + (priOf(e) === "extra" ? ' <span class="pill hold">ثانوي</span>' : "") + '</span><span class="s num">' + e.sets + "×" + rng(e) + "</span></li>").join("")).join("") + "</ul>" +
       '<div class="chips" role="group" aria-label="اختر يوم ثاني">' + P.days.map(d => '<button class="chip" data-act="pickDay" data-id="' + esc(d.id) + '" aria-pressed="' + (d.id === day.id) + '">' + esc(d.name) + "</button>").join("") + "</div>" +
-      '<button class="btn cta big" data-act="start" data-id="' + esc(day.id) + '">ابدأ التمرين</button></section>';
+      '<button class="btn cta big" data-act="start" data-id="' + esc(day.id) + '">ابدأ التمرين كامل · ~' + estMinutes(day) + " د</button>" +
+      (day.groups.some(g => !groupCore(g)) ? '<button class="btn big" data-act="startCore" data-id="' + esc(day.id) + '">وقتي ضيق أو تعبان: الأساسي بس · ~' + estMinutes(day, true) + " د</button>" : "") + "</section>";
   }
   const up = upcoming(3);
   h += '<section class="card stack"><div class="sec-h"><h3>الجدول الجاي</h3>' + (td.length ? "" : '<button class="linkbtn" data-act="go" data-v="more">حدد أيام تمرينك</button>') + '</div><div class="sched">' +
@@ -1403,11 +1427,12 @@ function viewPrograms() {
       P.days.map(d => {
         const last = lastOfDay(d.id);
         return '<div class="pday"><div class="spread"><b>' + esc(d.name) + '</b><span class="small muted">' + (last ? "آخر مرة " + esc(dateFmt(last.date, { day: "numeric", month: "short" })) : "ما تمرنته قبل") + " · ~" + estMinutes(d) + " د</span></div>" +
-          '<ul class="exlist">' + d.groups.map((g, gi) => g.ex.map((e, ei) => '<li><span class="k">' + (gi + 1) + (g.ex.length > 1 ? LETTERS[ei] : "") + '</span><span class="n">' + esc(arName(e.id, e.name)) + '</span><span class="s num">' + e.sets + "×" + rng(e) + "</span></li>").join("")).join("") + "</ul>" +
+          '<ul class="exlist">' + d.groups.map((g, gi) => g.ex.map((e, ei) => '<li><span class="k">' + (gi + 1) + (g.ex.length > 1 ? LETTERS[ei] : "") + '</span><span class="n">' + esc(arName(e.id, e.name)) + (priOf(e) === "extra" ? ' <span class="pill hold">ثانوي</span>' : "") + '</span><span class="s num">' + e.sets + "×" + rng(e) + "</span></li>").join("")).join("") + "</ul>" +
           '<button class="btn primary sm" data-act="start" data-id="' + esc(d.id) + '"' + (S.active ? " disabled" : "") + ">ابدأ " + esc(d.name) + "</button></div>";
       }).join("") + "</section>";
   }
   if (P && P.days.length && !P.days.some(d => d.id === "kb")) h += '<section class="card stack"><span class="eyebrow">يوم إضافي</span><b>كتل بيل · دائرة</b><p class="small muted">٧ تمارين ورا بعض (سوينق روسي وأمريكي، لونجز، تجديف، جوبلت برس، ثرستر، أراوند ذا ورلد) × ٣ دورات، وبعدها كارديو إلزامي. ينضاف بعد اليوم الأول عشان يكون بينه وبين يوم الأرجل يوم.</p><div><button class="btn primary sm" data-act="addKB">أضفه لبرنامجي</button></div></section>';
+  if (P && P.days.length) h += '<section class="card stack"><div class="row"><span class="pill pr">أساسي</span><span class="pill hold">ثانوي</span></div><p class="small muted">' + PRI_WHY + "</p></section>";
   h += '<section class="stack"><h3>برامج جاهزة</h3>' + PROGRAMS.map(pr => {
     const cur = P && P.key === pr.key, armed = S.armed === "prog:" + pr.key;
     return '<div class="card ptpl' + (cur ? " current" : "") + '"><div class="spread"><b>' + esc(pr.title) + "</b>" + (cur ? '<span class="pill up">برنامجك الحالي</span>' : "") + '</div><p class="small muted">' + esc(pr.desc) + "</p>" +
@@ -1420,7 +1445,7 @@ function editorHtml() {
   if (!S.draft) S.draft = clone(S.plan);
   const D = S.draft;
   let h = '<div class="card"><div class="nums" style="grid-template-columns:1fr 1fr"><label for="ttlIn">اسم البرنامج<input id="ttlIn" data-pf="title" value="' + esc(D.title || "") + '" placeholder="برنامجي" style="text-align:right"></label>' +
-    '<label for="restSec">الراحة بعد كل سوبر ست (ث)<input id="restSec" type="number" inputmode="numeric" min="15" max="600" data-pf="rest" value="' + (D.rest || 90) + '"></label></div>' +
+    '<label for="restSec">الراحة بعد كل سوبر ست (ث)<input id="restSec" type="text" inputmode="numeric" min="15" max="600" data-pf="rest" value="' + (D.rest || 90) + '"></label></div>' +
     '<p class="small muted" style="margin-top:8px">زيادة الوزن لكل تمرين: لما تكمل أعلى عدد عدات في كل الجولات، يقترح عليك التطبيق الوزن الجديد بهالمقدار.</p></div>';
   D.days.forEach((d, di) => {
     h += '<section class="day-ed"><div class="spread"><input id="dn-' + di + '" aria-label="اسم اليوم" data-pf="dayName" data-d="' + di + '" value="' + esc(d.name) + '">' +
@@ -1440,12 +1465,13 @@ function editorHtml() {
         const p = 'data-d="' + di + '" data-g="' + gi + '" data-e="' + ei + '"', id = di + "-" + gi + "-" + ei;
         h += '<div class="ex-ed"><div class="row" style="flex-wrap:nowrap">' + thumb(ex, ss ? LETTERS[ei] : gi + 1) + '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">' +
                     '<input class="nm" id="nm-' + id + '" aria-label="اسم التمرين" placeholder="اسم التمرين" data-pf="name" ' + p + ' value="' + esc(ex.name) + '"></div>' +
+          '<button class="chip" data-act="togglePri" ' + p + ' aria-pressed="' + (priOf(ex) === "core") + '" title="أساسي أو ثانوي">' + (priOf(ex) === "core" ? "أساسي" : "ثانوي") + "</button>" +
           '<button class="btn sm ghost" data-act="delEx" ' + p + ' aria-label="احذف التمرين" style="color:var(--danger)">' + (S.armed === "ex:" + id ? "متأكد؟" : "✕") + "</button></div>" +
           '<div class="nums">' +
-          '<label for="st-' + id + '">جولات<input id="st-' + id + '" type="number" inputmode="numeric" min="1" max="10" data-pf="sets" ' + p + ' value="' + ex.sets + '"></label>' +
-          '<label for="mn-' + id + '">أقل عدات<input id="mn-' + id + '" type="number" inputmode="numeric" min="1" max="50" data-pf="min" ' + p + ' value="' + ex.min + '"></label>' +
-          '<label for="mx-' + id + '">أعلى عدات<input id="mx-' + id + '" type="number" inputmode="numeric" min="1" max="50" data-pf="max" ' + p + ' value="' + ex.max + '"></label>' +
-          '<label for="in-' + id + '">زيادة (كغ)<input id="in-' + id + '" type="number" inputmode="decimal" min="0" step="0.5" data-pf="inc" ' + p + ' value="' + ex.inc + '"></label>' +
+          '<label for="st-' + id + '">جولات<input id="st-' + id + '" type="text" inputmode="numeric" min="1" max="10" data-pf="sets" ' + p + ' value="' + ex.sets + '"></label>' +
+          '<label for="mn-' + id + '">أقل عدات<input id="mn-' + id + '" type="text" inputmode="numeric" min="1" max="50" data-pf="min" ' + p + ' value="' + ex.min + '"></label>' +
+          '<label for="mx-' + id + '">أعلى عدات<input id="mx-' + id + '" type="text" inputmode="numeric" min="1" max="50" data-pf="max" ' + p + ' value="' + ex.max + '"></label>' +
+          '<label for="in-' + id + '">زيادة (كغ)<input id="in-' + id + '" type="text" inputmode="decimal" min="0" step="0.5" data-pf="inc" ' + p + ' value="' + ex.inc + '"></label>' +
           "</div></div>";
       });
       if (g.ex.length < 8) h += '<div class="ex-ed" style="padding-top:0"><button class="btn sm ghost" data-act="addToG" data-d="' + di + '" data-g="' + gi + '">' + (g.ex.length < 2 ? "+ حوّله سوبر ست بتمرين ثاني" : g.ex.length === 2 ? "+ حوّله دائرة بتمرين ثالث" : "+ أضف تمرين للدائرة") + "</button></div>";
@@ -1467,6 +1493,17 @@ function demoHtml(ex) {
   if (STOCK.has(ex.id)) return '<button class="demo" data-act="photo" data-ex="' + esc(ex.id) + '" aria-label="شرح التمرين"><img src="' + stockSrc(ex.id, 0) + '" alt="بداية الحركة"><img src="' + stockSrc(ex.id, 1) + '" alt="نهاية الحركة"></button>';
   return "";
 }
+const priPill = g => (groupCore(g) ? '<span class="pill pr">أساسي</span>' : '<span class="pill hold">ثانوي</span>');
+function quickWeight(ex, rows, sg) {
+  const open = rows.filter(r => !r.done); if (!open.length) return "";
+  const cur = open[0].w !== "" ? num(open[0].w) : (sg.w != null ? sg.w : null);
+  let h = '<div class="qw"><button class="qbtn" data-act="wStep" data-ex="' + esc(ex.id) + '" data-dir="-1" aria-label="أنقص الوزن">−</button>' +
+    '<div class="qv"><b class="num">' + (cur != null && !isNaN(cur) ? fmt(cur) : "—") + '</b><small>كغ لكل الجولات الباقية</small></div>' +
+    '<button class="qbtn" data-act="wStep" data-ex="' + esc(ex.id) + '" data-dir="1" aria-label="زد الوزن">+</button></div>';
+  if ((sg.kind === "up" || sg.kind === "down") && sg.w != null && sg.w !== cur)
+    h += '<button class="btn sm" data-act="applyW" data-ex="' + esc(ex.id) + '" data-w="' + sg.w + '">' + (sg.kind === "up" ? "↑ جرّب " : "↓ خفّف لـ ") + fmt(sg.w) + " كغ (اختياري)</button>";
+  return h;
+}
 function viewWorkout() {
   const A = S.active, day = A.day;
   let total = 0, done = 0;
@@ -1475,15 +1512,18 @@ function viewWorkout() {
   const curNames = day.groups[cur] ? day.groups[cur].ex.map(e => arName(e.id, e.name)).join(" + ") : "";
   let h = '<section class="card stack"><div class="wbar"><div><span class="eyebrow">تمرين جاري · بدأت ' + esc(timeFmt(new Date(A.start).toISOString())) + "</span><h2>" + esc(day.name) + '</h2></div><div class="clockbox"><span class="clock" id="elapsed">' + mmss((Date.now() - A.start) / 1000) + '</span><span class="small muted" id="kcalLive">' + kcalLiveText() + "</span></div></div>" +
     '<div class="progress-line" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><i style="width:' + (total ? Math.round(done / total * 100) : 0) + '%"></i></div>' +
-    '<div class="spread small"><span class="muted"><span class="num">' + done + "/" + total + "</span> جولة خلصت</span>" + (done < total ? '<span><span class="muted">الحالي:</span> <b>' + esc(curNames) + "</b></span>" : "<b>خلصت كل الجولات</b>") + "</div></section>";
+    '<div class="spread small"><span class="muted"><span class="num">' + done + "/" + total + "</span> جولة خلصت</span>" + (done < total ? '<span><span class="muted">المقترح:</span> <b>' + esc(curNames) + "</b></span>" : "<b>خلصت كل الجولات</b>") + "</div>" +
+    '<p class="small muted" style="margin:0">' + (A.coreOnly ? "تمرين مختصر: الأساسي بس. " : "") + "الترتيب مو إلزامي. إذا الجهاز مشغول، افتح أي تمرين ثاني أو اضغط «أخّره».</p>" +
+    (!A.coreOnly && day.groups.some(g => !groupCore(g) && groupStatus(A, g).d === 0) ? '<button class="btn sm" style="align-self:flex-start" data-act="skipExtra">تعبان أو وقتك ضيق؟ تخطّ الثانوي</button>' : "") + "</section>";
   day.groups.forEach((g, gi) => {
     const st = groupStatus(A, g), ss = g.ex.length > 1, isDone = st.d === st.t;
     if (gi !== open) {
-      h += '<button class="wg-h' + (isDone ? " done" : "") + '" data-act="wOpen" data-g="' + gi + '"><span class="idx">' + (isDone ? "✓" : gi + 1) + '</span><span class="n">' + (isCircuit(g) ? "دائرة: " + g.ex.length + " تمارين × " + Math.max(...g.ex.map(e => e.sets)) + " دورات" : g.ex.map(e => esc(arName(e.id, e.name))).join(" + ")) + "</span>" +
+      h += '<button class="wg-h' + (isDone ? " done" : "") + '" data-act="wOpen" data-g="' + gi + '"><span class="idx">' + (isDone ? "✓" : gi + 1) + '</span>' + priPill(g) + '<span class="n">' + (isCircuit(g) ? "دائرة: " + g.ex.length + " تمارين × " + Math.max(...g.ex.map(e => e.sets)) + " دورات" : g.ex.map(e => esc(arName(e.id, e.name))).join(" + ")) + "</span>" +
         '<span class="small muted num">' + st.d + "/" + st.t + "</span></button>";
       return;
     }
-    h += '<div class="group' + (ss ? " ss" : "") + '"><div class="group-h"><span>' + (isCircuit(g) ? "دائرة · " + g.ex.length + " تمارين ورا بعض بدون راحة، وبعدها راحة وتعيد · " + Math.max(...g.ex.map(e => e.sets)) + " دورات" : ss ? "سوبر ست " + (gi + 1) + " · بدّل بين التمرينين بدون راحة" : "تمرين " + (gi + 1)) + "</span>" + (gi === cur && !isDone ? '<span class="current-tag">الحالي</span>' : '<span class="small muted num">' + st.d + "/" + st.t + "</span>") + "</div>";
+    h += '<div class="group' + (ss ? " ss" : "") + '"><div class="group-h"><span>' + (isCircuit(g) ? "دائرة · " + g.ex.length + " تمارين ورا بعض بدون راحة، وبعدها راحة وتعيد · " + Math.max(...g.ex.map(e => e.sets)) + " دورات" : ss ? "سوبر ست " + (gi + 1) + " · بدّل بين التمرينين بدون راحة" : "تمرين " + (gi + 1)) + " " + priPill(g) + "</span>" + (gi === cur && !isDone ? '<span class="current-tag">المقترح</span>' : '<span class="small muted num">' + st.d + "/" + st.t + "</span>") + "</div>" +
+      (!isDone && gi < day.groups.length - 1 ? '<div style="padding:8px 14px 0"><button class="btn sm ghost" data-act="defer" data-g="' + gi + '">الجهاز مشغول؟ أخّره للآخر</button></div>' : "");
     g.ex.forEach((ex, ei) => {
       const sg = suggest(ex), hist = history(ex.id);
       const rows = A.log[ex.id] || [], pv = (A.prev && A.prev[ex.id]) || [];
@@ -1492,7 +1532,7 @@ function viewWorkout() {
         (enName(ex.id, ex.name) ? '<div class="ex-en">' + esc(ex.name) + "</div>" : "") +
         '<div class="ex-target"><span class="num">' + ex.sets + " × " + rng(ex) + "</span> عدات</div>" + musLine(ex.id) + '<div class="exlinks">' + techBtn(ex) + noteLine(ex.id) + "</div>" +
         (better ? '<span class="fire' + (S.fresh === ex.id + ":done" ? " fresh" : "") + '">↑ تحسنت عن آخر مرة</span>' : "") + "</div></div>" +
-        '<div class="sug"><span class="pill ' + sg.kind + '">' + KIND[sg.kind] + "</span><span>" + esc(sg.text) + "</span></div>" +
+        '<div class="sug"><span class="pill ' + sg.kind + '">' + KIND[sg.kind] + "</span><span>" + esc(sg.text) + "</span></div>" + quickWeight(ex, rows, sg) +
         '<div class="sets"><div class="set-head"><span>#</span><span>آخر مرة</span><span>الوزن (كغ)</span><span>العدات</span><span>تم</span></div>';
       rows.forEach((s, i) => {
         h += '<div class="set' + (s.done ? " done" : "") + '"><span class="i">' + (i + 1) + "</span>" +
@@ -1645,9 +1685,9 @@ function viewMore() {
   const td = Array.isArray(D.trainDays) ? D.trainDays : [];
   h += '<section class="card stack"><div class="profile-h"><div class="avatar">' + esc(ini) + '</div><div><b>' + esc(D.uname || "ملفك الشخصي") + '</b><br><span class="small muted">' + (bmrV ? "معدل الحرق وأنت مرتاح ≈ " + bmrV + " سعرة/اليوم" : "أكمل بياناتك عشان تكون السعرات أدق") + "</span></div></div>" +
     '<div class="form-grid"><label class="full" for="unIn">اسمك<input id="unIn" data-pf="uname" value="' + esc(D.uname || "") + '" placeholder="اسمك للتحية"></label>' +
-    '<label for="bwIn">الوزن (كغ)<input id="bwIn" type="number" inputmode="decimal" min="30" max="300" step="0.5" data-pf="bw" value="' + (D.bw || "") + '" placeholder="80"></label>' +
-    '<label for="htIn">الطول (سم)<input id="htIn" type="number" inputmode="numeric" min="120" max="230" data-pf="height" value="' + (D.height || "") + '" placeholder="175"></label>' +
-    '<label for="ageIn">العمر<input id="ageIn" type="number" inputmode="numeric" min="12" max="100" data-pf="age" value="' + (D.age || "") + '" placeholder="28"></label>' +
+    '<label for="bwIn">الوزن (كغ)<input id="bwIn" type="text" inputmode="decimal" min="30" max="300" step="0.5" data-pf="bw" value="' + (D.bw || "") + '" placeholder="80"></label>' +
+    '<label for="htIn">الطول (سم)<input id="htIn" type="text" inputmode="numeric" min="120" max="230" data-pf="height" value="' + (D.height || "") + '" placeholder="175"></label>' +
+    '<label for="ageIn">العمر<input id="ageIn" type="text" inputmode="numeric" min="12" max="100" data-pf="age" value="' + (D.age || "") + '" placeholder="28"></label>' +
     '<label for="sexIn">الجنس<select id="sexIn" data-pf="sex"><option value="m"' + (D.sex !== "f" ? " selected" : "") + '>ذكر</option><option value="f"' + (D.sex === "f" ? " selected" : "") + ">أنثى</option></select></label></div>" +
     '<p class="small muted">السعرات تنحسب بمعادلة ميفلين (معدل حرقك) × جهد تمارين المقاومة. وزنك يتحدث تلقائياً لما تسجله في إحصائياتي.</p></section>';
   h += '<section class="card stack"><div class="sec-h"><h3>أيام التمرين</h3><span class="small muted">' + (td.length ? td.length + " أيام بالأسبوع" : "ما حددت") + '</span></div><div class="chips" role="group" aria-label="أيام التمرين">' +
@@ -1679,7 +1719,15 @@ function sheetFacts(id) {
   if (ex) { const sg = suggest(ex); out += '<div class="sug"><span class="pill ' + sg.kind + '">' + KIND[sg.kind] + "</span><span>" + esc(sg.text) + "</span></div>"; }
   return out;
 }
+function staleSheet() {
+  const A = S.active, last = new Date(A.lastAt || A.start).toISOString();
+  return '<div class="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stH"><span class="eyebrow">تمرين ' + esc(A.day.name) + '</span><h2 id="stH">نسيت تنهي التمرين؟</h2>' +
+    '<p class="muted">آخر جولة سجلتها كانت الساعة ' + esc(timeFmt(last)) + '. إذا أنهيته الحين، ينحسب وقته لين آخر جولة بس، والسعرات بعد.</p>' +
+    '<button class="btn cta big" data-act="staleFinish">أنهِه واحفظ اللي سجلته</button><button class="btn big" data-act="staleKeep">لا، لسه أتمرن</button>' +
+    '<button class="btn danger" data-act="cancel">' + (S.armed === "cancel" ? "اضغط مرة ثانية لحذف التمرين" : "احذف التمرين") + "</button></div></div>";
+}
 function renderOverlay() {
+  if (S.stale && S.active && !S.cardio) { document.getElementById("overlay").innerHTML = staleSheet(); return; }
   if (S.cardio) { document.getElementById("overlay").innerHTML = cardioSheet(); return; }
   const o = document.getElementById("overlay");
   if (S.photoView) {
@@ -1701,6 +1749,7 @@ function renderOverlay() {
   o.innerHTML = '<div class="scrim" data-act="closeOv"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sumh">' +
     '<span class="eyebrow">انحفظ التمرين</span><h2 id="sumh">عاش! خلصت ' + esc(sm.dayName) + "</h2>" +
     '<div class="tiles"><div class="tile"><b>' + Math.round(sm.min) + '</b><span>دقيقة</span></div><div class="tile"><b>' + (sm.kcal != null ? sm.kcal : "—") + '</b><span>سعرة تقديرية</span></div><div class="tile"><b>' + sm.sets + "</b><span>جولة</span></div></div>" +
+    (sm.trimmed ? '<p class="note small">نسيت تنهي التمرين، فحسبنا نهايته على آخر جولة سجلتها عشان ما تنحسب ساعات زيادة.</p>' : "") +
     (sm.cardio ? '<p class="small" style="margin:0">' + esc(cardioText(sm.cardio)) + (sm.cardio.kcal ? " · ≈ " + sm.cardio.kcal + " سعرة" : "") + "</p>" : "") +
     '<p class="small muted" style="margin:0">من ' + esc(timeFmt(sm.start)) + " إلى " + esc(timeFmt(sm.end)) + ' · الحجم <span class="num">' + Math.round(sm.vol) + "</span> كغ" + (sm.kcal == null ? " · أضف وزنك في الخطة عشان نحسب السعرات" : "") + "</p>" +
     (sm.prs.length ? '<div style="display:flex;flex-direction:column;gap:6px"><b>أرقام قياسية جديدة</b>' + sm.prs.map(p => '<div class="spread"><span class="ex-name">' + esc(p.name) + '</span><span class="pill pr">' + esc(p.text) + "</span></div>").join("") + "</div>" : "") +
@@ -1728,6 +1777,7 @@ function beep() {
 }
 setInterval(() => {
   const el = document.getElementById("elapsed");
+  if (S.active && !S.cardio && !S.summary && !S.staleAsked && Date.now() - (S.active.lastAt || S.active.start) > STALE_ASK) { S.staleAsked = true; S.stale = true; renderOverlay(); }
   if (el && S.active) { el.textContent = mmss((Date.now() - S.active.start) / 1000); const kl = document.getElementById("kcalLive"); if (kl) kl.textContent = kcalLiveText(); }
   if (S.rest) {
     const left = (S.rest.end - Date.now()) / 1000;
@@ -1739,6 +1789,7 @@ setInterval(() => {
 }, 250);
 
 /* ---------- actions ---------- */
+const STALE_TRIM = 30 * 60000, STALE_ASK = 90 * 60000;
 let activeT = 0;
 function saveActive() {
   if (S.active) S.active.updatedAt = Date.now();
@@ -1750,22 +1801,23 @@ async function pushActive() {
   if (S.mode !== "db" || !S.db) return;
   try { if (S.active) await S.db.doc("state/active").set({ a: S.active }); else await S.db.doc("state/active").delete(); } catch (e) {}
 }
-function startWorkout(dayId) {
-  const day = S.plan.days.find(d => d.id === dayId); if (!day) return;
+function startWorkout(dayId, coreOnly) {
+  const src = S.plan.days.find(d => d.id === dayId); if (!src) return;
+  const day = clone(src);
+  if (coreOnly) day.groups = day.groups.filter(groupCore).map(g => Object.assign(g, { ex: g.ex.filter(e => priOf(e) === "core") }));
   const log = {}, prev = {};
   day.groups.forEach(g => g.ex.forEach(ex => {
     const h = history(ex.id), last = h.length ? h[h.length - 1].sets : [], sg = suggest(ex);
     prev[ex.id] = last;
-    // start from the last weight used; when the plan says go up or down, start from the new weight
+    // start from the weight used last time; a suggested change is offered as a button, never filled in
     log[ex.id] = Array.from({ length: ex.sets }, (_, i) => {
       let w = "";
-      if ((sg.kind === "up" || sg.kind === "down") && sg.w != null) w = fmt(sg.w);
-      else if (last[i]) w = fmt(last[i].w);
+      if (last[i]) w = fmt(last[i].w);
       else if (last.length) w = fmt(last[last.length - 1].w);
       return { w, r: "", done: false };
     });
   }));
-  S.active = { id: uid(), start: Date.now(), day: clone(day), log, prev };
+  S.active = { id: uid(), start: Date.now(), day, log, prev, coreOnly: !!coreOnly, lastAt: Date.now() };
   saveActive(); S.pickDay = null;
   try { const AC = window.AudioContext || window.webkitAudioContext; if (AC && !audio) audio = new AC(); } catch (e) {}
   try { navigator.wakeLock && navigator.wakeLock.request("screen").then(w => { wake = w; }).catch(() => {}); } catch (e) {}
@@ -1780,11 +1832,11 @@ function tick(exId, i) {
   const f = findInActive(exId);
   if (row.done) { row.done = false; S.fresh = null; saveActive(); render(); return; }
   const sg = suggest(f.ex);
-  const w = row.w !== "" ? parseFloat(String(row.w).replace(",", ".")) : sg.w;
-  const r = row.r !== "" ? parseInt(row.r, 10) : sg.r;
+  const w = row.w !== "" ? num(row.w) : sg.w;
+  const r = row.r !== "" ? Math.round(num(row.r)) : sg.r;
   if (w == null || isNaN(w)) { toast("اكتب الوزن أول (اكتب 0 لو بوزن جسمك)"); const el = document.getElementById("w-" + exId + "-" + i); el && el.focus(); return; }
   if (!r || isNaN(r)) { toast("اكتب عدد العدات"); return; }
-  row.w = fmt(w); row.r = String(r); row.done = true; S.wOpen = null;
+  row.w = fmt(w); row.r = String(r); row.done = true; S.wOpen = null; S.active.lastAt = Date.now(); S.staleAsked = false;
   const pv = (S.active.prev && S.active.prev[exId]) || [];
   const c = cmpSet(rowVal(row), pv[i]);
   S.fresh = exId + ":" + i;
@@ -1801,7 +1853,7 @@ async function finish(cardio) {
   const A = S.active;
   const entries = [];
   A.day.groups.forEach(g => g.ex.forEach(ex => {
-    const sets = (A.log[ex.id] || []).filter(s => s.done).map(s => ({ w: parseFloat(s.w) || 0, r: parseInt(s.r, 10) || 0 }));
+    const sets = (A.log[ex.id] || []).filter(s => s.done).map(rowVal);
     if (sets.length) entries.push({ exId: ex.id, name: ex.name, sets });
   }));
   if (!entries.length) { toast("ما سجلت ولا جولة. اضغط ✓ بعد كل جولة."); return; }
@@ -1816,13 +1868,17 @@ async function finish(cardio) {
     if (nowTop > prevTop) prs.push({ name: en.name, text: "أثقل وزن " + fmt(nowTop) + " كغ" });
     else if (nowBest > prevBest + 0.05) prs.push({ name: en.name, text: "قوة تقديرية " + fmt(nowBest) + " كغ" });
   });
-  const s = { id: A.id, date: new Date(A.start).toISOString(), dayId: A.day.id, dayName: A.day.name, durationSec: Math.round((Date.now() - A.start) / 1000), endedAt: new Date().toISOString(), entries };
+  // forgot to finish? end the session a couple of minutes after the last logged set
+  const lastAt = A.lastAt || A.start, trimmed = Date.now() - lastAt > STALE_TRIM;
+  const endMs = trimmed ? lastAt + 2 * 60000 : Date.now();
+  const s = { id: A.id, date: new Date(A.start).toISOString(), dayId: A.day.id, dayName: A.day.name, durationSec: Math.round((endMs - A.start) / 1000), endedAt: new Date(endMs).toISOString(), entries };
+  if (A.coreOnly) s.coreOnly = true;
   if (cardio && cardio.min > 0) { const ck = cardioKcal(cardio); cardio.kcal = ck || null; s.cardio = [cardio]; }
   s.kcal = kcalFor(s.durationSec);
   if (s.kcal != null && s.cardio) s.kcal += s.cardio[0].kcal || 0;
   try { await putSession(s); } catch (e) { writeErr(e); return; }
   const improved = entries.filter(en => exImproved(A, en.exId) && !prs.some(p => p.name === en.name)).map(en => en.name);
-  S.summary = { cardio: s.cardio ? s.cardio[0] : null, improved, dayName: s.dayName, sets: entries.reduce((a, e) => a + e.sets.length, 0), vol: entries.reduce((a, e) => a + e.sets.reduce((b, x) => b + x.w * x.r, 0), 0), min: s.durationSec / 60, prs, kcal: s.kcal, start: s.date, end: s.endedAt };
+  S.summary = { trimmed, cardio: s.cardio ? s.cardio[0] : null, improved, dayName: s.dayName, sets: entries.reduce((a, e) => a + e.sets.length, 0), vol: entries.reduce((a, e) => a + e.sets.reduce((b, x) => b + x.w * x.r, 0), 0), min: s.durationSec / 60, prs, kcal: s.kcal, start: s.date, end: s.endedAt };
   S.active = null; S.rest = null; saveActive(); S.view = "home"; try { location.hash = "home"; } catch (x) {}
   try { wake && wake.release(); } catch (e) {} wake = null;
   render();
@@ -1859,7 +1915,7 @@ app.addEventListener("input", e => {
   const t = e.target;
   if (t.dataset.in === "w" || t.dataset.in === "r") {
     const row = S.active && S.active.log[t.dataset.ex] && S.active.log[t.dataset.ex][+t.dataset.i];
-    if (row) { row[t.dataset.in] = t.value.trim(); saveActive(); }
+    if (row) { const v = toEn(t.value); if (v !== t.value) t.value = v; row[t.dataset.in] = v; S.active.lastAt = Date.now(); saveActive(); }
     return;
   }
   if (t.id === "backup") { S.exportText = t.value; return; }
@@ -1867,18 +1923,22 @@ app.addEventListener("input", e => {
   if (t.id === "coachIn") { S.coachDraft = t.value; t.style.height = "auto"; t.style.height = Math.min(140, t.scrollHeight) + "px"; return; }
   const pf = t.dataset.pf; if (!pf || !S.draft) return;
   const D = S.draft;
-  if (pf === "rest") D.rest = Math.max(15, parseInt(t.value, 10) || 90);
-  else if (pf === "bw") D.bw = Math.max(0, parseFloat(t.value) || 0);
-  else if (pf === "height" || pf === "age") D[pf] = Math.max(0, parseInt(t.value, 10) || 0);
+  if (pf === "rest") D.rest = Math.max(15, Math.round(num(t.value)) || 90);
+  else if (pf === "bw") D.bw = Math.max(0, num(t.value) || 0);
+  else if (pf === "height" || pf === "age") D[pf] = Math.max(0, Math.round(num(t.value)) || 0);
   else if (pf === "sex") D.sex = t.value === "f" ? "f" : "m";
   else if (pf === "dayName") D.days[+t.dataset.d].name = t.value;
   else if (pf === "uname" || pf === "title") D[pf] = t.value.slice(0, 40);
   else {
     const ex = D.days[+t.dataset.d].groups[+t.dataset.g].ex[+t.dataset.e];
     if (pf === "name") ex.name = t.value;
-    else { const v = parseFloat(t.value); ex[pf] = isNaN(v) ? 0 : (pf === "inc" ? v : Math.round(v)); }
+    else { const v = num(t.value); ex[pf] = isNaN(v) ? 0 : (pf === "inc" ? v : Math.round(v)); }
   }
   markDirty();
+});
+document.addEventListener("focusin", e => {
+  const t = e.target;
+  if (t && t.tagName === "INPUT" && /decimal|numeric/.test(t.getAttribute("inputmode") || "")) setTimeout(() => { try { t.setSelectionRange(0, t.value.length); } catch (x) { try { t.select(); } catch (y) {} } }, 0);
 });
 document.addEventListener("keydown", e => { const t = e.target; if ((e.key === "Enter" || e.key === " ") && t.getAttribute && t.getAttribute("role") === "button") { e.preventDefault(); t.click(); } });
 document.getElementById("overlay").addEventListener("input", e => {
@@ -1920,6 +1980,19 @@ document.addEventListener("click", async e => {
     }
     case "pickDay": S.pickDay = b.dataset.id; render(); break;
     case "start": startWorkout(b.dataset.id); break;
+    case "startCore": startWorkout(b.dataset.id, true); break;
+    case "defer": { const gs = S.active.day.groups, gi = +b.dataset.g; gs.push(gs.splice(gi, 1)[0]); S.wOpen = null; saveActive(); render(); toast("تأخّر للآخر"); break; }
+    case "skipExtra": { const A = S.active; A.day.groups = A.day.groups.filter(g => groupCore(g) || groupStatus(A, g).d > 0); A.coreOnly = true; saveActive(); render(); toast("بنكمل الأساسي بس"); break; }
+    case "wStep": case "applyW": {
+      const A = S.active, ex = findInActive(b.dataset.ex).ex, rows = A.log[ex.id], open = rows.filter(r => !r.done); if (!open.length) break;
+      let w;
+      if (act === "applyW") w = +b.dataset.w;
+      else { const base = open[0].w !== "" ? num(open[0].w) : (suggest(ex).w || 0); w = Math.max(0, roundTo((isNaN(base) ? 0 : base) + (+b.dataset.dir) * (ex.inc > 0 ? ex.inc : 2.5), 0.5)); }
+      open.forEach(r => { r.w = fmt(w); }); A.lastAt = Date.now(); saveActive(); render(); break;
+    }
+    case "togglePri": { const ex = D.days[d].groups[g].ex[+b.dataset.e]; ex.pri = priOf(ex) === "core" ? "extra" : "core"; markDirty(); render(); break; }
+    case "staleFinish": S.stale = false; openCardio(); break;
+    case "staleKeep": S.stale = false; S.active.lastAt = Date.now(); saveActive(); renderOverlay(); break;
     case "tick": tick(b.dataset.ex, +b.dataset.i); break;
     case "addSet": { const l = S.active.log[b.dataset.ex]; const lw = l.length ? l[l.length - 1].w : ""; l.push({ w: lw, r: "", done: false }); saveActive(); render(); break; }
     case "rmSet": { const l = S.active.log[b.dataset.ex]; if (l.length > 1) l.pop(); saveActive(); render(); break; }
@@ -1935,7 +2008,7 @@ document.addEventListener("click", async e => {
       S.cardio = null; renderOverlay(); finish(ce); break;
     }
     case "weekStartSet": if (!S.draft && S.plan) S.draft = clone(S.plan); if (S.draft) { S.draft.weekStart = +b.dataset.v; markDirty(); render(); } break;
-    case "cancel": if (prevArmed === "cancel") { S.active = null; S.rest = null; saveActive(); S.view = "home"; try { location.hash = "home"; } catch (x) {} try { wake && wake.release(); } catch (x) {} toast("انلغى التمرين"); } else S.armed = "cancel"; render(); break;
+    case "cancel": if (prevArmed === "cancel") { S.stale = false; S.active = null; S.rest = null; saveActive(); S.view = "home"; try { location.hash = "home"; } catch (x) {} try { wake && wake.release(); } catch (x) {} toast("انلغى التمرين"); } else S.armed = "cancel"; render(); break;
     case "rest15": if (S.rest) { S.rest.end = Math.max(S.rest.end, Date.now()) + 15000; S.rest.fired = false; renderRest(); } break;
     case "restSkip": S.rest = null; renderRest(); break;
     case "closeOv": flushNote(); S.summary = null; S.photoView = null; render(); break;
@@ -1947,7 +2020,7 @@ document.addEventListener("click", async e => {
     case "bodyMetric": S.bodyMetric = b.dataset.v; render(); break;
     case "bodyDel": if (prevArmed === "body:" + b.dataset.id) { try { await dropBody(b.dataset.id); toast("انحذف"); } catch (x) { writeErr(x); } } else S.armed = "body:" + b.dataset.id; render(); break;
     case "planUpd": try { await applyPlanUpdate(); toast("تحدّث برنامجك"); } catch (x) { writeErr(x); } render(); break;
-    case "planUpdNo": try { const P = clone(S.plan); P.updDismissed = 2; await putPlan(P); S.draft = null; } catch (x) { writeErr(x); } render(); break;
+    case "planUpdNo": try { const P = clone(S.plan); P.updDismissed = 3; await putPlan(P); S.draft = null; } catch (x) { writeErr(x); } render(); break;
     case "calMove": { const [y, m] = S.calMonth; const d = new Date(y, m + +b.dataset.dir, 1); S.calMonth = [d.getFullYear(), d.getMonth()]; S.calDay = null; render(); break; }
     case "calDay": S.calDay = S.calDay === +b.dataset.d ? null : +b.dataset.d; render(); break;
     case "addGp": { const gi = document.getElementById("gpIn"); if (gi) gi.click(); break; }
