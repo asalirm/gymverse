@@ -250,6 +250,11 @@ input,select,textarea{font:inherit;color:var(--text-primary)}
 .tabs button{border:0;background:transparent;border-radius:8px;padding:8px 2px;font-size:13px;font-weight:600;color:var(--text-secondary)}
 .tabs button[aria-selected="true"]{background:var(--surface-elevated);color:var(--text-primary)}
 .tabbody{display:flex;flex-direction:column;gap:12px;min-height:200px}
+.chks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface-elevated);border-radius:var(--r-sm);padding:10px;text-align:right}
+.chk i{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--text-secondary);display:grid;place-items:center;font-style:normal;flex:none}
+.chk[aria-pressed="true"] i{background:var(--secondary);border-color:var(--secondary);color:var(--background)}
+.chk span{flex:1;font-weight:600;font-size:13.5px}.chk small{color:var(--text-secondary)}
 .trk{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--border);padding-top:10px}
 .trk:first-of-type{border-top:0;padding-top:0}
 .pbar{height:8px;border-radius:4px;background:var(--surface-elevated);overflow:hidden}
@@ -472,7 +477,7 @@ const TEMPLATE = { rest: 90, days: [
     { id: "pl3", ex: [E("pl-cablerow", "Seated Cable Row, Close Grip (V-Bar)", 3, 8, 10, 5, X), E("pl-curlmach", "Selector Biceps Curl Machine", 3, 10, 12, 5, X)] },
     { id: "pl4", ex: [E("pl-straightarm", "Cable Straight Arm Pulldown", 3, 10, 12, 2.5, X), E("pl-backext", "Back Extension", 3, 10, 12, 2.5, X)] } ] },
   { id: "legs", name: "أرجل", groups: [
-    { id: "lg1", ex: [E("lg-hack", "Plate Loaded Hack Squat", 3, 8, 10, 5, C), E("lg-curl", "Selector Seated Leg Curl", 3, 10, 12, 5, C)] },
+    { id: "lg1", ex: [E("lg-hack", "Plate Loaded Hack Squat", 3, 8, 10, 5, C), E("lg-lcurl", "Lying Leg Curl Machine", 3, 10, 12, 5, C)] },
     { id: "lg2", ex: [E("lg-rdl", "Dumbbell Romanian Deadlift", 3, 8, 10, 2, C), E("lg-calf", "Standing Calf Raise Machine", 3, 12, 15, 5, C)] },
     { id: "lg3", ex: [E("lg-press", "Plate Loaded Leg Press", 3, 8, 10, 10, X), E("lg-adduct", "Selector Hip Adduction", 3, 12, 15, 5, X)] },
     { id: "lg4", ex: [E("lg-ext", "Selector Leg Extension", 3, 10, 12, 5, X), E("lg-thrust", "Hip Thrust Machine", 3, 10, 12, 5, X)] } ] }
@@ -621,9 +626,10 @@ function suggest(ex) {
   return { kind: "hold", w: topW, r: goal, text: "نفس الوزن " + fmt(topW) + " كغ. زد عدة: هدفك " + goal + " عدات في كل جولة." };
 }
 const KIND = { up: "ارفع الوزن", hold: "ثبّت الوزن", down: "خفف", new: "جديد" };
+const isOptional = d => !!(d && (d.optional || (d.id === "kb" && (!S.plan || S.plan.key !== "fl5"))));
 function nextDay() {
   if (!S.plan || !S.plan.days.length) return null;
-  const days = S.plan.days, list = sorted();
+  const days = S.plan.days.filter(d => !isOptional(d)).length ? S.plan.days.filter(d => !isOptional(d)) : S.plan.days, list = sorted();
   for (let i = list.length - 1; i >= 0; i--) {
     const idx = days.findIndex(d => d.id === list[i].dayId);
     if (idx >= 0) return days[(idx + 1) % days.length];
@@ -1109,11 +1115,11 @@ function bodyHtml() {
   if (S.bodyForm) {
     const today = new Date().toISOString().slice(0, 10);
     h += '<div class="body-form"><label for="bf-date">التاريخ<input id="bf-date" type="date" value="' + today + '" max="' + today + '"></label>' +
-      BODY_FIELDS.map(([k, l, u]) => '<label for="bf-' + k + '">' + l + " (" + u + ')<input id="bf-' + k + '" type="text" inputmode="decimal" step="0.1" min="0"' + (k === "w" && lastW ? ' placeholder="' + fmt(lastW.w) + '"' : "") + "></label>").join("") +
-      '<button class="btn primary" data-act="bodySave">احفظ</button></div>';
+      BODY_FIELDS.filter(([k]) => S.bodyMore || ["w", "fat", "waist"].includes(k)).map(([k, l, u]) => '<label for="bf-' + k + '">' + l + " (" + u + ')<input id="bf-' + k + '" type="text" inputmode="decimal" step="0.1" min="0"' + (k === "w" && lastW ? ' placeholder="' + fmt(lastW.w) + '"' : "") + "></label>").join("") +
+      (S.bodyMore ? "" : '<button class="btn ghost sm" data-act="bodyMore">قياسات ثانية</button>') + '<button class="btn primary" data-act="bodySave">احفظ</button></div>';
   }
-  h += goalsHtml() + paceHtml();
-  if (!list.length) return h + '<p class="small muted" style="margin:0">سجّل وزنك مرة في الأسبوع، الصبح قبل الأكل، عشان تشوف تطورك. وآخر وزن تسجله يتحدث في حساب السعرات تلقائياً.</p></section>';
+  if (list.length) h += goalsHtml() + (list.filter(x => x.w > 0).length >= 4 ? paceHtml() : "");
+  if (!list.length) return h + '<p class="small muted" style="margin:0">ميزانك يحفظ كل شي. يكفي تسجل هنا مرة بالشهر (الوزن والدهون والخصر) عشان نقارن. وآخر وزن تسجله يتحدث في حساب السعرات تلقائياً.</p></section>';
   if (lastW) {
     const d = lastW.w - firstW.w;
     h += '<div class="row"><span class="big num">' + fmt(lastW.w) + '</span><span class="muted">كغ · ' + esc(dateFmt(lastW.date)) + "</span>" + (withW.length > 1 ? '<span class="pill ' + (d === 0 ? "new" : "hold") + '">' + (d > 0 ? "+" : "") + fmt(d) + " كغ من أول تسجيل</span>" : "") + "</div>";
@@ -1167,7 +1173,7 @@ const arName = (id, fallback) => fallback || exName(id) || AR[id] || "تمرين
 const enName = () => "";
 
 /* ---------- ready-made programs ---------- */
-const RETIRED = [E("pu-tripress", "Triceps Press Machine", 3, 10, 12, 5, X), E("lg-lcurl", "Lying Leg Curl Machine", 3, 10, 12, 5, C)];
+const RETIRED = [E("pu-tripress", "Triceps Press Machine", 3, 10, 12, 5, X), E("lg-curl", "Selector Seated Leg Curl", 3, 10, 12, 5, C)];
 const libEx = new Map(allEx({ days: TEMPLATE.days.concat([KB_DAY]) }).concat(RETIRED).map(e => [e.id, e]));
 const L = id => clone(libEx.get(id));
 const G = (id, a, b) => ({ id, ex: b ? [L(a), L(b)] : [L(a)] });
@@ -1188,15 +1194,9 @@ function setDaily(field, val) {
 }
 function bar(v, t) { const p = t ? Math.min(100, Math.round(v / t * 100)) : 0; return '<div class="pbar"><i style="width:' + p + '%"></i></div>'; }
 function dailyCard() {
-  const d = dayLog(), pr = d.protein || 0, st = d.steps || 0, pt = proteinTarget(), stt = stepsTarget();
-  const last7 = [...Array(7)].map((_, i) => dayLog(todayKey(Date.now() - i * 864e5)));
-  const pDays = last7.filter(x => (x.protein || 0) >= pt * 0.9).length;
-  return '<section class="card stack"><div class="sec-h"><h3>اليوم</h3><span class="small muted">البروتين وصلته ' + pDays + " من آخر ٧ أيام</span></div>" +
-    '<div class="trk"><div class="spread"><b>البروتين</b><span class="num">' + pr + " / " + pt + ' غ</span></div>' + bar(pr, pt) +
-    '<div class="row">' + [20, 30, 40].map(n => '<button class="btn sm" data-act="addProt" data-v="' + n + '">+' + n + " غ</button>").join("") +
-    '<input id="protIn" class="mini" inputmode="numeric" placeholder="الرقم" aria-label="البروتين اليوم بالغرام" value="' + (pr || "") + '"></div></div>' +
-    '<div class="trk"><div class="spread"><b>الخطوات</b><span class="num">' + st.toLocaleString("en") + " / " + stt.toLocaleString("en") + "</span></div>" + bar(st, stt) +
-    '<div class="row"><input id="stepIn" class="mini" inputmode="numeric" placeholder="من تطبيق الصحة" aria-label="الخطوات اليوم" value="' + (st || "") + '"><span class="small muted">انسخ الرقم من تطبيق الصحة في آخر اليوم.</span></div></div></section>';
+  const d = dayLog(), last7 = [...Array(7)].map((_, i) => dayLog(todayKey(Date.now() - i * 864e5)));
+  const chk = (k, l) => '<button class="chk" data-act="dayChk" data-k="' + k + '" aria-pressed="' + !!d[k] + '"><i>' + (d[k] ? "✓" : "") + "</i><span>" + l + '</span><small class="num">' + last7.filter(x => x[k]).length + "/7</small></button>";
+  return '<section class="card stack"><h3>اليوم</h3><div class="chks">' + chk("protein", "بروتين في كل وجبة") + chk("walk", "مشيت") + "</div></section>";
 }
 // average weight per 7-day window, and the weekly change as % of body weight
 function weightPace() {
@@ -1230,7 +1230,7 @@ function cycleCard() {
   if (day > len) return '<section class="card stack" style="border-color:var(--secondary)"><span class="eyebrow">خلص الشهر</span><b>وقت التقييم</b><p class="small muted">سجّل وزنك وخصرك ونسبة الدهون اليوم، وبعدها اسأل المدرب «قيّم شهري»، أو ارجع للمحادثة معي، ونقرر الخطوة الجاية.</p>' +
     '<div class="row"><button class="btn sm" data-act="go" data-v="stats">سجّل القياسات</button>' + (S.sample ? '<button class="btn sm primary" data-act="coachAsk" data-t="قيّم شهري: قارن قياساتي ووزني وقوتي من بداية الشهر لليوم، وقل لي وش أعدل.">قيّم شهري مع المدرب</button>' : "") +
     '<button class="btn ghost sm" data-act="cycleRestart">ابدأ شهر جديد</button></div></section>';
-  return '<section class="card stack"><div class="spread"><span class="eyebrow">خطة الشهر · نزول دهون وبناء عضل</span><span class="small muted num">' + day + " / " + len + "</span></div>" + bar(day, len) +
+  return '<section class="card stack"><div class="spread"><span class="eyebrow">خطة الشهر</span><span class="small muted num">' + day + " / " + len + "</span></div>" + bar(day, len) +
     '<p class="small muted">' + (day <= 7 ? "الأسبوع الأول: خل ٣ عدات في الخزان وركّز على الأداء." : day <= 21 ? "خل عدة أو عدتين في الخزان، وزد الوزن لما توصل أعلى العدات." : "آخر أسبوع: حافظ على الأوزان، وجهّز قياساتك للتقييم.") + "</p></section>";
 }
 
@@ -1262,12 +1262,12 @@ function fatLossPlan() {
 
 const PROGRAMS = [
   { key: "fl5", title: "٥ أيام · نزول دهون وبناء عضل", desc: "بسيط: ٣ بلوكات في اليوم، ٤٥ دقيقة تقريباً. علوي وسفلي مرتين بالأسبوع، ويوم كتل بيل وكارديو. خطة شهر تبدأ من اليوم.", plan: fatLossPlan },
-  { key: "ppl", title: "٣ أيام · سوبر ست", desc: "صدر وأكتاف وتراي، ظهر وباي، أرجل. ٣ أيام بالدورة، ٨ تمارين في اليوم مقسمة على ٤ سوبر ستات. مناسب من ٣ إلى ٦ أيام بالأسبوع.", plan: () => clone(TEMPLATE) },
+  { key: "ppl", title: "بوش بول ليج · سوبر ست", desc: "صدر وأكتاف وتراي، ظهر وباي، أرجل. تكرر الثلاث أيام على أيام تمرينك: مع ٥ أيام بالأسبوع كل عضلة تتمرن مرتين تقريباً. ٣ أيام بالدورة، ٨ تمارين في اليوم مقسمة على ٤ سوبر ستات. مناسب من ٣ إلى ٦ أيام بالأسبوع.", plan: () => clone(TEMPLATE) },
   { key: "ul", title: "علوي / سفلي · ٤ أيام", desc: "يومين للجزء العلوي ويومين للسفلي، كل عضلة مرتين بالأسبوع. سوبر ست بين عضلات متقابلة.", plan: () => ({ rest: 90, days: [
     { id: "up1", name: "علوي ١", groups: [G("ua1", "pu-incline", "pl-machrow"), G("ua2", "pu-ohp", "pl-pulldown"), G("ua3", "pu-lateral", "pu-reardelt"), G("ua4", "pu-pushdown", "pl-cablecurl")] },
     { id: "lo1", name: "سفلي ١", groups: [G("la1", "lg-press", "lg-calf"), G("la2", "lg-rdl", "lg-ext"), G("la3", "lg-thrust", "lg-adduct"), G("la4", "pl-backext")] },
     { id: "up2", name: "علوي ٢", groups: [G("ub1", "pu-chest", "pl-cablerow"), G("ub2", "pu-tripress", "pl-hammer"), G("ub3", "pl-straightarm", "pu-shrug"), G("ub4", "pl-curlmach", "pu-lateral")] },
-    { id: "lo2", name: "سفلي ٢", groups: [G("lb1", "lg-hack", "lg-curl"), G("lb2", "lg-rdl", "lg-calf"), G("lb3", "lg-ext", "lg-adduct"), G("lb4", "lg-thrust")] }
+    { id: "lo2", name: "سفلي ٢", groups: [G("lb1", "lg-hack", "lg-lcurl"), G("lb2", "lg-rdl", "lg-calf"), G("lb3", "lg-ext", "lg-adduct"), G("lb4", "lg-thrust")] }
   ] }) }
 ];
 const PROFILE_KEYS = ["rest", "bw", "height", "age", "sex", "uname", "trainDays", "weekStart", "prefs", "updDismissed", "phase", "protein", "steps", "goalFat", "goalWaist"];
@@ -1411,6 +1411,8 @@ function planUpdate(P) {
 }
 async function applyPlanUpdate() {
   await snapshotPlan("قبل تحديث البرنامج");
+  // your gym has the lying leg curl: swap first so the legs day matches the template and can be reordered
+  if (S.plan.days.some(d => d.id === "legs" && d.groups.some(g => g.ex.some(e => e.id === "lg-curl")))) await swapExercise("lg-curl", "lg-lcurl", "قبل تبديل Seated Leg Curl");
   if (S.plan.key === "fl5" && !S.plan.simple) {
     const P = clone(S.plan), nu = fatLossPlan();
     P.days = nu.days; P.simple = nu.simple;
@@ -1431,8 +1433,6 @@ async function applyPlanUpdate() {
   });
   if (P.title === "بوش بول ليج · سوبر ست") P.title = "٣ أيام · سوبر ست";
   await putPlan(P); S.draft = null; S.dirty = false;
-  // after the reorder, so the legs day keeps its new layout
-  if (S.plan.days.some(d => d.id === "legs" && d.groups.some(g => g.ex.some(e => e.id === "lg-curl")))) await swapExercise("lg-curl", "lg-lcurl", "قبل تبديل Seated Leg Curl");
 }
 function updateCard() {
   const ch = planUpdate(S.plan); if (!ch) return "";
@@ -1442,7 +1442,7 @@ function updateCard() {
 
 /* ---------- settings (feature switches, synced with the plan) ---------- */
 const PREF_DEFAULTS = { priority: true, suggest: true, quickW: true, freeOrder: true, stale: true, staleMin: 90, cardioAsk: true,
-  restTimer: true, sound: true, vibrate: true, keepAwake: true, notify: false, demo: true, muscles: false, daily: true };
+  restTimer: true, sound: true, vibrate: true, keepAwake: true, notify: false, demo: true, muscles: false, daily: false };
 const pref = k => { const p = S.plan && S.plan.prefs; return p && k in p ? p[k] : PREF_DEFAULTS[k]; };
 async function setPref(k, v) {
   if (!S.plan) return;
@@ -1456,7 +1456,7 @@ const PREF_ROWS = [
     ["freeOrder", "زر «الجهاز مشغول؟ أخّره»", "يأخّر السوبر ست لآخر التمرين إذا الجهاز مشغول."],
     ["demo", "صورتين الحركة فوق كل تمرين", "تساعدك تعرف الجهاز. وتلقاها بعد في «التفاصيل»."],
     ["muscles", "العضلات ظاهرة تحت اسم التمرين", "مطفية: تلقاها في «التفاصيل»."],
-    ["daily", "متابعة البروتين والخطوات في الرئيسية", "بطاقة يومية تسجل فيها البروتين والخطوات."]]],
+    ["daily", "تذكير البروتين والمشي في الرئيسية", "ضغطة وحدة باليوم، بدون أرقام."]]],
   ["الأوزان", [
     ["suggest", "اقتراح الوزن الجاي", "سطر الاقتراح، وزر «جرّب 45 كغ» الاختياري."],
     ["quickW", "أزرار − و + لكل الجولات", "تغيّر وزن كل الجولات الباقية بضغطة."]]],
@@ -1639,51 +1639,28 @@ function noPlan() {
 function viewHome() {
   const P = S.plan, hr = new Date().getHours();
   const name = P && P.uname ? "، " + esc(P.uname) : "";
-  let h = '<section class="greet"><h2>' + (hr < 12 ? "صباح الخير" : "مساء الخير") + name + "</h2><p>" + esc(dateFmt(new Date().toISOString(), { weekday: "long", day: "numeric", month: "long" })) + "</p></section>";
+  let h = '<section class="greet"><h2>' + (hr < 12 ? "صباح الخير" : "مساء الخير") + name + "</h2></section>";
   if (!P || !P.days.length) return h + noPlan();
-  const list = sorted(), ws = weekStart(0), we = new Date(ws); we.setDate(we.getDate() + 7);
-  const wk = list.filter(s => { const t = new Date(s.date); return t >= ws && t < we; });
-  const tg = target(), done = wk.length, pct = Math.min(1, done / tg);
-  const mins = wk.reduce((a, s) => a + (s.durationSec || 0), 0) / 60, vol = wk.reduce((a, s) => a + sessVol(s), 0);
-  const kc = bodyW() ? wk.reduce((a, s) => a + (sessKcal(s) || 0), 0) : null;
-  const C = 2 * Math.PI * 42, td = Array.isArray(P.trainDays) ? P.trainDays : [];
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const over = done > tg, cardioMin = wk.reduce((a, s) => a + sessCardioMin(s), 0);
-  h += '<section class="card stack"><div class="sec-h"><h3>أسبوعك</h3>' + (td.length ? "" : '<button class="linkbtn" data-act="go" data-v="more">حدد أيام تمرينك</button>') + "</div>" +
-    '<div class="week"><div class="ring" role="img" aria-label="أنجزت ' + done + " من " + tg + '"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--surface-elevated)" stroke-width="9"/>' +
-    (pct > 0 ? '<circle cx="50" cy="50" r="42" fill="none" stroke="var(--secondary)" stroke-width="9" stroke-dasharray="' + (C * pct).toFixed(1) + " " + C.toFixed(1) + '"/>' : "") +
-    '</svg><b><span class="num">' + done + "/" + tg + "</span><small>تمارين</small></b></div>" +
-    '<div class="wk-side"><b>' + (over ? "تجاوزت هدفك بـ " + (done - tg) + (done - tg === 1 ? " تمرين" : " تمارين") : done === tg ? "حققت هدف الأسبوع" : done ? "باقي " + (tg - done) + (tg - done === 1 ? " تمرين" : " تمارين") + " على الهدف" : "ما بديت هالأسبوع") + "</b>" +
-    '<div class="wk-row"><span>المدة</span><b><span class="num">' + Math.round(mins + cardioMin) + "</span> د</b></div>" +
-    '<div class="wk-row"><span>الحجم</span><b><span class="num">' + kfmt(vol) + "</span> كغ</b></div>" +
-    '<div class="wk-row"><span>السعرات</span><b>' + (kc != null ? '<span class="num">' + kc + "</span>" : "—") + "</b></div></div></div>" +
+  h += updateCard();
+  if (!S.active) {
+    const nd = nextDay(), day = P.days.find(d => d.id === S.pickDay) || nd;
+    const n = day.groups.reduce((a, g) => a + g.ex.length, 0), hasExtra = pref("priority") && day.groups.some(g => !groupCore(g));
+    h += '<section class="card stack today-card"><span class="eyebrow">' + (day.id !== nd.id ? "اخترت" : "تمرينك الجاي") + "</span><h2>" + esc(day.name) + "</h2>" +
+      '<div class="small muted">' + n + " تمارين · حوالي " + estMinutes(day) + " دقيقة</div>" +
+      '<button class="btn cta big" data-act="start" data-id="' + esc(day.id) + '">ابدأ التمرين</button>' +
+      (hasExtra ? '<button class="btn" data-act="startCore" data-id="' + esc(day.id) + '">وقتي ضيق: الأساسي بس · ~' + estMinutes(day, true) + " د</button>" : "") +
+      '<div class="chips" role="group" aria-label="يوم ثاني">' + P.days.map(d => '<button class="chip" data-act="pickDay" data-id="' + esc(d.id) + '" aria-pressed="' + (d.id === day.id) + '">' + esc(d.name) + (isOptional(d) ? " · اختياري" : "") + "</button>").join("") + "</div></section>";
+  }
+  // this week, one glance
+  const ws = weekStart(0), we = new Date(ws), td = Array.isArray(P.trainDays) ? P.trainDays : []; we.setDate(we.getDate() + 7);
+  const wk = sorted().filter(s => { const t = new Date(s.date); return t >= ws && t < we; }), tg = target(), today = new Date(); today.setHours(0, 0, 0, 0);
+  h += '<section class="card stack"><div class="sec-h"><h3>هالأسبوع</h3><span class="small muted"><span class="num">' + wk.length + "</span> من <span class=\"num\">" + tg + "</span> تمارين</span></div>" +
     '<div class="wstrip">' + [0, 1, 2, 3, 4, 5, 6].map(i => {
       const d = new Date(ws); d.setDate(d.getDate() + i);
       const hit = wk.some(s => { const t = new Date(s.date); t.setHours(0, 0, 0, 0); return +t === +d; });
       return '<div class="wd' + (hit ? " done" : td.includes(d.getDay()) ? " plan" : "") + (+d === +today ? " today" : "") + '"><span>' + WD[d.getDay()] + "</span><i>" + (hit ? "✓" : d.getDate()) + "</i></div>";
     }).join("") + "</div></section>";
-  h += updateCard() + cycleCard() + (pref("daily") ? dailyCard() : "");
-  if (!S.active) {
-    const nd = nextDay(), day = P.days.find(d => d.id === S.pickDay) || nd;
-    const restDay = td.length && !td.includes(new Date().getDay());
-    const last = lastOfDay(day.id), focus = dayFocus(day);
-    h += '<section class="card stack today-card"><span class="eyebrow">' + (day.id !== nd.id ? "اخترت يوم ثاني" : restDay ? "اليوم يوم راحة حسب جدولك، والتمرين الجاي:" : "تمرين اليوم") + "</span>" +
-      "<h2>" + esc(day.name) + "</h2>" +
-      '<div class="small muted">' + day.groups.reduce((a, g) => a + g.ex.length, 0) + " تمارين · " + day.groups.filter(g => g.ex.length > 1).length + " سوبر ست · حوالي " + estMinutes(day) + " دقيقة" + (last ? " · آخر مرة " + esc(dateFmt(last.date, { day: "numeric", month: "short" })) : "") + "</div>" +
-      (focus.length ? '<div class="chips">' + focus.slice(0, 6).map(f => '<span class="mchip s">' + esc(f) + "</span>").join("") + "</div>" : "") +
-      '<ul class="exlist">' + day.groups.map((g, gi) => g.ex.map((e, ei) => '<li><span class="k">' + (gi + 1) + (g.ex.length > 1 ? LETTERS[ei] : "") + '</span><span class="n">' + esc(arName(e.id, e.name)) + (pref("priority") && priOf(e) === "extra" ? ' <span class="pill hold">ثانوي</span>' : "") + '</span><span class="s num">' + e.sets + "×" + rng(e) + "</span></li>").join("")).join("") + "</ul>" +
-      '<div class="chips" role="group" aria-label="اختر يوم ثاني">' + P.days.map(d => '<button class="chip" data-act="pickDay" data-id="' + esc(d.id) + '" aria-pressed="' + (d.id === day.id) + '">' + esc(d.name) + "</button>").join("") + "</div>" +
-      '<button class="btn cta big" data-act="start" data-id="' + esc(day.id) + '">' + (pref("priority") && day.groups.some(g => !groupCore(g)) ? "ابدأ التمرين كامل" : "ابدأ التمرين") + " · ~" + estMinutes(day) + " د</button>" +
-      (pref("priority") && day.groups.some(g => !groupCore(g)) ? '<button class="btn big" data-act="startCore" data-id="' + esc(day.id) + '">وقتي ضيق أو تعبان: الأساسي بس · ~' + estMinutes(day, true) + " د</button>" : "") + "</section>";
-  }
-  const up = upcoming(3);
-  h += '<section class="card stack"><div class="sec-h"><h3>الجدول الجاي</h3>' + (td.length ? "" : '<button class="linkbtn" data-act="go" data-v="more">حدد أيام تمرينك</button>') + '</div><div class="sched">' +
-    up.map((u, i) => '<div class="sched-row"><span>' + (u.date ? esc(relDay(u.date)) : i === 0 ? "الجاي" : "بعده") + '</span><b>' + esc(u.day.name) + "</b></div>").join("") + "</div></section>";
-  h += '<section class="card stack"><div class="sec-h"><h3>آخر التمارين</h3>' + (list.length ? '<button class="linkbtn" data-act="go" data-v="stats">كل السجل</button>' : "") + "</div>";
-  if (!list.length) h += '<p class="small muted">ما سجلت أي تمرين للحين. أول ما تخلص تمرين يطلع هنا.</p>';
-  else h += '<div class="hist">' + list.slice(-3).reverse().map(s => '<div class="hist-row"><span><b>' + esc(s.dayName || "تمرين") + '</b> <span class="small muted">' + esc(dateFmt(s.date)) + '</span></span><span class="small muted">' + sessSets(s) + " جولة · " + Math.round((s.durationSec || 0) / 60) + " د</span></div>").join("") + "</div>";
-  h += "</section>";
-  if (S.sample) h += '<button class="card spread" style="width:100%;text-align:right" data-act="go" data-v="coach"><span><b>اسأل المدرب</b><br><span class="small muted">يحلل تطورك ويقترح تعديلات على برنامجك</span></span>' + ICON.coach + "</button>";
+  h += cycleCard() + (pref("daily") ? dailyCard() : "");
   return h;
 }
 
@@ -1741,7 +1718,7 @@ function viewPrograms() {
           '<button class="btn primary sm" data-act="start" data-id="' + esc(d.id) + '"' + (S.active ? " disabled" : "") + ">ابدأ " + esc(d.name) + "</button></div>";
       }).join("") + "</section>";
   }
-  if (P && P.days.length && !P.days.some(d => d.id === "kb")) h += '<section class="card stack"><span class="eyebrow">يوم إضافي</span><b>كتل بيل · دائرة</b><p class="small muted">٧ تمارين ورا بعض (سوينق روسي وأمريكي، لونجز، تجديف، جوبلت برس، ثرستر، أراوند ذا ورلد) × ٣ دورات، وبعدها كارديو إلزامي. ينضاف بعد اليوم الأول عشان يكون بينه وبين يوم الأرجل يوم.</p><div><button class="btn primary sm" data-act="addKB">أضفه لبرنامجي</button></div></section>';
+  if (P && P.days.length && !P.days.some(d => d.id === "kb")) h += '<section class="card stack"><span class="eyebrow">يوم إضافي</span><b>كتل بيل · دائرة</b><p class="small muted">٧ تمارين ورا بعض (سوينق روسي وأمريكي، لونجز، تجديف، جوبلت برس، ثرستر، أراوند ذا ورلد) × ٣ دورات، وبعدها كارديو إلزامي. يوم اختياري: ما يدخل في دورة أيامك، تختاره من الرئيسية متى ما بغيت.</p><div><button class="btn primary sm" data-act="addKB">أضفه لبرنامجي</button></div></section>';
   if (P && P.days.length && pref("priority")) h += '<section class="card stack"><div class="row"><span class="pill pr">أساسي</span><span class="pill hold">ثانوي</span></div><p class="small muted">' + PRI_WHY + "</p></section>";
   h += '<section class="stack"><h3>برامج جاهزة</h3>' + PROGRAMS.map(pr => {
     const cur = P && P.key === pr.key, armed = S.armed === "prog:" + pr.key;
@@ -1828,8 +1805,7 @@ function viewWorkout() {
   const curNames = day.groups[cur] ? day.groups[cur].ex.map(e => arName(e.id, e.name)).join(" + ") : "";
   let h = '<section class="card stack"><div class="wbar"><div><span class="eyebrow">تمرين جاري · بدأت ' + esc(timeFmt(new Date(A.start).toISOString())) + "</span><h2>" + esc(day.name) + '</h2></div><div class="clockbox"><span class="clock" id="elapsed">' + mmss((Date.now() - A.start) / 1000) + '</span><span class="small muted" id="kcalLive">' + kcalLiveText() + "</span></div></div>" +
     '<div class="progress-line" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><i style="width:' + (total ? Math.round(done / total * 100) : 0) + '%"></i></div>' +
-    '<div class="spread small"><span class="muted"><span class="num">' + done + "/" + total + "</span> جولة خلصت</span>" + (done < total ? '<span><span class="muted">المقترح:</span> <b>' + esc(curNames) + "</b></span>" : "<b>خلصت كل الجولات</b>") + "</div>" +
-    '<p class="small muted" style="margin:0">' + (A.coreOnly ? "تمرين مختصر: الأساسي بس. " : "") + "الترتيب مو إلزامي. إذا الجهاز مشغول، افتح أي تمرين ثاني أو اضغط «أخّره».</p>" +
+    '<div class="spread small"><span class="muted"><span class="num">' + done + "/" + total + "</span> جولة</span>" + (done < total ? '<span class="muted">اضغط ✓ بس، وغيّر الرقم إذا اختلف</span>' : "<b>خلصت كل الجولات</b>") + "</div>" +
     (pref("priority") && !A.coreOnly && day.groups.some(g => !groupCore(g) && groupStatus(A, g).d === 0) ? '<button class="btn sm" style="align-self:flex-start" data-act="skipExtra">تعبان أو وقتك ضيق؟ تخطّ الثانوي</button>' : "") + "</section>";
   day.groups.forEach((g, gi) => {
     const st = groupStatus(A, g), ss = g.ex.length > 1, isDone = st.d === st.t;
@@ -2316,7 +2292,7 @@ document.addEventListener("click", async e => {
     case "pickDay": S.pickDay = b.dataset.id; render(); break;
     case "start": startWorkout(b.dataset.id); break;
     case "startCore": startWorkout(b.dataset.id, true); break;
-    case "addProt": setDaily("protein", (dayLog().protein || 0) + +b.dataset.v); render(); break;
+    case "dayChk": setDaily(b.dataset.k, dayLog()[b.dataset.k] ? 0 : 1); render(); break;
     case "coachAsk": go("coach"); setTimeout(() => sendCoach(b.dataset.t), 50); break;
     case "cycleRestart": try { const P = clone(S.plan); P.cycleStart = new Date().toISOString(); P.cycleLen = 30; await putPlan(P); S.draft = null; } catch (x) { writeErr(x); } render(); break;
     case "prefToggle": {
@@ -2377,6 +2353,7 @@ document.addEventListener("click", async e => {
     case "genTech": genTech(b.dataset.ex); break;
     case "volMove": S.volWeek = Math.min(0, S.volWeek + +b.dataset.dir); render(); break;
     case "bodyForm": S.bodyForm = !S.bodyForm; render(); break;
+    case "bodyMore": S.bodyMore = true; render(); break;
     case "bodySave": await saveBodyForm(); break;
     case "bodyMetric": S.bodyMetric = b.dataset.v; render(); break;
     case "bodyDel": if (prevArmed === "body:" + b.dataset.id) { try { await dropBody(b.dataset.id); toast("انحذف"); } catch (x) { writeErr(x); } } else S.armed = "body:" + b.dataset.id; render(); break;
@@ -2427,7 +2404,7 @@ document.addEventListener("click", async e => {
     case "addKB": {
       if (!S.plan) break;
       const P = clone(S.plan); if (P.days.some(x => x.id === "kb")) break;
-      P.days.splice(Math.min(1, P.days.length), 0, clone(KB_DAY));
+      P.days.push(Object.assign(clone(KB_DAY), { optional: P.key !== "fl5" }));
       try { await snapshotPlan("قبل إضافة يوم الكتل بيل"); await putPlan(P); S.draft = null; toast("انضاف يوم الكتل بيل"); } catch (x) { writeErr(x); }
       render(); break;
     }
@@ -2479,7 +2456,7 @@ boot();
 </script>
 
 <script>
-window.QAWAM_VERSION = "024e402e99";
+window.QAWAM_VERSION = "9cd54cb95a";
 if ("serviceWorker" in navigator) addEventListener("load", () => {
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 });
