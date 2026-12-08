@@ -2355,7 +2355,23 @@ boot();
 </script>
 
 <script>
-if ("serviceWorker" in navigator) addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+window.QAWAM_VERSION = "839c5272f1";
+if ("serviceWorker" in navigator) addEventListener("load", () => {
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
+});
+// Tell the user when a newer version is online, so a stale copy never lingers.
+function qawamCheck() {
+  fetch("version.json", { cache: "no-store" }).then(r => r.json()).then(j => {
+    if (!j || !j.v || j.v === window.QAWAM_VERSION || document.getElementById("qUpd")) return;
+    const b = document.createElement("button"); b.id = "qUpd";
+    b.textContent = "فيه تحديث جديد لقوام · اضغط عشان تحدّث";
+    b.style.cssText = "position:fixed;z-index:99;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));max-width:600px;margin:0 auto;padding:12px 14px;border-radius:14px;border:1px solid #8299BA;background:#22314A;color:#E9E2D6;font:600 14px 'IBM Plex Sans Arabic',system-ui,sans-serif";
+    b.onclick = () => { b.textContent = "نحدّث…"; (navigator.serviceWorker ? navigator.serviceWorker.getRegistration().then(r => r && r.update()) : Promise.resolve()).catch(() => {}).then(() => location.reload()); };
+    document.body.appendChild(b);
+  }).catch(() => {});
+}
+addEventListener("load", () => setTimeout(qawamCheck, 1500));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") qawamCheck(); });
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 </script>
 </body>
