@@ -233,6 +233,17 @@ input,select,textarea{font:inherit;color:var(--text-primary)}
 .tabs button{border:0;background:transparent;border-radius:8px;padding:8px 2px;font-size:13px;font-weight:600;color:var(--text-secondary)}
 .tabs button[aria-selected="true"]{background:var(--surface-elevated);color:var(--text-primary)}
 .tabbody{display:flex;flex-direction:column;gap:12px;min-height:200px}
+.trk{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--border);padding-top:10px}
+.trk:first-of-type{border-top:0;padding-top:0}
+.pbar{height:8px;border-radius:4px;background:var(--surface-elevated);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--secondary)}
+input.mini{width:96px;height:36px;border:1px solid var(--border);border-radius:8px;background:var(--background);padding:0 8px;text-align:center;font-size:15px}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.goal{background:var(--surface-elevated);border-radius:var(--r-sm);padding:9px 10px;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.goal b{font-size:19px}
+.pace{display:flex;flex-direction:column;gap:4px}
+.warn-t{color:var(--warning)}
+body.has-float{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 .qw{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center}
 .qbtn{height:48px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface-elevated);font-size:24px;font-weight:600;color:var(--text-primary)}
 .qbtn:active{background:var(--primary)}
@@ -466,7 +477,7 @@ const S = {
   db: null, plan: null, sessions: [], ready: false, note: "",
   view: "home", pickDay: null, wOpen: null, libQ: "", libG: "", progEdit: false, statRange: "week", prAll: false, active: lsGet("gv.active"),
   draft: null, dirty: false, armed: null,
-  fresh: null, snaps: null, cardio: null, notes: {}, body: [], volWeek: 0, bodyMetric: "w", bodyForm: false, assets: null, photoMap: {}, photosLoaded: false, migrated: false, gymPhotos: [], gpBusy: null, calMonth: null, calDay: null, chat: [], coachBusy: false, coachLive: "", coachDraft: "", coachCtl: null, pending: null, sample: null, sampleState: "loading", techCache: {}, techBusy: null, progEx: null, progMetric: "top", openSess: null, rest: null, summary: null, photoView: null, exportText: ""
+  fresh: null, daily: {}, snaps: null, cardio: null, notes: {}, body: [], volWeek: 0, bodyMetric: "w", bodyForm: false, assets: null, photoMap: {}, photosLoaded: false, migrated: false, gymPhotos: [], gpBusy: null, calMonth: null, calDay: null, chat: [], coachBusy: false, coachLive: "", coachDraft: "", coachCtl: null, pending: null, sample: null, sampleState: "loading", techCache: {}, techBusy: null, progEx: null, progMetric: "top", openSess: null, rest: null, summary: null, photoView: null, exportText: ""
 };
 try {
   const OLD = { today: "home", prog: "stats", plan: "programs" };
@@ -491,7 +502,7 @@ async function boot() {
     }).catch(() => {});
     db.doc("chat/main").get().then(sn => { if (sn.exists && Array.isArray(sn.data().msgs) && !S.chat.length) { S.chat = sn.data().msgs.slice(-40); if (S.view === "coach") render(); } }).catch(() => {});
   } else {
-    S.mode = "local"; S.plan = lsGet("gv.plan"); S.sessions = lsGet("gv.sessions") || []; S.chat = lsGet("gv.chat") || []; S.notes = lsGet("gv.notes") || {}; S.body = lsGet("gv.body") || []; S.ready = true; render();
+    S.mode = "local"; S.plan = lsGet("gv.plan"); S.sessions = lsGet("gv.sessions") || []; S.chat = lsGet("gv.chat") || []; S.notes = lsGet("gv.notes") || {}; S.daily = lsGet("gv.daily") || {}; S.body = lsGet("gv.body") || []; S.ready = true; render();
   }
   let smp = null;
   if (window.claude && typeof window.claude.use === "function") { try { smp = await window.claude.use("sample"); } catch (e) { smp = null; } }
@@ -511,6 +522,7 @@ function subscribe() {
   const onErr = () => { clearTimeout(timer); S.note = "انقطع الاتصال بالبيانات. افتح الصفحة من جديد بعد شوي."; S.ready = true; render(); };
   S.db.doc("gym/plan").onSnapshot(snap => { S.plan = snap.exists ? snap.data() : null; gotPlan = true; settle(); }, onErr);
   S.db.collection("photos").onSnapshot(qs => { const m = {}; qs.docs.forEach(d => { const v = d.data(); if (v && v.asset) m[d.id] = v.asset; }); S.photoMap = m; S.photosLoaded = true; maybeMigrate(); if (S.ready) softRender(); }, () => {});
+  S.db.collection("daily").onSnapshot(qs => { const m = {}; qs.docs.forEach(d => { const v = d.data(); if (v) m[d.id] = v; }); S.daily = Object.assign(m, S.daily); if (S.ready) softRender(); }, () => {});
   S.db.collection("notes").onSnapshot(qs => { const m = {}; qs.docs.forEach(d => { const v = d.data(); if (v && v.text) m[d.id] = v.text; }); S.notes = m; if (S.ready) softRender(); }, () => {});
   S.db.collection("body").onSnapshot(qs => { S.body = qs.docs.map(d => d.data()).filter(Boolean); if (S.ready) softRender(); }, () => {});
   S.db.collection("tech").onSnapshot(qs => { qs.docs.forEach(d => { S.techCache[d.id] = d.data(); }); if (S.ready) softRender(); }, () => {});
@@ -752,9 +764,9 @@ function coachContext() {
     const tops = h.map(x => Math.max(...x.sets.map(s => s.w)));
     return { id: e.id, name: e.name, sessions: h.length, first: h[0].date.slice(0, 10) + " " + setsText(h[0].sets), last: h[h.length - 1].date.slice(0, 10) + " " + setsText(h[h.length - 1].sets), best_top_kg: Math.max(...tops), app_suggestion: suggest(e).text };
   }).filter(Boolean);
-  return { today: new Date().toISOString().slice(0, 10), body_weight_kg: bodyW() || null, height_cm: (S.plan && S.plan.height) || null, age: (S.plan && S.plan.age) || null, body_log: bodySorted().slice(-10).map(x => { const o = { date: x.date.slice(0, 10) }; BODY_FIELDS.forEach(([k]) => { if (x[k]) o[k] = x[k]; }); return o; }), machine_notes: S.notes, total_sessions: list.length, plan, recent_sessions: recent, exercise_trends: trends };
+  return { today: new Date().toISOString().slice(0, 10), body_weight_kg: bodyW() || null, phase: (S.plan && S.plan.phase) || "none", protein_target_g: proteinTarget(), steps_target: stepsTarget(), weight_pace: weightPace(), last_7_days: [...Array(7)].map((_, i) => Object.assign({ day: todayKey(Date.now() - i * 864e5) }, dayLog(todayKey(Date.now() - i * 864e5)))), cycle_start: S.plan && S.plan.cycleStart, height_cm: (S.plan && S.plan.height) || null, age: (S.plan && S.plan.age) || null, body_log: bodySorted().slice(-10).map(x => { const o = { date: x.date.slice(0, 10) }; BODY_FIELDS.forEach(([k]) => { if (x[k]) o[k] = x[k]; }); return o; }), machine_notes: S.notes, total_sessions: list.length, plan, recent_sessions: recent, exercise_trends: trends };
 }
-const COACH_RULES = "You are the personal strength coach inside the user's workout app \"قوام\" (QAWAM). The user trains a 3-day split (chest/shoulders/triceps, back/biceps, legs; avoid the words push/pull/legs with this user) built from supersets on gym machines. " +
+const COACH_RULES = "Context: the user may be on a GLP-1/GIP medication (tirzepatide) for weight loss (see phase). Priorities: keep or build muscle while losing fat, protein near target, weight loss 0.5-1% per week (warn if faster), waist and body-fat trends over scale weight, habits that hold after the medication stops. Never advise on dose or stopping the medication; refer that to their doctor. " + "You are the personal strength coach inside the user's workout app \"قوام\" (QAWAM). The user trains a 3-day split (chest/shoulders/triceps, back/biceps, legs; avoid the words push/pull/legs with this user) built from supersets on gym machines. " +
   "Reply in Saudi Arabic dialect, warm and direct, short paragraphs or short bullet lists, no tables. Use kg. Base every claim on the DATA below; if data is missing, say so plainly. " +
   "The app already applies double progression (raise weight when all sets reach the top of the rep range). Your job: read trends, spot stalls, explain technique, answer questions, and when a plan change is warranted, call propose_plan with the WHOLE plan. " +
   "Keep each existing exercise's id when it stays the same exercise so its history stays linked. Each group is 1 exercise, a superset of 2 whose primary muscles differ, or a circuit of 3-8 for conditioning days (never two triceps or two chest moves together). Never claim a change was applied; the user taps Apply. " +
@@ -797,7 +809,7 @@ function normalizePlan(i) {
     }))
   }));
   const P = S.plan || {};
-  return { prefs: P.prefs || {}, updDismissed: P.updDismissed, rest: P.rest || 90, bw: P.bw || 0, height: P.height || 0, age: P.age || 0, sex: P.sex || "m", uname: P.uname || "", trainDays: P.trainDays || [], weekStart: P.weekStart != null ? P.weekStart : 6, title: P.title || "", key: P.key || "", days };
+  return { prefs: P.prefs || {}, updDismissed: P.updDismissed, phase: P.phase, protein: P.protein, steps: P.steps, goalFat: P.goalFat, goalWaist: P.goalWaist, cycleStart: P.cycleStart, cycleLen: P.cycleLen, rest: P.rest || 90, bw: P.bw || 0, height: P.height || 0, age: P.age || 0, sex: P.sex || "m", uname: P.uname || "", trainDays: P.trainDays || [], weekStart: P.weekStart != null ? P.weekStart : 6, title: P.title || "", key: P.key || "", days };
 }
 function pendingHtml() {
   const P = S.pending; if (!P) return "";
@@ -1063,7 +1075,7 @@ function volumeHtml() {
 }
 
 /* ---------- body weight and measurements ---------- */
-const BODY_FIELDS = [["w", "الوزن", "كغ"], ["waist", "الخصر", "سم"], ["chest", "الصدر", "سم"], ["arm", "الذراع", "سم"], ["hip", "الورك", "سم"], ["thigh", "الفخذ", "سم"]];
+const BODY_FIELDS = [["w", "الوزن", "كغ"], ["fat", "الدهون", "٪"], ["muscle", "العضل", "كغ"], ["waist", "الخصر", "سم"], ["chest", "الصدر", "سم"], ["arm", "الذراع", "سم"], ["hip", "الورك", "سم"], ["thigh", "الفخذ", "سم"]];
 const bodySorted = () => S.body.slice().sort((a, b) => (a.date < b.date ? -1 : 1));
 async function putBody(e) {
   if (S.mode === "db") await S.db.collection("body").doc(e.id).set(e);
@@ -1083,6 +1095,7 @@ function bodyHtml() {
       BODY_FIELDS.map(([k, l, u]) => '<label for="bf-' + k + '">' + l + " (" + u + ')<input id="bf-' + k + '" type="text" inputmode="decimal" step="0.1" min="0"' + (k === "w" && lastW ? ' placeholder="' + fmt(lastW.w) + '"' : "") + "></label>").join("") +
       '<button class="btn primary" data-act="bodySave">احفظ</button></div>';
   }
+  h += goalsHtml() + paceHtml();
   if (!list.length) return h + '<p class="small muted" style="margin:0">سجّل وزنك مرة في الأسبوع، الصبح قبل الأكل، عشان تشوف تطورك. وآخر وزن تسجله يتحدث في حساب السعرات تلقائياً.</p></section>';
   if (lastW) {
     const d = lastW.w - firstW.w;
@@ -1141,7 +1154,100 @@ const RETIRED = [E("pu-tripress", "Triceps Press Machine", 3, 10, 12, 5, X), E("
 const libEx = new Map(allEx({ days: TEMPLATE.days.concat([KB_DAY]) }).concat(RETIRED).map(e => [e.id, e]));
 const L = id => clone(libEx.get(id));
 const G = (id, a, b) => ({ id, ex: b ? [L(a), L(b)] : [L(a)] });
+/* ---------- daily protein and steps, weight-loss pace, goals, 30-day cycle ---------- */
+const todayKey = (d) => { const x = d ? new Date(d) : new Date(); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+const proteinTarget = () => (S.plan && S.plan.protein > 0 ? S.plan.protein : bodyW() ? Math.round(bodyW() * 1.8 / 5) * 5 : 150);
+const stepsTarget = () => (S.plan && S.plan.steps > 0 ? S.plan.steps : 8000);
+const dayLog = k => S.daily[k || todayKey()] || {};
+let dailyT = {};
+function setDaily(field, val) {
+  const k = todayKey(), cur = Object.assign({}, dayLog(k)); cur[field] = Math.max(0, Math.round(val)); cur.date = k;
+  S.daily[k] = cur;
+  clearTimeout(dailyT[k]);
+  dailyT[k] = setTimeout(async () => {
+    if (S.mode === "db") { try { await S.db.collection("daily").doc(k).set(S.daily[k]); } catch (e) { writeErr(e); } }
+    else lsSet("gv.daily", S.daily);
+  }, 500);
+}
+function bar(v, t) { const p = t ? Math.min(100, Math.round(v / t * 100)) : 0; return '<div class="pbar"><i style="width:' + p + '%"></i></div>'; }
+function dailyCard() {
+  const d = dayLog(), pr = d.protein || 0, st = d.steps || 0, pt = proteinTarget(), stt = stepsTarget();
+  const last7 = [...Array(7)].map((_, i) => dayLog(todayKey(Date.now() - i * 864e5)));
+  const pDays = last7.filter(x => (x.protein || 0) >= pt * 0.9).length;
+  return '<section class="card stack"><div class="sec-h"><h3>اليوم</h3><span class="small muted">البروتين وصلته ' + pDays + " من آخر ٧ أيام</span></div>" +
+    '<div class="trk"><div class="spread"><b>البروتين</b><span class="num">' + pr + " / " + pt + ' غ</span></div>' + bar(pr, pt) +
+    '<div class="row">' + [20, 30, 40].map(n => '<button class="btn sm" data-act="addProt" data-v="' + n + '">+' + n + " غ</button>").join("") +
+    '<input id="protIn" class="mini" inputmode="numeric" placeholder="الرقم" aria-label="البروتين اليوم بالغرام" value="' + (pr || "") + '"></div></div>' +
+    '<div class="trk"><div class="spread"><b>الخطوات</b><span class="num">' + st.toLocaleString("en") + " / " + stt.toLocaleString("en") + "</span></div>" + bar(st, stt) +
+    '<div class="row"><input id="stepIn" class="mini" inputmode="numeric" placeholder="من تطبيق الصحة" aria-label="الخطوات اليوم" value="' + (st || "") + '"><span class="small muted">انسخ الرقم من تطبيق الصحة في آخر اليوم.</span></div></div></section>';
+}
+// average weight per 7-day window, and the weekly change as % of body weight
+function weightPace() {
+  const ws = S.body.filter(x => x.w > 0).map(x => ({ t: new Date(x.date).getTime(), w: x.w }));
+  const now = Date.now(), avg = (a, b) => { const xs = ws.filter(x => x.t > now - a * 864e5 && x.t <= now - b * 864e5); return xs.length ? xs.reduce((s, x) => s + x.w, 0) / xs.length : null; };
+  const a1 = avg(7, 0), a0 = avg(14, 7);
+  if (a1 == null || a0 == null) return null;
+  const pct = (a1 - a0) / a0 * 100;
+  return { a1, a0, pct, kg: a1 - a0, kind: pct <= -1.1 ? "fast" : pct < -0.2 ? "good" : pct <= 0.3 ? "flat" : "up" };
+}
+function paceHtml() {
+  const p = weightPace();
+  if (!p) return '<p class="small muted">سجّل وزنك ٣ مرات في الأسبوع، وبعد أسبوعين يطلع لك معدل وزنك وسرعة نزولك.</p>';
+  const msg = { fast: ["down", "أسرع من اللازم. فوق ١٪ بالأسبوع تخسر عضل. زد البروتين وكُل أكثر شوي، وكلّم دكتورك إذا الإبرة سادّة نفسك كثير."],
+    good: ["up", "سرعة ممتازة: تنزل دهون وتحافظ على العضل."], flat: ["hold", "ثابت. إذا خصرك ينزل وقوتك تزيد، هذا إعادة تشكيل وما فيه مشكلة."], up: ["hold", "زاد شوي. أسبوع واحد ما يحكم، شوف الأسبوع الجاي."] }[p.kind];
+  return '<div class="pace"><div class="spread"><span>معدل هالأسبوع <b class="num">' + fmt(p.a1) + '</b> كغ</span><span class="pill ' + msg[0] + '">' + (p.kg > 0 ? "+" : "") + fmt(p.kg) + " كغ · " + (p.pct > 0 ? "+" : "") + p.pct.toFixed(1) + "٪</span></div>" +
+    '<p class="small ' + (p.kind === "fast" ? "warn-t" : "muted") + '">' + msg[1] + "</p></div>";
+}
+function goalsHtml() {
+  const list = bodySorted(), last = k => { const x = list.filter(e => e[k] > 0).pop(); return x ? x[k] : null; };
+  const P = S.plan || {}, gFat = P.goalFat || 20, gWaist = P.goalWaist || 94;
+  const fat = last("fat"), waist = last("waist"), musc = last("muscle"), first = k => { const x = list.find(e => e[k] > 0); return x ? x[k] : null; };
+  const row = (l, v, g, u, lowerBetter) => '<div class="goal"><span>' + l + '</span><b class="num">' + (v != null ? fmt(v) : "—") + "</b><span class=\"muted small\">" + (g != null ? "الهدف " + (lowerBetter ? "أقل من " : "") + fmt(g) + " " + u : u) + "</span>" +
+    (v != null && g != null ? bar(lowerBetter ? Math.max(0, 100 - Math.max(0, v - g) * 8) : v / g * 100, 100) : "") + "</div>";
+  return '<div class="goals">' + row("الدهون", fat, gFat, "٪", true) + row("الخصر", waist, gWaist, "سم", true) +
+    row("العضل", musc, first("muscle"), "كغ", false) + "</div>";
+}
+function cycleCard() {
+  const P = S.plan; if (!P || !P.cycleStart) return "";
+  const day = Math.floor((Date.now() - new Date(P.cycleStart).getTime()) / 864e5) + 1, len = P.cycleLen || 30;
+  if (day > len) return '<section class="card stack" style="border-color:var(--secondary)"><span class="eyebrow">خلص الشهر</span><b>وقت التقييم</b><p class="small muted">سجّل وزنك وخصرك ونسبة الدهون اليوم، وبعدها اسأل المدرب «قيّم شهري»، أو ارجع للمحادثة معي، ونقرر الخطوة الجاية.</p>' +
+    '<div class="row"><button class="btn sm" data-act="go" data-v="stats">سجّل القياسات</button>' + (S.sample ? '<button class="btn sm primary" data-act="coachAsk" data-t="قيّم شهري: قارن قياساتي ووزني وقوتي من بداية الشهر لليوم، وقل لي وش أعدل.">قيّم شهري مع المدرب</button>' : "") +
+    '<button class="btn ghost sm" data-act="cycleRestart">ابدأ شهر جديد</button></div></section>';
+  return '<section class="card stack"><div class="spread"><span class="eyebrow">خطة الشهر · نزول دهون وبناء عضل</span><span class="small muted num">' + day + " / " + len + "</span></div>" + bar(day, len) +
+    '<p class="small muted">' + (day <= 7 ? "الأسبوع الأول: خل ٣ عدات في الخزان وركّز على الأداء." : day <= 21 ? "خل عدة أو عدتين في الخزان، وزد الوزن لما توصل أعلى العدات." : "آخر أسبوع: حافظ على الأوزان، وجهّز قياساتك للتقييم.") + "</p></section>";
+}
+
+/* ---------- 5-day fat-loss program ---------- */
+const XE = (id, sets, min, max, pri) => Object.assign(clone(libEx.get(id)), { sets, min, max, pri });
+const GR = (id, rest, ...ex) => ({ id, rest, ex });
+function fatLossPlan() {
+  return { rest: 90, cycleStart: new Date().toISOString(), cycleLen: 30, days: [
+    { id: "fa", name: "علوي أ · صدر وظهر", groups: [
+      GR("fa1", 120, XE("pu-incline", 4, 6, 10, C), XE("pl-machrow", 4, 8, 10, C)),
+      GR("fa2", 90, XE("pl-pulldown", 3, 8, 10, C), XE("pu-lateral", 3, 12, 15, C)),
+      GR("fa3", 90, XE("pu-ohext", 3, 10, 12, C), XE("pl-cablecurl", 3, 10, 12, C)),
+      GR("fa4", 75, XE("pu-reardelt", 3, 12, 15, X), XE("pu-shrug", 3, 10, 12, X))] },
+    { id: "fb", name: "سفلي أ · فخذ أمامي", groups: [
+      GR("fb1", 150, XE("lg-hack", 4, 6, 10, C)),
+      GR("fb2", 90, XE("lg-lcurl", 3, 10, 12, C), XE("lg-ext", 3, 10, 12, C)),
+      GR("fb3", 90, XE("lg-thrust", 3, 8, 12, C), XE("lg-calf", 3, 10, 15, C)),
+      GR("fb4", 75, XE("lg-adduct", 3, 12, 15, X), XE("pl-backext", 3, 10, 12, X))] },
+    { id: "fc", name: "علوي ب · أكتاف وذراع", groups: [
+      GR("fc1", 120, XE("pu-chest", 4, 8, 10, C), XE("pl-cablerow", 4, 8, 10, C)),
+      GR("fc2", 90, XE("pu-ohp", 3, 8, 10, C), XE("pl-straightarm", 3, 10, 12, X)),
+      GR("fc3", 90, XE("pu-pushdown", 3, 10, 12, C), XE("pl-hammer", 3, 10, 12, C)),
+      GR("fc4", 75, XE("pu-lateral", 3, 12, 15, X), XE("pu-reardelt", 3, 12, 15, X))] },
+    { id: "fd", name: "سفلي ب · خلفية ومؤخرة", groups: [
+      GR("fd1", 150, XE("lg-rdl", 4, 8, 10, C)),
+      GR("fd2", 90, XE("lg-press", 3, 10, 12, C), XE("lg-lcurl", 3, 10, 12, C)),
+      GR("fd3", 90, XE("lg-ext", 3, 12, 15, X), XE("lg-calf", 3, 12, 15, C)),
+      GR("fd4", 75, XE("pl-backext", 3, 10, 12, X), XE("lg-adduct", 3, 12, 15, X))] },
+    Object.assign(clone(KB_DAY), { id: "kb", name: "كتل بيل · دائرة + كارديو" })
+  ] };
+}
+
 const PROGRAMS = [
+  { key: "fl5", title: "٥ أيام · نزول دهون وبناء عضل", desc: "علوي وسفلي مرتين بالأسبوع (كل عضلة مرتين)، والتمرين الثقيل في أول كل يوم بلحاله أو مع عضلة مقابلة وراحة أطول، ويوم كتل بيل وكارديو. خطة شهر تبدأ من اليوم.", plan: fatLossPlan },
   { key: "ppl", title: "٣ أيام · سوبر ست", desc: "صدر وأكتاف وتراي، ظهر وباي، أرجل. ٣ أيام بالدورة، ٨ تمارين في اليوم مقسمة على ٤ سوبر ستات. مناسب من ٣ إلى ٦ أيام بالأسبوع.", plan: () => clone(TEMPLATE) },
   { key: "ul", title: "علوي / سفلي · ٤ أيام", desc: "يومين للجزء العلوي ويومين للسفلي، كل عضلة مرتين بالأسبوع. سوبر ست بين عضلات متقابلة.", plan: () => ({ rest: 90, days: [
     { id: "up1", name: "علوي ١", groups: [G("ua1", "pu-incline", "pl-machrow"), G("ua2", "pu-ohp", "pl-pulldown"), G("ua3", "pu-lateral", "pu-reardelt"), G("ua4", "pu-pushdown", "pl-cablecurl")] },
@@ -1150,7 +1256,7 @@ const PROGRAMS = [
     { id: "lo2", name: "سفلي ٢", groups: [G("lb1", "lg-hack", "lg-curl"), G("lb2", "lg-rdl", "lg-calf"), G("lb3", "lg-ext", "lg-adduct"), G("lb4", "lg-thrust")] }
   ] }) }
 ];
-const PROFILE_KEYS = ["rest", "bw", "height", "age", "sex", "uname", "trainDays", "weekStart", "prefs", "updDismissed"];
+const PROFILE_KEYS = ["rest", "bw", "height", "age", "sex", "uname", "trainDays", "weekStart", "prefs", "updDismissed", "phase", "protein", "steps", "goalFat", "goalWaist"];
 async function applyProgram(key) {
   const pr = PROGRAMS.find(x => x.key === key); if (!pr) return;
   if (S.plan) await snapshotPlan("قبل تغيير البرنامج إلى: " + pr.title);
@@ -1176,7 +1282,7 @@ const kfmt = v => (v >= 10000 ? fmt(v / 1000) + "k" : String(Math.round(v)));
 const target = () => (S.plan && Array.isArray(S.plan.trainDays) && S.plan.trainDays.length) || (S.plan ? Math.max(1, S.plan.days.length) : 3);
 function estMinutes(day, coreOnly) {
   const rest = (S.plan && S.plan.rest) || 90;
-  return Math.round(day.groups.filter(g => !coreOnly || groupCore(g)).reduce((a, g) => a + Math.max(...g.ex.map(e => e.sets)) * (g.ex.length * 50 + rest), 0) / 60);
+  return Math.round(day.groups.filter(g => !coreOnly || groupCore(g)).reduce((a, g) => a + Math.max(...g.ex.map(e => e.sets)) * (g.ex.length * 50 + (g.rest || rest)), 0) / 60);
 }
 function dayFocus(day) {
   const set = []; day.groups.forEach(g => g.ex.forEach(e => { const m = musclesFor(e.id); if (m) m.p.forEach(x => { const gg = groupOf(x); if (!set.includes(gg)) set.push(gg); }); }));
@@ -1315,7 +1421,7 @@ function updateCard() {
 
 /* ---------- settings (feature switches, synced with the plan) ---------- */
 const PREF_DEFAULTS = { priority: true, suggest: true, quickW: true, freeOrder: true, stale: true, staleMin: 90, cardioAsk: true,
-  restTimer: true, sound: true, vibrate: true, keepAwake: true, notify: false, demo: true, muscles: false };
+  restTimer: true, sound: true, vibrate: true, keepAwake: true, notify: false, demo: true, muscles: false, daily: true };
 const pref = k => { const p = S.plan && S.plan.prefs; return p && k in p ? p[k] : PREF_DEFAULTS[k]; };
 async function setPref(k, v) {
   if (!S.plan) return;
@@ -1328,7 +1434,8 @@ const PREF_ROWS = [
     ["priority", "تصنيف أساسي وثانوي", "يعرض التصنيف، وزر «الأساسي بس» في الرئيسية، و«تخطّ الثانوي» أثناء التمرين."],
     ["freeOrder", "زر «الجهاز مشغول؟ أخّره»", "يأخّر السوبر ست لآخر التمرين إذا الجهاز مشغول."],
     ["demo", "صورتين الحركة فوق كل تمرين", "تساعدك تعرف الجهاز. وتلقاها بعد في «التفاصيل»."],
-    ["muscles", "العضلات ظاهرة تحت اسم التمرين", "مطفية: تلقاها في «التفاصيل»."]]],
+    ["muscles", "العضلات ظاهرة تحت اسم التمرين", "مطفية: تلقاها في «التفاصيل»."],
+    ["daily", "متابعة البروتين والخطوات في الرئيسية", "بطاقة يومية تسجل فيها البروتين والخطوات."]]],
   ["الأوزان", [
     ["suggest", "اقتراح الوزن الجاي", "سطر الاقتراح، وزر «جرّب 45 كغ» الاختياري."],
     ["quickW", "أزرار − و + لكل الجولات", "تغيّر وزن كل الجولات الباقية بضغطة."]]],
@@ -1534,7 +1641,7 @@ function viewHome() {
       const hit = wk.some(s => { const t = new Date(s.date); t.setHours(0, 0, 0, 0); return +t === +d; });
       return '<div class="wd' + (hit ? " done" : td.includes(d.getDay()) ? " plan" : "") + (+d === +today ? " today" : "") + '"><span>' + WD[d.getDay()] + "</span><i>" + (hit ? "✓" : d.getDate()) + "</i></div>";
     }).join("") + "</div></section>";
-  h += updateCard();
+  h += updateCard() + cycleCard() + (pref("daily") ? dailyCard() : "");
   if (!S.active) {
     const nd = nextDay(), day = P.days.find(d => d.id === S.pickDay) || nd;
     const restDay = td.length && !td.includes(new Date().getDay());
@@ -1710,7 +1817,7 @@ function viewWorkout() {
         '<span class="small muted num">' + st.d + "/" + st.t + "</span></button>";
       return;
     }
-    h += '<div class="group' + (ss ? " ss" : "") + '"><div class="group-h"><span>' + (isCircuit(g) ? "دائرة · " + g.ex.length + " تمارين ورا بعض بدون راحة، وبعدها راحة وتعيد · " + Math.max(...g.ex.map(e => e.sets)) + " دورات" : ss ? "سوبر ست " + (gi + 1) + " · بدّل بين التمرينين بدون راحة" : "تمرين " + (gi + 1)) + " " + priPill(g) + "</span>" + (gi === cur && !isDone ? '<span class="current-tag">المقترح</span>' : '<span class="small muted num">' + st.d + "/" + st.t + "</span>") + "</div>" +
+    h += '<div class="group' + (ss ? " ss" : "") + '"><div class="group-h"><span>' + (isCircuit(g) ? "دائرة · " + g.ex.length + " تمارين ورا بعض بدون راحة، وبعدها راحة وتعيد · " + Math.max(...g.ex.map(e => e.sets)) + " دورات" : ss ? "سوبر ست " + (gi + 1) + " · بدّل بين التمرينين بدون راحة" : "تمرين " + (gi + 1) + " · جولات لحاله") + (g.rest ? " · راحة " + mmss(g.rest) : "") + " " + priPill(g) + "</span>" + (gi === cur && !isDone ? '<span class="current-tag">المقترح</span>' : '<span class="small muted num">' + st.d + "/" + st.t + "</span>") + "</div>" +
       (pref("freeOrder") && !isDone && gi < day.groups.length - 1 ? '<div style="padding:8px 14px 0"><button class="btn sm ghost" data-act="defer" data-g="' + gi + '">الجهاز مشغول؟ أخّره للآخر</button></div>' : "");
     g.ex.forEach((ex, ei) => {
       const sg = suggest(ex), hist = history(ex.id);
@@ -1877,6 +1984,11 @@ function viewMore() {
     '<label for="bwIn">الوزن (كغ)<input id="bwIn" type="text" inputmode="decimal" min="30" max="300" step="0.5" data-pf="bw" value="' + (D.bw || "") + '" placeholder="80"></label>' +
     '<label for="htIn">الطول (سم)<input id="htIn" type="text" inputmode="numeric" min="120" max="230" data-pf="height" value="' + (D.height || "") + '" placeholder="175"></label>' +
     '<label for="ageIn">العمر<input id="ageIn" type="text" inputmode="numeric" min="12" max="100" data-pf="age" value="' + (D.age || "") + '" placeholder="28"></label>' +
+    '<label for="phIn">مرحلتك<select id="phIn" data-pf="phase">' + [["", "بدون إبرة"], ["glp", "على إبرة التنحيف"], ["taper", "أخفف الجرعة مع الدكتور"], ["after", "وقفت الإبرة"]].map(([v, l]) => '<option value="' + v + '"' + ((D.phase || "") === v ? " selected" : "") + ">" + l + "</option>").join("") + "</select></label>" +
+    '<label for="ptIn">هدف البروتين (غ/يوم)<input id="ptIn" type="text" inputmode="numeric" data-pf="protein" value="' + (D.protein || "") + '" placeholder="' + proteinTarget() + '"></label>' +
+    '<label for="stIn">هدف الخطوات<input id="stIn" type="text" inputmode="numeric" data-pf="steps" value="' + (D.steps || "") + '" placeholder="8000"></label>' +
+    '<label for="gfIn">هدف الدهون (٪)<input id="gfIn" type="text" inputmode="decimal" data-pf="goalFat" value="' + (D.goalFat || "") + '" placeholder="20"></label>' +
+    '<label for="gwIn">هدف الخصر (سم)<input id="gwIn" type="text" inputmode="numeric" data-pf="goalWaist" value="' + (D.goalWaist || "") + '" placeholder="94"></label>' +
     '<label for="sexIn">الجنس<select id="sexIn" data-pf="sex"><option value="m"' + (D.sex !== "f" ? " selected" : "") + '>ذكر</option><option value="f"' + (D.sex === "f" ? " selected" : "") + ">أنثى</option></select></label></div>" +
     '<p class="small muted">السعرات تنحسب بمعادلة ميفلين (معدل حرقك) × جهد تمارين المقاومة. وزنك يتحدث تلقائياً لما تسجله في إحصائياتي.</p></section>';
   h += '<section class="card stack"><div class="sec-h"><h3>أيام التمرين</h3><span class="small muted">' + (td.length ? td.length + " أيام بالأسبوع" : "ما حددت") + '</span></div><div class="chips" role="group" aria-label="أيام التمرين">' +
@@ -1954,6 +2066,7 @@ function renderOverlay() {
     '<button class="btn primary big" data-act="closeOv">تمام</button></div></div>';
 }
 function renderRest() {
+  document.body.classList.toggle("has-float", !!S.rest || !!document.querySelector(".savebar:not([hidden])"));
   const box = document.getElementById("restbox");
   if (!box) return;
   if (!S.rest) { box.innerHTML = ""; return; }
@@ -2043,7 +2156,7 @@ function tick(exId, i) {
   const nx = S.active.log[exId][i + 1];
   if (nx && nx.w === "" && !nx.done) nx.w = row.w;
   saveActive();
-  if (f.isLast && pref("restTimer")) { S.rest = { end: Date.now() + ((S.plan && S.plan.rest) || 90) * 1000, label: f.g.ex.length > 1 ? "السوبر ست" : "الجولة", fired: false }; }
+  if (f.isLast && pref("restTimer")) { S.rest = { end: Date.now() + (f.g.rest || (S.plan && S.plan.rest) || 90) * 1000, label: f.g.ex.length > 1 ? "السوبر ست" : "الجولة", fired: false }; }
   render();
 }
 async function finish(cardio) {
@@ -2094,7 +2207,7 @@ function validDraft(D) {
 }
 const newEx = () => ({ id: "x" + uid(), name: "", sets: 3, min: 10, max: 12, inc: 5 });
 let planT = 0;
-function markDirty() { S.dirty = true; const sb = document.getElementById("savebar"); if (sb) sb.hidden = false; clearTimeout(planT); planT = setTimeout(autoSavePlan, 1200); }
+function markDirty() { S.dirty = true; const sb = document.getElementById("savebar"); if (sb) sb.hidden = false; document.body.classList.add("has-float"); clearTimeout(planT); planT = setTimeout(autoSavePlan, 1200); }
 async function autoSavePlan() {
   clearTimeout(planT);
   if (!S.dirty || !S.draft || validDraft(S.draft)) return;
@@ -2116,6 +2229,8 @@ app.addEventListener("input", e => {
     return;
   }
   if (t.id === "backup") { S.exportText = t.value; return; }
+  if (t.id === "protIn") { setDaily("protein", num(t.value) || 0); return; }
+  if (t.id === "stepIn") { setDaily("steps", num(t.value) || 0); return; }
   if (t.id === "libQ") { S.libQ = t.value; const l = document.getElementById("libList"); if (l) l.innerHTML = libItemsHtml(); return; }
   if (t.id === "coachIn") { S.coachDraft = t.value; t.style.height = "auto"; t.style.height = Math.min(140, t.scrollHeight) + "px"; return; }
   const pf = t.dataset.pf; if (!pf || !S.draft) return;
@@ -2124,6 +2239,8 @@ app.addEventListener("input", e => {
   else if (pf === "bw") D.bw = Math.max(0, num(t.value) || 0);
   else if (pf === "height" || pf === "age") D[pf] = Math.max(0, Math.round(num(t.value)) || 0);
   else if (pf === "sex") D.sex = t.value === "f" ? "f" : "m";
+  else if (pf === "phase") D.phase = t.value;
+  else if (pf === "protein" || pf === "steps" || pf === "goalFat" || pf === "goalWaist") D[pf] = Math.max(0, num(t.value) || 0);
   else if (pf === "dayName") D.days[+t.dataset.d].name = t.value;
   else if (pf === "uname" || pf === "title") D[pf] = t.value.slice(0, 40);
   else {
@@ -2178,6 +2295,9 @@ document.addEventListener("click", async e => {
     case "pickDay": S.pickDay = b.dataset.id; render(); break;
     case "start": startWorkout(b.dataset.id); break;
     case "startCore": startWorkout(b.dataset.id, true); break;
+    case "addProt": setDaily("protein", (dayLog().protein || 0) + +b.dataset.v); render(); break;
+    case "coachAsk": go("coach"); setTimeout(() => sendCoach(b.dataset.t), 50); break;
+    case "cycleRestart": try { const P = clone(S.plan); P.cycleStart = new Date().toISOString(); P.cycleLen = 30; await putPlan(P); S.draft = null; } catch (x) { writeErr(x); } render(); break;
     case "prefToggle": {
       const k = b.dataset.k, v = !pref(k);
       if (k === "notify" && v) { try { const r = await Notification.requestPermission(); if (r !== "granted") { toast("ما انسمح بالإشعارات. فعّلها من إعدادات الجوال."); break; } } catch (x) { toast("الإشعارات ما تشتغل هنا."); break; } }
