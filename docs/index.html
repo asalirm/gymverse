@@ -1237,34 +1237,31 @@ function cycleCard() {
 /* ---------- 5-day fat-loss program ---------- */
 const XE = (id, sets, min, max, pri) => Object.assign(clone(libEx.get(id)), { sets, min, max, pri });
 const GR = (id, rest, ...ex) => ({ id, rest, ex });
+// Less is more: 3 blocks a day, ~45 minutes, every exercise counts.
 function fatLossPlan() {
-  return { rest: 90, cycleStart: new Date().toISOString(), cycleLen: 30, days: [
-    { id: "fa", name: "علوي أ · صدر وظهر", groups: [
+  return { rest: 90, cycleStart: new Date().toISOString(), cycleLen: 30, simple: 2, days: [
+    { id: "fa", name: "علوي أ", groups: [
       GR("fa1", 120, XE("pu-incline", 4, 6, 10, C), XE("pl-machrow", 4, 8, 10, C)),
       GR("fa2", 90, XE("pl-pulldown", 3, 8, 10, C), XE("pu-lateral", 3, 12, 15, C)),
-      GR("fa3", 90, XE("pu-ohext", 3, 10, 12, C), XE("pl-cablecurl", 3, 10, 12, C)),
-      GR("fa4", 75, XE("pu-reardelt", 3, 12, 15, X), XE("pu-shrug", 3, 10, 12, X))] },
-    { id: "fb", name: "سفلي أ · فخذ أمامي", groups: [
+      GR("fa3", 90, XE("pu-ohext", 3, 10, 12, C), XE("pl-cablecurl", 3, 10, 12, C))] },
+    { id: "fb", name: "سفلي أ", groups: [
       GR("fb1", 150, XE("lg-hack", 4, 6, 10, C)),
       GR("fb2", 90, XE("lg-lcurl", 3, 10, 12, C), XE("lg-ext", 3, 10, 12, C)),
-      GR("fb3", 90, XE("lg-thrust", 3, 8, 12, C), XE("lg-calf", 3, 10, 15, C)),
-      GR("fb4", 75, XE("lg-adduct", 3, 12, 15, X), XE("pl-backext", 3, 10, 12, X))] },
-    { id: "fc", name: "علوي ب · أكتاف وذراع", groups: [
+      GR("fb3", 90, XE("lg-thrust", 3, 8, 12, C), XE("lg-calf", 3, 10, 15, C))] },
+    { id: "fc", name: "علوي ب", groups: [
       GR("fc1", 120, XE("pu-chest", 4, 8, 10, C), XE("pl-cablerow", 4, 8, 10, C)),
-      GR("fc2", 90, XE("pu-ohp", 3, 8, 10, C), XE("pl-straightarm", 3, 10, 12, X)),
-      GR("fc3", 90, XE("pu-pushdown", 3, 10, 12, C), XE("pl-hammer", 3, 10, 12, C)),
-      GR("fc4", 75, XE("pu-lateral", 3, 12, 15, X), XE("pu-reardelt", 3, 12, 15, X))] },
-    { id: "fd", name: "سفلي ب · خلفية ومؤخرة", groups: [
+      GR("fc2", 90, XE("pu-ohp", 3, 8, 10, C), XE("pl-hammer", 3, 10, 12, C)),
+      GR("fc3", 90, XE("pu-pushdown", 3, 10, 12, C), XE("pu-lateral", 3, 12, 15, C))] },
+    { id: "fd", name: "سفلي ب", groups: [
       GR("fd1", 150, XE("lg-rdl", 4, 8, 10, C)),
       GR("fd2", 90, XE("lg-press", 3, 10, 12, C), XE("lg-lcurl", 3, 10, 12, C)),
-      GR("fd3", 90, XE("lg-ext", 3, 12, 15, X), XE("lg-calf", 3, 12, 15, C)),
-      GR("fd4", 75, XE("pl-backext", 3, 10, 12, X), XE("lg-adduct", 3, 12, 15, X))] },
-    Object.assign(clone(KB_DAY), { id: "kb", name: "كتل بيل · دائرة + كارديو" })
+      GR("fd3", 90, XE("lg-calf", 3, 12, 15, C))] },
+    Object.assign(clone(KB_DAY), { id: "kb", name: "كتل بيل + كارديو" })
   ] };
 }
 
 const PROGRAMS = [
-  { key: "fl5", title: "٥ أيام · نزول دهون وبناء عضل", desc: "علوي وسفلي مرتين بالأسبوع (كل عضلة مرتين)، والتمرين الثقيل في أول كل يوم بلحاله أو مع عضلة مقابلة وراحة أطول، ويوم كتل بيل وكارديو. خطة شهر تبدأ من اليوم.", plan: fatLossPlan },
+  { key: "fl5", title: "٥ أيام · نزول دهون وبناء عضل", desc: "بسيط: ٣ بلوكات في اليوم، ٤٥ دقيقة تقريباً. علوي وسفلي مرتين بالأسبوع، ويوم كتل بيل وكارديو. خطة شهر تبدأ من اليوم.", plan: fatLossPlan },
   { key: "ppl", title: "٣ أيام · سوبر ست", desc: "صدر وأكتاف وتراي، ظهر وباي، أرجل. ٣ أيام بالدورة، ٨ تمارين في اليوم مقسمة على ٤ سوبر ستات. مناسب من ٣ إلى ٦ أيام بالأسبوع.", plan: () => clone(TEMPLATE) },
   { key: "ul", title: "علوي / سفلي · ٤ أيام", desc: "يومين للجزء العلوي ويومين للسفلي، كل عضلة مرتين بالأسبوع. سوبر ست بين عضلات متقابلة.", plan: () => ({ rest: 90, days: [
     { id: "up1", name: "علوي ١", groups: [G("ua1", "pu-incline", "pl-machrow"), G("ua2", "pu-ohp", "pl-pulldown"), G("ua3", "pu-lateral", "pu-reardelt"), G("ua4", "pu-pushdown", "pl-cablecurl")] },
@@ -1394,7 +1391,7 @@ function needsReorder(d) {
   const mine = d.groups.flatMap(g => g.ex.map(e => e.id)).sort().join(), want = t.groups.flatMap(g => g.ex.map(e => e.id)).sort().join();
   return mine === want && (order(d) !== order(t) || d.groups.some(g => g.ex.some(e => !e.pri)));
 }
-const UPD_VER = 5;
+const UPD_VER = 6;
 const OLD_PUSH = ["pu-incline", "pu-reardelt", "pu-lateral", "pu-pushdown", "pu-ohp", "pu-shrug", "pu-chest", "pu-tripress"];
 const pushV4 = d => d.id === "push" && d.groups.some(g => g.ex.some(e => e.id === "pu-tripress")) && !d.groups.some(g => g.ex.some(e => e.id === "pu-ohext")) &&
   d.groups.flatMap(g => g.ex.map(e => e.id)).every(id => OLD_PUSH.includes(id)) && d.groups.flatMap(g => g.ex).length === 8;
@@ -1406,6 +1403,7 @@ function planUpdate(P) {
   if (bad) changes.push("فصل تمريني التراي (Triceps Press و Pushdown) عن بعض، عشان ما يكون السوبر ست على نفس العضلة.");
   const renames = days.filter(d => OLD_NAMES[d.id] && OLD_NAMES[d.id].includes(d.name));
   if (renames.length) changes.push("تغيير أسماء الأيام إلى: صدر · أكتاف · تراي، ظهر · باي، أرجل.");
+  if (P.key === "fl5" && !P.simple) changes.push("برنامج الـ ٥ أيام صار أبسط: ٣ بلوكات في اليوم بدل ٤ (٤٥ دقيقة تقريباً)، وكل التمارين أساسية.");
   if (days.some(d => d.id === "legs" && d.groups.some(g => g.ex.some(e => e.id === "lg-curl")))) changes.push("يوم الأرجل: Lying Leg Curl بدال Seated Leg Curl، لأن ناديك ما فيه إلا جهاز الانبطاح.");
   if (days.some(pushV4)) changes.push("يوم الصدر: Overhead Cable Triceps Extension بدال Triceps Press Machine، وصار أساسي. الأبحاث لقت إن تمارين التراي فوق الراس تنمّيه أكثر بشكل واضح. والـ Pushdown و Chest Press صاروا ثانوي.");
   if (days.some(needsReorder)) changes.push("ترتيب جديد لأيامك: التمارين الأساسية أول، والثانوية آخر اليوم، وكل تمرين عليه تصنيفه. فإذا وقتك ضيق أو أنت تعبان، تسوي الأساسي بس.");
@@ -1413,6 +1411,12 @@ function planUpdate(P) {
 }
 async function applyPlanUpdate() {
   await snapshotPlan("قبل تحديث البرنامج");
+  if (S.plan.key === "fl5" && !S.plan.simple) {
+    const P = clone(S.plan), nu = fatLossPlan();
+    P.days = nu.days; P.simple = nu.simple;
+    await putPlan(P); S.draft = null; S.dirty = false;
+    return;
+  }
   const P = clone(S.plan), tpl = new Map(TEMPLATE.days.map(d => [d.id, d]));
   P.days.forEach(d => {
     if (OLD_NAMES[d.id] && OLD_NAMES[d.id].includes(d.name)) d.name = tpl.get(d.id).name;
@@ -1669,7 +1673,7 @@ function viewHome() {
       (focus.length ? '<div class="chips">' + focus.slice(0, 6).map(f => '<span class="mchip s">' + esc(f) + "</span>").join("") + "</div>" : "") +
       '<ul class="exlist">' + day.groups.map((g, gi) => g.ex.map((e, ei) => '<li><span class="k">' + (gi + 1) + (g.ex.length > 1 ? LETTERS[ei] : "") + '</span><span class="n">' + esc(arName(e.id, e.name)) + (pref("priority") && priOf(e) === "extra" ? ' <span class="pill hold">ثانوي</span>' : "") + '</span><span class="s num">' + e.sets + "×" + rng(e) + "</span></li>").join("")).join("") + "</ul>" +
       '<div class="chips" role="group" aria-label="اختر يوم ثاني">' + P.days.map(d => '<button class="chip" data-act="pickDay" data-id="' + esc(d.id) + '" aria-pressed="' + (d.id === day.id) + '">' + esc(d.name) + "</button>").join("") + "</div>" +
-      '<button class="btn cta big" data-act="start" data-id="' + esc(day.id) + '">ابدأ التمرين كامل · ~' + estMinutes(day) + " د</button>" +
+      '<button class="btn cta big" data-act="start" data-id="' + esc(day.id) + '">' + (pref("priority") && day.groups.some(g => !groupCore(g)) ? "ابدأ التمرين كامل" : "ابدأ التمرين") + " · ~" + estMinutes(day) + " د</button>" +
       (pref("priority") && day.groups.some(g => !groupCore(g)) ? '<button class="btn big" data-act="startCore" data-id="' + esc(day.id) + '">وقتي ضيق أو تعبان: الأساسي بس · ~' + estMinutes(day, true) + " د</button>" : "") + "</section>";
   }
   const up = upcoming(3);
@@ -2475,7 +2479,7 @@ boot();
 </script>
 
 <script>
-window.QAWAM_VERSION = "e13ef268f9";
+window.QAWAM_VERSION = "024e402e99";
 if ("serviceWorker" in navigator) addEventListener("load", () => {
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 });
