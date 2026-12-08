@@ -171,7 +171,7 @@ input,select,textarea{font:inherit;color:var(--text-primary)}
 .ex-h{display:flex;align-items:flex-start;gap:12px}
 .sug{font-size:13.5px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;color:var(--text-secondary)}
 .last{font-size:13px;color:var(--text-secondary)}
-.demo{width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--surface-elevated);display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:0}
+.demo{width:100%;aspect-ratio:2.2/1;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--surface-elevated);display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:0}
 .demo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75)}
 .demo.one{grid-template-columns:1fr}
 
@@ -455,7 +455,7 @@ const KB_DAY = { id: "kb", name: "كتل بيل · دائرة", cardioRequired: 
     E("kb-row", "Kettlebell Bent-Over Row", 3, 14, 14, 4, C), E("kb-press", "Kettlebell Goblet Press", 3, 12, 12, 4, X), E("kb-thruster", "Kettlebell Thruster", 3, 14, 14, 4, C),
     E("kb-swing-us", "Kettlebell American Swing", 3, 20, 20, 4, X), E("kb-atw", "Kettlebell Around the World", 3, 12, 12, 4, X)] } ] };
 const isCircuit = g => g && g.ex.length > 2;
-const DEFAULT_PRI = { "pu-tripress": "extra" }; TEMPLATE.days.concat([KB_DAY]).forEach(d => d.groups.forEach(g => g.ex.forEach(e => { DEFAULT_PRI[e.id] = e.pri; })));
+const DEFAULT_PRI = { "pu-tripress": "extra", "lg-lcurl": "core" }; TEMPLATE.days.concat([KB_DAY]).forEach(d => d.groups.forEach(g => g.ex.forEach(e => { DEFAULT_PRI[e.id] = e.pri; })));
 const priOf = ex => (ex && (ex.pri || DEFAULT_PRI[ex.id])) || "core";
 const groupCore = g => g.ex.some(e => priOf(e) === "core");
 const PRI_WHY = "الأساسي: تمارين مركّبة تشغّل أكثر من مفصل وتعطي أكبر تحفيز للعضلة بأقل وقت، أو تمرين لعضلة ما يغطيها غيره (مثل الكتف الجانبي والخلفية). الثانوي: تمارين عزل أو تكرار لنفس الحركة، تزيد الحجم الأسبوعي لكن تقدر تتخطاها إذا وقتك ضيق أو أنت تعبان.";
@@ -610,7 +610,7 @@ function photoSet(id, data) {
   catch (e) { toast("ما فيه مساحة كافية للصورة. احذف صور ما تحتاجها."); return false; }
 }
 function photoAll() { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("gv.img.") === 0) o[k.slice(7)] = localStorage.getItem(k); } } catch (e) {} return o; }
-const STOCK = new Set(["pu-ohext","kb-swing-ru","kb-swing-us","kb-lunge","kb-row","kb-thruster","pu-incline","pu-lateral","pu-chest","pu-reardelt","pu-ohp","pu-shrug","pu-tripress","pu-pushdown","pl-pulldown","pl-cablecurl","pl-cablerow","pl-hammer","pl-machrow","pl-curlmach","pl-straightarm","pl-backext","lg-press","lg-calf","lg-hack","lg-curl","lg-rdl","lg-ext","lg-thrust","lg-adduct"]);
+const STOCK = new Set(["lg-lcurl","pu-ohext","kb-swing-ru","kb-swing-us","kb-lunge","kb-row","kb-thruster","pu-incline","pu-lateral","pu-chest","pu-reardelt","pu-ohp","pu-shrug","pu-tripress","pu-pushdown","pl-pulldown","pl-cablecurl","pl-cablerow","pl-hammer","pl-machrow","pl-curlmach","pl-straightarm","pl-backext","lg-press","lg-calf","lg-hack","lg-curl","lg-rdl","lg-ext","lg-thrust","lg-adduct"]);
 const stockSrc = (id, n) => STOCK.has(id) ? "img/" + id + "-" + n + ".jpg" : "";
 function thumb(ex, mark, asSpan) {
   const src = photoGet(ex.id) || stockSrc(ex.id, 0), tag = asSpan ? "span" : "button";
@@ -641,6 +641,7 @@ function pickPhoto(id) { photoTarget = id; const inp = document.getElementById("
 /* ---------- technique notes (Arabic) for the template exercises ---------- */
 const T = (steps, tips, avoid) => ({ steps, tips, avoid });
 const TECH = {
+  "lg-lcurl": T(["انبطح على الجهاز، وركبتك عند حافة المقعد، والوسادة فوق كاحلك.", "امسك المقابض وثبّت وركك على المقعد.", "اثنِ رجولك لين الوسادة تقرب من مؤخرتك.", "نزّل ببطء (٣ ثواني) لين تقرب تفرد رجولك."], ["خل وركك ملاصق للمقعد طول الوقت. لو ارتفع، الحمل يروح لأسفل الظهر.", "النزول البطيء والمدى الكامل يعوضون عن ميزة الجهاز الجالس. والـ RDL في نفس اليوم يمدد الخلفية."], ["رفع الورك عن المقعد.", "الرفس بسرعة."]),
   "pu-ohext": T(["ثبّت الحبل على البكرة تحت، واعطِ ظهرك للجهاز.", "ارفع الحبل فوق راسك، وكوعك قريب من راسك ومتجه لقدام.", "نزّل الحبل ورا راسك لين تحس بتمدد قوي في التراي.", "افرد ذراعك لفوق، وارجع ببطء."], ["التمدد تحت هو أهم جزء في الحركة، فلا تقصّر المدى.", "قدّم رجل وحدة شوي عشان يثبت جسمك."], ["فتح الكوع للجنب.", "تقويس الظهر."]),
   "kb-swing-ru": T(["قف والكتل بيل قدامك بشوي، وقدمك أعرض من الكتف.", "انحني من الورك وظهرك مستقيم، ومرّر الكتل بيل بين رجولك.", "ادفع وركك للأمام بقوة، وخل الكتل بيل يطلع لين مستوى الصدر.", "خله ينزل بين رجولك، وأنت ترجع وركك للخلف."], ["القوة من الورك والمؤخرة، مو من الذراع.", "شد بطنك ومؤخرتك فوق."], ["ثني الركبة كأنه سكوات.", "رفع الكتل بيل بالكتف."]),
   "kb-swing-us": T(["نفس السوينق الروسي في البداية.", "ادفع وركك بقوة وكمّل الحركة لين يصير الكتل بيل فوق راسك وذراعك مفرودة.", "خله ينزل بتحكم بين رجولك."], ["شد بطنك فوق ولا تقوّس ظهرك.", "إذا كتفك يوجعك فوق راسك، وقّف عند مستوى العين."], ["تقويس أسفل الظهر فوق.", "الرفع بالذراع بدال الورك."]),
@@ -678,6 +679,7 @@ const TECH = {
 /* ---------- target muscles (primary / supporting) ---------- */
 const MU = (p, s) => ({ p, s });
 const MUSCLES = {
+  "lg-lcurl": MU(["الخلفية"], ["السمانة"]),
   "pu-ohext": MU(["التراي (الرأس الطويل)"], []),
   "kb-swing-ru": MU(["المؤخرة", "الخلفية"], ["أسفل الظهر", "الساعد (القبضة)"]),
   "kb-swing-us": MU(["المؤخرة", "الخلفية"], ["مقدمة الكتف", "أسفل الظهر"]),
@@ -1120,6 +1122,7 @@ function bmr() {
 
 /* ---------- Arabic exercise names ---------- */
 const AR = {
+  "lg-lcurl": "رفرفة خلفية منبطح",
   "pu-ohext": "تراي فوق الراس بالحبل",
   "kb-swing-ru": "سوينق روسي كتل بيل", "kb-swing-us": "سوينق أمريكي كتل بيل", "kb-lunge": "لونجز جوبلت كتل بيل", "kb-row": "تجديف منحني كتل بيل",
   "kb-press": "جوبلت برس كتل بيل", "kb-thruster": "ثرستر كتل بيل", "kb-atw": "أراوند ذا ورلد كتل بيل",
@@ -1134,7 +1137,7 @@ const arName = (id, fallback) => fallback || exName(id) || AR[id] || "تمرين
 const enName = () => "";
 
 /* ---------- ready-made programs ---------- */
-const RETIRED = [E("pu-tripress", "Triceps Press Machine", 3, 10, 12, 5, X)];
+const RETIRED = [E("pu-tripress", "Triceps Press Machine", 3, 10, 12, 5, X), E("lg-lcurl", "Lying Leg Curl Machine", 3, 10, 12, 5, C)];
 const libEx = new Map(allEx({ days: TEMPLATE.days.concat([KB_DAY]) }).concat(RETIRED).map(e => [e.id, e]));
 const L = id => clone(libEx.get(id));
 const G = (id, a, b) => ({ id, ex: b ? [L(a), L(b)] : [L(a)] });
@@ -1268,7 +1271,7 @@ function needsReorder(d) {
   const mine = d.groups.flatMap(g => g.ex.map(e => e.id)).sort().join(), want = t.groups.flatMap(g => g.ex.map(e => e.id)).sort().join();
   return mine === want && (order(d) !== order(t) || d.groups.some(g => g.ex.some(e => !e.pri)));
 }
-const UPD_VER = 4;
+const UPD_VER = 5;
 const OLD_PUSH = ["pu-incline", "pu-reardelt", "pu-lateral", "pu-pushdown", "pu-ohp", "pu-shrug", "pu-chest", "pu-tripress"];
 const pushV4 = d => d.id === "push" && d.groups.some(g => g.ex.some(e => e.id === "pu-tripress")) && !d.groups.some(g => g.ex.some(e => e.id === "pu-ohext")) &&
   d.groups.flatMap(g => g.ex.map(e => e.id)).every(id => OLD_PUSH.includes(id)) && d.groups.flatMap(g => g.ex).length === 8;
@@ -1280,6 +1283,7 @@ function planUpdate(P) {
   if (bad) changes.push("فصل تمريني التراي (Triceps Press و Pushdown) عن بعض، عشان ما يكون السوبر ست على نفس العضلة.");
   const renames = days.filter(d => OLD_NAMES[d.id] && OLD_NAMES[d.id].includes(d.name));
   if (renames.length) changes.push("تغيير أسماء الأيام إلى: صدر · أكتاف · تراي، ظهر · باي، أرجل.");
+  if (days.some(d => d.id === "legs" && d.groups.some(g => g.ex.some(e => e.id === "lg-curl")))) changes.push("يوم الأرجل: Lying Leg Curl بدال Seated Leg Curl، لأن ناديك ما فيه إلا جهاز الانبطاح.");
   if (days.some(pushV4)) changes.push("يوم الصدر: Overhead Cable Triceps Extension بدال Triceps Press Machine، وصار أساسي. الأبحاث لقت إن تمارين التراي فوق الراس تنمّيه أكثر بشكل واضح. والـ Pushdown و Chest Press صاروا ثانوي.");
   if (days.some(needsReorder)) changes.push("ترتيب جديد لأيامك: التمارين الأساسية أول، والثانوية آخر اليوم، وكل تمرين عليه تصنيفه. فإذا وقتك ضيق أو أنت تعبان، تسوي الأساسي بس.");
   return changes.length ? changes : null;
@@ -1300,6 +1304,8 @@ async function applyPlanUpdate() {
   });
   if (P.title === "بوش بول ليج · سوبر ست") P.title = "٣ أيام · سوبر ست";
   await putPlan(P); S.draft = null; S.dirty = false;
+  // after the reorder, so the legs day keeps its new layout
+  if (S.plan.days.some(d => d.id === "legs" && d.groups.some(g => g.ex.some(e => e.id === "lg-curl")))) await swapExercise("lg-curl", "lg-lcurl", "قبل تبديل Seated Leg Curl");
 }
 function updateCard() {
   const ch = planUpdate(S.plan); if (!ch) return "";
@@ -1309,7 +1315,7 @@ function updateCard() {
 
 /* ---------- settings (feature switches, synced with the plan) ---------- */
 const PREF_DEFAULTS = { priority: true, suggest: true, quickW: true, freeOrder: true, stale: true, staleMin: 90, cardioAsk: true,
-  restTimer: true, sound: true, vibrate: true, keepAwake: true, notify: false, demo: false, muscles: false };
+  restTimer: true, sound: true, vibrate: true, keepAwake: true, notify: false, demo: true, muscles: false };
 const pref = k => { const p = S.plan && S.plan.prefs; return p && k in p ? p[k] : PREF_DEFAULTS[k]; };
 async function setPref(k, v) {
   if (!S.plan) return;
@@ -1321,7 +1327,7 @@ const PREF_ROWS = [
   ["التمرين", [
     ["priority", "تصنيف أساسي وثانوي", "يعرض التصنيف، وزر «الأساسي بس» في الرئيسية، و«تخطّ الثانوي» أثناء التمرين."],
     ["freeOrder", "زر «الجهاز مشغول؟ أخّره»", "يأخّر السوبر ست لآخر التمرين إذا الجهاز مشغول."],
-    ["demo", "صور الحركة ظاهرة أثناء التمرين", "مطفية: تلقاها في «التفاصيل»."],
+    ["demo", "صورتين الحركة فوق كل تمرين", "تساعدك تعرف الجهاز. وتلقاها بعد في «التفاصيل»."],
     ["muscles", "العضلات ظاهرة تحت اسم التمرين", "مطفية: تلقاها في «التفاصيل»."]]],
   ["الأوزان", [
     ["suggest", "اقتراح الوزن الجاي", "سطر الاقتراح، وزر «جرّب 45 كغ» الاختياري."],
@@ -1418,6 +1424,34 @@ function viewPrefs() {
   h += '<section class="card stack"><h3>نسخة التطبيق السابقة</h3><p class="small muted">إذا التحديثات الأخيرة ما ناسبتك، تقدر تفتح نسخة التطبيق اللي قبل الأساسي والثانوي، وتستخدمها على نفس بياناتك.</p>' +
     (S.mode === "local" ? '<a class="btn" href="prev/">افتح النسخة السابقة</a>' : '<p class="small muted">هالخيار في التطبيق المثبت على الجوال. في نسخة Claude، قل لي وأرجّع لك أي نسخة سابقة.</p>') + "</section>";
   return h;
+}
+
+/* ---------- swap an exercise for one your gym has ---------- */
+function altsFor(id) {
+  const m = musclesFor(id); if (!m) return [];
+  const mine = m.p.map(groupOf), inPlan = new Set(allEx(S.plan).map(e => e.id));
+  return [...libEx.values()].filter(e => e.id !== id && !inPlan.has(e.id) && (musclesFor(e.id) || { p: [] }).p.map(groupOf).some(g => mine.includes(g))).slice(0, 6);
+}
+async function swapExercise(oldId, newId, label) {
+  const nu = libEx.get(newId); if (!nu || !S.plan) return;
+  await snapshotPlan(label || "قبل تبديل " + exName(oldId));
+  const P = clone(S.plan), mk = old => Object.assign(clone(nu), { sets: old.sets, min: old.min, max: old.max, pri: priOf(old) });
+  P.days.forEach(d => d.groups.forEach(g => { g.ex = g.ex.map(e => (e.id === oldId ? mk(e) : e)); }));
+  await putPlan(P); S.draft = null; S.dirty = false;
+  const A = S.active;
+  if (A) {
+    A.day.groups.forEach(g => { g.ex = g.ex.map(e => (e.id === oldId ? mk(e) : e)); });
+    if (A.log[oldId]) { A.log[newId] = A.log[oldId].map(r => (r.done ? r : { w: "", r: "", done: false })); delete A.log[oldId]; }
+    if (A.prev) A.prev[newId] = (history(newId).slice(-1)[0] || { sets: [] }).sets;
+    saveActive();
+  }
+}
+function swapHtml(id) {
+  if (!exLookup(id)) return "";
+  const alts = altsFor(id); if (!alts.length) return "";
+  return '<div class="stack"><b class="small">ما عندك هالجهاز في ناديك؟ بدّله بـ:</b>' + alts.map(e => '<div class="snap"><div><b class="ex-name">' + esc(e.name) + '</b><span class="small muted">' + esc((musclesFor(e.id) || { p: [] }).p.join("، ")) + "</span></div>" +
+    '<button class="btn sm ' + (S.armed === "swap:" + e.id ? "danger armed" : "") + '" data-act="swapEx" data-ex="' + esc(id) + '" data-v="' + esc(e.id) + '">' + (S.armed === "swap:" + e.id ? "متأكد؟ بدّل" : "بدّل") + "</button></div>").join("") +
+    '<p class="small muted">التبديل يغيّر برنامجك (تنحفظ نسخة قبله في الإعدادات). سجل الجهاز القديم يبقى في إحصائياتك.</p></div>';
 }
 
 /* ---------- router ---------- */
@@ -1898,7 +1932,7 @@ function renderOverlay() {
     else if (tab === "muscles") body = (musSheet(id) || '<p class="small muted">ما فيه عضلات محددة لهالتمرين للحين.</p>') +
       (ex && pref("priority") ? '<div class="note small"><b>' + (priOf(ex) === "core" ? "أساسي" : "ثانوي") + ":</b> " + (priOf(ex) === "core" ? "تمرين ما يتخطّى حتى لو وقتك ضيق." : "يزيد الحجم الأسبوعي، وتقدر تتخطاه إذا وقتك ضيق.") + "</div>" : "");
     else if (tab === "progress") body = sheetFacts(id);
-    else body = noteEditor(id) + (src ? '<img class="viewer-img" src="' + src + '" alt="صورة جهاز ناديك">' : '<button class="addphoto" data-act="photoChange" data-ex="' + esc(id) + '">' + ICON.cam + "صوّر جهاز ناديك</button>") +
+    else body = noteEditor(id) + swapHtml(id) + (src ? '<img class="viewer-img" src="' + src + '" alt="صورة جهاز ناديك">' : '<button class="addphoto" data-act="photoChange" data-ex="' + esc(id) + '">' + ICON.cam + "صوّر جهاز ناديك</button>") +
       '<div class="row">' + (src ? '<button class="btn sm" data-act="photoChange" data-ex="' + esc(id) + '">غيّر الصورة</button><button class="btn sm danger ' + (S.armed === "photo:" + id ? "armed" : "") + '" data-act="photoDel" data-ex="' + esc(id) + '">' + (S.armed === "photo:" + id ? "اضغط مرة ثانية للحذف" : "احذف الصورة") + "</button>" : "") + "</div>";
     o.innerHTML = '<div class="scrim" data-act="closeOv"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="phh">' +
       '<div class="spread"><div style="min-width:0"><span class="eyebrow">' + (ex ? '<span class="num">' + ex.sets + " × " + rng(ex) + "</span> عدات" : "التمرين") + '</span><h2 id="phh" class="ex-name">' + esc(arName(id)) + '</h2></div><button class="btn ghost sm" data-act="closeOv">إغلاق</button></div>' +
@@ -2192,6 +2226,12 @@ document.addEventListener("click", async e => {
     case "restSkip": S.rest = null; renderRest(); break;
     case "closeOv": flushNote(); S.summary = null; S.photoView = null; render(); break;
     case "photo": S.photoView = b.dataset.ex; S.sheetTab = "how"; renderOverlay(); break;
+    case "swapEx": {
+      const nid = b.dataset.v;
+      if (prevArmed === "swap:" + nid) { try { await swapExercise(b.dataset.ex, nid); S.photoView = nid; S.sheetTab = "how"; toast("تبدّل التمرين"); } catch (x) { writeErr(x); } render(); }
+      else { S.armed = "swap:" + nid; renderOverlay(); }
+      break;
+    }
     case "sheetTab": flushNote(); S.sheetTab = b.dataset.v; renderOverlay(); break;
     case "genTech": genTech(b.dataset.ex); break;
     case "volMove": S.volWeek = Math.min(0, S.volWeek + +b.dataset.dir); render(); break;
