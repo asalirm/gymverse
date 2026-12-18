@@ -455,7 +455,7 @@ const TEMPLATE = { rest: 90, days: [
     { id: "pu1", ex: [E("pu-incline", "Plate Loaded Incline Chest Press Machine", 3, 8, 10, 5, C), E("pu-reardelt", "Rear Delt Machine", 3, 10, 12, 5, C)] },
     { id: "pu2", ex: [E("pu-ohp", "Selector Overhead Press Machine, Wide", 3, 8, 10, 5, C), E("pu-shrug", "Standing Dumbbell Shrugs", 3, 10, 12, 2, C)] },
     { id: "pu3", ex: [E("pu-chest", "Selector Chest Press Machine", 3, 10, 12, 5, C), E("pu-pushdown", "Standing Cable Tricep Pushdown, Straight Bar", 3, 10, 12, 2.5, C)] },
-    { id: "pu4", ex: [E("pu-tripress", "Triceps Press Machine", 3, 10, 12, 5, C), E("pu-lateral", "Single Arm Cable Lateral Raise", 3, 10, 12, 2.5, C)] },
+    { id: "pu4", ex: [E("pu-ohext", "Cable Rope Overhead Triceps Extension", 3, 10, 12, 2.5, C), E("pu-lateral", "Single Arm Cable Lateral Raise", 3, 10, 12, 2.5, C)] },
     { id: "pu5", ex: [E("ab-cablecrunch", "Cable Crunch", 2, 12, 15, 2.5, X)] } ] },
   { id: "pull", name: "ظهر · باي", groups: [
     { id: "pl1", ex: [E("pl-pulldown", "Selector Lat Pulldown, Wide Grip", 3, 8, 10, 5, C), E("pl-cablecurl", "Standing Cable Bicep Curl, Straight Bar", 3, 10, 12, 2.5, C)] },
@@ -476,7 +476,7 @@ const KB_DAY = { id: "kb", name: "كتل بيل · دائرة", cardioRequired: 
     E("kb-row", "Kettlebell Bent-Over Row", 3, 14, 14, 4, C), E("kb-press", "Kettlebell Goblet Press", 3, 12, 12, 4, X), E("kb-thruster", "Kettlebell Thruster", 3, 14, 14, 4, C),
     E("kb-swing-us", "Kettlebell American Swing", 3, 20, 20, 4, X), E("kb-atw", "Kettlebell Around the World", 3, 12, 12, 4, X)] } ] };
 const isCircuit = g => g && g.ex.length > 2;
-const DEFAULT_PRI = { "pu-ohext": "core", "lg-curl": "core" }; TEMPLATE.days.concat([KB_DAY]).forEach(d => d.groups.forEach(g => g.ex.forEach(e => { DEFAULT_PRI[e.id] = e.pri; })));
+const DEFAULT_PRI = { "pu-tripress": "core", "lg-curl": "core" }; TEMPLATE.days.concat([KB_DAY]).forEach(d => d.groups.forEach(g => g.ex.forEach(e => { DEFAULT_PRI[e.id] = e.pri; })));
 const priOf = ex => (ex && (ex.pri || DEFAULT_PRI[ex.id])) || "core";
 const groupCore = g => g.ex.some(e => priOf(e) === "core");
 const PRI_WHY = "الأساسي: تمارين مركّبة تشغّل أكثر من مفصل وتعطي أكبر تحفيز للعضلة بأقل وقت، أو تمرين لعضلة ما يغطيها غيره (مثل الكتف الجانبي والخلفية). الثانوي: تمارين عزل أو تكرار لنفس الحركة، تزيد الحجم الأسبوعي لكن تقدر تتخطاها إذا وقتك ضيق أو أنت تعبان.";
@@ -1170,7 +1170,7 @@ const arName = (id, fallback) => fallback || exName(id) || AR[id] || "تمرين
 const enName = () => "";
 
 /* ---------- ready-made programs ---------- */
-const RETIRED = [E("pu-ohext", "Cable Rope Overhead Triceps Extension", 3, 10, 12, 2.5, C), E("lg-curl", "Selector Seated Leg Curl", 3, 10, 12, 5, C)];
+const RETIRED = [E("pu-tripress", "Triceps Press Machine", 3, 10, 12, 5, C), E("lg-curl", "Selector Seated Leg Curl", 3, 10, 12, 5, C)];
 const libEx = new Map(allEx({ days: TEMPLATE.days.concat([KB_DAY]) }).concat(RETIRED).map(e => [e.id, e]));
 const L = id => clone(libEx.get(id));
 const G = (id, a, b) => ({ id, ex: b ? [L(a), L(b)] : [L(a)] });
@@ -1224,11 +1224,12 @@ function goalsHtml() {
 function cycleCard() {
   const P = S.plan; if (!P || !P.cycleStart) return "";
   const day = Math.floor((Date.now() - new Date(P.cycleStart).getTime()) / 864e5) + 1, len = P.cycleLen || 30;
-  if (day > len) return '<section class="card stack" style="border-color:var(--secondary)"><span class="eyebrow">خلص الشهر</span><b>وقت التقييم</b><p class="small muted">سجّل وزنك وخصرك ونسبة الدهون اليوم، وبعدها اسأل المدرب «قيّم شهري»، أو ارجع للمحادثة معي، ونقرر الخطوة الجاية.</p>' +
-    '<div class="row"><button class="btn sm" data-act="go" data-v="stats">سجّل القياسات</button>' + (S.sample ? '<button class="btn sm primary" data-act="coachAsk" data-t="قيّم شهري: قارن قياساتي ووزني وقوتي من بداية الشهر لليوم، وقل لي وش أعدل.">قيّم شهري مع المدرب</button>' : "") +
-    '<button class="btn ghost sm" data-act="cycleRestart">ابدأ شهر جديد</button></div></section>';
-  return '<section class="card stack"><div class="spread"><span class="eyebrow">خطة الشهر</span><span class="small muted num">' + day + " / " + len + "</span></div>" + bar(day, len) +
-    '<p class="small muted">' + (day <= 7 ? "الأسبوع الأول: خل ٣ عدات في الخزان وركّز على الأداء." : day <= 21 ? "خل عدة أو عدتين في الخزان، وزد الوزن لما توصل أعلى العدات." : "آخر أسبوع: حافظ على الأوزان، وجهّز قياساتك للتقييم.") + "</p></section>";
+  if (day > len) return '<section class="card stack" style="border-color:var(--secondary)"><span class="eyebrow">خلصت المرحلة</span><b>وقت التقييم</b><p class="small muted">سجّل وزنك وخصرك ونسبة الدهون اليوم، وبعدها اسأل المدرب «قيّم شهري»، أو ارجع للمحادثة معي، ونقرر الخطوة الجاية.</p>' +
+    '<div class="row"><button class="btn sm" data-act="go" data-v="stats">سجّل القياسات</button>' + (S.sample ? '<button class="btn sm primary" data-act="coachAsk" data-t="قيّم المرحلة: قارن قياساتي ووزني وقوتي من بدايتها لليوم، وقل لي وش أعدل.">قيّم المرحلة مع المدرب</button>' : "") +
+    '<button class="btn ghost sm" data-act="cycleRestart">ابدأ مرحلة جديدة</button></div></section>';
+  const wk = Math.ceil(day / 7), wks = Math.round(len / 7);
+  return '<section class="card stack"><div class="spread"><span class="eyebrow">البرنامج ثابت · الأسبوع ' + wk + " من " + wks + '</span><span class="small muted num">' + day + " / " + len + "</span></div>" + bar(day, len) +
+    '<p class="small muted">' + (day <= 7 ? "الأسبوع الأول: خل ٣ عدات في الخزان وركّز على الأداء." : day <= len - 7 ? "خل عدة أو عدتين في الخزان، وزد الوزن لما توصل أعلى العدات." : "آخر أسبوع: حافظ على الأوزان، وجهّز قياساتك للتقييم.") + "</p></section>";
 }
 
 /* ---------- 5-day fat-loss program ---------- */
@@ -1388,24 +1389,29 @@ function needsReorder(d) {
   const mine = d.groups.flatMap(g => g.ex.map(e => e.id)).sort().join(), want = t.groups.flatMap(g => g.ex.map(e => e.id)).sort().join();
   return mine === want && (order(d) !== order(t) || d.groups.some(g => g.ex.some(e => !e.pri)));
 }
-const UPD_VER = 7;
+const UPD_VER = 8;
 const OLD_PUSH = ["pu-incline", "pu-reardelt", "pu-lateral", "pu-pushdown", "pu-ohp", "pu-shrug", "pu-chest", "pu-tripress"];
 const pushV4 = d => d.id === "push" && d.groups.some(g => g.ex.some(e => e.id === "pu-tripress")) && !d.groups.some(g => g.ex.some(e => e.id === "pu-ohext")) &&
   d.groups.flatMap(g => g.ex.map(e => e.id)).every(id => OLD_PUSH.includes(id)) && d.groups.flatMap(g => g.ex).length === 8;
-const ALIAS = { "lg-curl": "lg-lcurl", "pu-ohext": "pu-tripress" };
+const ALIAS = { "lg-curl": "lg-lcurl", "pu-tripress": "pu-ohext" };
 const layoutOf = d => d.groups.map(g => g.ex.map(e => ALIAS[e.id] || e.id).join("+")).join("|");
 function needsLayout(d) { const t = TEMPLATE.days.find(x => x.id === d.id); return !!t && layoutOf(d) !== layoutOf(t); }
 function planUpdate(P) {
   if (!P || (P.updDismissed || 0) >= UPD_VER) return null;
   const changes = [], days = P.days || [];
   if (P.key === "fl5" && !P.simple) changes.push("برنامج الـ ٥ أيام صار أبسط: ٣ بلوكات في اليوم بدل ٤.");
+  const tri = days.some(d => d.id === "push" && d.groups.some(g => g.ex.some(e => e.id === "pu-tripress")));
+  if (tri) changes.push("Overhead Cable Triceps Extension بدال Triceps Press Machine، بنفس جولاتك (الرأس الطويل للتراي يتمدد بس والذراع فوق الراس).");
+  if (P.key !== "fl5" && (!P.cycleStart || P.cycleLen !== 56)) changes.push("نثبّت البرنامج ٨ أسابيع من اليوم، وبعدها نقيّم بالأرقام.");
   if (days.some(needsLayout)) changes.push("نرجع لترتيب التمارين الأول (نوفمبر)، وكل سوبر ست فيه عضلتين مختلفتين، مع Lying Leg Curl.");
   if (days.some(d => needsLayout(d) && d.id !== "kb")) changes.push("بلوك قصير في آخر كل يوم للعضلات الصغيرة: كرنش للبطن، وتمرينين للساعد، ورفع الرجلين. تقدر تتخطاه إذا وقتك ضيق.");
   return changes.length ? changes : null;
 }
 async function applyPlanUpdate() {
   await snapshotPlan("قبل تحديث البرنامج");
+  if (S.plan.days.some(d => d.id === "push" && d.groups.some(g => g.ex.some(e => e.id === "pu-tripress")))) await swapExercise("pu-tripress", "pu-ohext", "قبل تبديل Triceps Press");
   const P = clone(S.plan);
+  if (P.key !== "fl5" && (!P.cycleStart || P.cycleLen !== 56)) { P.cycleStart = new Date().toISOString(); P.cycleLen = 56; }
   if (P.key === "fl5" && !P.simple) { const nu = fatLossPlan(); P.days = nu.days; P.simple = nu.simple; }
   P.days.forEach(d => {
     if (OLD_NAMES[d.id] && OLD_NAMES[d.id].includes(d.name)) d.name = TEMPLATE.days.find(x => x.id === d.id).name;
@@ -2279,7 +2285,7 @@ document.addEventListener("click", async e => {
     case "startCore": startWorkout(b.dataset.id, true); break;
     case "dayChk": setDaily(b.dataset.k, dayLog()[b.dataset.k] ? 0 : 1); render(); break;
     case "coachAsk": go("coach"); setTimeout(() => sendCoach(b.dataset.t), 50); break;
-    case "cycleRestart": try { const P = clone(S.plan); P.cycleStart = new Date().toISOString(); P.cycleLen = 30; await putPlan(P); S.draft = null; } catch (x) { writeErr(x); } render(); break;
+    case "cycleRestart": try { const P = clone(S.plan); P.cycleStart = new Date().toISOString(); P.cycleLen = P.cycleLen || 56; await putPlan(P); S.draft = null; } catch (x) { writeErr(x); } render(); break;
     case "prefToggle": {
       const k = b.dataset.k, v = !pref(k);
       if (k === "notify" && v) { try { const r = await Notification.requestPermission(); if (r !== "granted") { toast("ما انسمح بالإشعارات. فعّلها من إعدادات الجوال."); break; } } catch (x) { toast("الإشعارات ما تشتغل هنا."); break; } }
