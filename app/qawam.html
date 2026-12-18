@@ -448,22 +448,27 @@ const E = (id, name, sets, min, max, inc, pri) => ({ id, name, sets, min, max, i
 const C = "core", X = "extra";
 // Each day: the two "core" supersets come first (the minimum that still trains every muscle of the day),
 // the two "extra" supersets add volume and can be skipped on a busy or tired day.
+// The layout from November (each superset pairs two different muscles), the lying leg curl this gym has,
+// and a short last block for the small muscles: abs and forearms. Only that last block can be skipped.
 const TEMPLATE = { rest: 90, days: [
   { id: "push", name: "صدر · أكتاف · تراي", groups: [
     { id: "pu1", ex: [E("pu-incline", "Plate Loaded Incline Chest Press Machine", 3, 8, 10, 5, C), E("pu-reardelt", "Rear Delt Machine", 3, 10, 12, 5, C)] },
-    { id: "pu2", ex: [E("pu-lateral", "Single Arm Cable Lateral Raise", 3, 10, 12, 2.5, C), E("pu-ohext", "Cable Rope Overhead Triceps Extension", 3, 10, 12, 2.5, C)] },
-    { id: "pu3", ex: [E("pu-chest", "Selector Chest Press Machine", 3, 10, 12, 5, X), E("pu-pushdown", "Standing Cable Tricep Pushdown, Straight Bar", 3, 10, 12, 2.5, X)] },
-    { id: "pu4", ex: [E("pu-ohp", "Selector Overhead Press Machine, Wide", 3, 8, 10, 5, X), E("pu-shrug", "Standing Dumbbell Shrugs", 3, 10, 12, 2, X)] } ] },
+    { id: "pu2", ex: [E("pu-ohp", "Selector Overhead Press Machine, Wide", 3, 8, 10, 5, C), E("pu-shrug", "Standing Dumbbell Shrugs", 3, 10, 12, 2, C)] },
+    { id: "pu3", ex: [E("pu-chest", "Selector Chest Press Machine", 3, 10, 12, 5, C), E("pu-pushdown", "Standing Cable Tricep Pushdown, Straight Bar", 3, 10, 12, 2.5, C)] },
+    { id: "pu4", ex: [E("pu-tripress", "Triceps Press Machine", 3, 10, 12, 5, C), E("pu-lateral", "Single Arm Cable Lateral Raise", 3, 10, 12, 2.5, C)] },
+    { id: "pu5", ex: [E("ab-cablecrunch", "Cable Crunch", 2, 12, 15, 2.5, X)] } ] },
   { id: "pull", name: "ظهر · باي", groups: [
     { id: "pl1", ex: [E("pl-pulldown", "Selector Lat Pulldown, Wide Grip", 3, 8, 10, 5, C), E("pl-cablecurl", "Standing Cable Bicep Curl, Straight Bar", 3, 10, 12, 2.5, C)] },
-    { id: "pl2", ex: [E("pl-machrow", "Plate Loaded Row Machine (Chest Supported)", 3, 8, 10, 5, C), E("pl-hammer", "Dumbbell Hammer Curl", 3, 10, 12, 2, C)] },
-    { id: "pl3", ex: [E("pl-cablerow", "Seated Cable Row, Close Grip (V-Bar)", 3, 8, 10, 5, X), E("pl-curlmach", "Selector Biceps Curl Machine", 3, 10, 12, 5, X)] },
-    { id: "pl4", ex: [E("pl-straightarm", "Cable Straight Arm Pulldown", 3, 10, 12, 2.5, X), E("pl-backext", "Back Extension", 3, 10, 12, 2.5, X)] } ] },
+    { id: "pl2", ex: [E("pl-cablerow", "Seated Cable Row, Close Grip (V-Bar)", 3, 8, 10, 5, C), E("pl-hammer", "Dumbbell Hammer Curl", 3, 10, 12, 2, C)] },
+    { id: "pl3", ex: [E("pl-machrow", "Plate Loaded Row Machine (Chest Supported)", 3, 8, 10, 5, C), E("pl-curlmach", "Selector Biceps Curl Machine", 3, 10, 12, 5, C)] },
+    { id: "pl4", ex: [E("pl-straightarm", "Cable Straight Arm Pulldown", 3, 10, 12, 2.5, C), E("pl-backext", "Back Extension", 3, 10, 12, 2.5, C)] },
+    { id: "pl5", ex: [E("fa-wristcurl", "Seated Dumbbell Wrist Curl", 2, 15, 20, 1, X), E("fa-revcurl", "Dumbbell Reverse Curl", 2, 12, 15, 1, X)] } ] },
   { id: "legs", name: "أرجل", groups: [
-    { id: "lg1", ex: [E("lg-hack", "Plate Loaded Hack Squat", 3, 8, 10, 5, C), E("lg-lcurl", "Lying Leg Curl Machine", 3, 10, 12, 5, C)] },
-    { id: "lg2", ex: [E("lg-rdl", "Dumbbell Romanian Deadlift", 3, 8, 10, 2, C), E("lg-calf", "Standing Calf Raise Machine", 3, 12, 15, 5, C)] },
-    { id: "lg3", ex: [E("lg-press", "Plate Loaded Leg Press", 3, 8, 10, 10, X), E("lg-adduct", "Selector Hip Adduction", 3, 12, 15, 5, X)] },
-    { id: "lg4", ex: [E("lg-ext", "Selector Leg Extension", 3, 10, 12, 5, X), E("lg-thrust", "Hip Thrust Machine", 3, 10, 12, 5, X)] } ] }
+    { id: "lg1", ex: [E("lg-press", "Plate Loaded Leg Press", 3, 8, 10, 10, C), E("lg-calf", "Standing Calf Raise Machine", 3, 12, 15, 5, C)] },
+    { id: "lg2", ex: [E("lg-hack", "Plate Loaded Hack Squat", 3, 8, 10, 5, C), E("lg-lcurl", "Lying Leg Curl Machine", 3, 10, 12, 5, C)] },
+    { id: "lg3", ex: [E("lg-rdl", "Dumbbell Romanian Deadlift", 3, 8, 10, 2, C), E("lg-ext", "Selector Leg Extension", 3, 10, 12, 5, C)] },
+    { id: "lg4", ex: [E("lg-thrust", "Hip Thrust Machine", 3, 10, 12, 5, C), E("lg-adduct", "Selector Hip Adduction", 3, 12, 15, 5, C)] },
+    { id: "lg5", ex: [E("ab-legraise", "Hanging Leg Raise", 2, 10, 15, 0, X)] } ] }
 ] };
 // Kettlebell conditioning day: one circuit of 7 moves, 3 rounds, cardio required afterwards.
 const KB_DAY = { id: "kb", name: "كتل بيل · دائرة", cardioRequired: true, groups: [
@@ -471,7 +476,7 @@ const KB_DAY = { id: "kb", name: "كتل بيل · دائرة", cardioRequired: 
     E("kb-row", "Kettlebell Bent-Over Row", 3, 14, 14, 4, C), E("kb-press", "Kettlebell Goblet Press", 3, 12, 12, 4, X), E("kb-thruster", "Kettlebell Thruster", 3, 14, 14, 4, C),
     E("kb-swing-us", "Kettlebell American Swing", 3, 20, 20, 4, X), E("kb-atw", "Kettlebell Around the World", 3, 12, 12, 4, X)] } ] };
 const isCircuit = g => g && g.ex.length > 2;
-const DEFAULT_PRI = { "pu-tripress": "extra", "lg-lcurl": "core" }; TEMPLATE.days.concat([KB_DAY]).forEach(d => d.groups.forEach(g => g.ex.forEach(e => { DEFAULT_PRI[e.id] = e.pri; })));
+const DEFAULT_PRI = { "pu-ohext": "core", "lg-curl": "core" }; TEMPLATE.days.concat([KB_DAY]).forEach(d => d.groups.forEach(g => g.ex.forEach(e => { DEFAULT_PRI[e.id] = e.pri; })));
 const priOf = ex => (ex && (ex.pri || DEFAULT_PRI[ex.id])) || "core";
 const groupCore = g => g.ex.some(e => priOf(e) === "core");
 const PRI_WHY = "الأساسي: تمارين مركّبة تشغّل أكثر من مفصل وتعطي أكبر تحفيز للعضلة بأقل وقت، أو تمرين لعضلة ما يغطيها غيره (مثل الكتف الجانبي والخلفية). الثانوي: تمارين عزل أو تكرار لنفس الحركة، تزيد الحجم الأسبوعي لكن تقدر تتخطاها إذا وقتك ضيق أو أنت تعبان.";
@@ -628,7 +633,7 @@ function photoSet(id, data) {
   catch (e) { toast("ما فيه مساحة كافية للصورة. احذف صور ما تحتاجها."); return false; }
 }
 function photoAll() { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("gv.img.") === 0) o[k.slice(7)] = localStorage.getItem(k); } } catch (e) {} return o; }
-const STOCK = new Set(["lg-lcurl","pu-ohext","kb-swing-ru","kb-swing-us","kb-lunge","kb-row","kb-thruster","pu-incline","pu-lateral","pu-chest","pu-reardelt","pu-ohp","pu-shrug","pu-tripress","pu-pushdown","pl-pulldown","pl-cablecurl","pl-cablerow","pl-hammer","pl-machrow","pl-curlmach","pl-straightarm","pl-backext","lg-press","lg-calf","lg-hack","lg-curl","lg-rdl","lg-ext","lg-thrust","lg-adduct"]);
+const STOCK = new Set(["ab-cablecrunch","ab-legraise","fa-wristcurl","fa-revcurl","lg-lcurl","pu-ohext","kb-swing-ru","kb-swing-us","kb-lunge","kb-row","kb-thruster","pu-incline","pu-lateral","pu-chest","pu-reardelt","pu-ohp","pu-shrug","pu-tripress","pu-pushdown","pl-pulldown","pl-cablecurl","pl-cablerow","pl-hammer","pl-machrow","pl-curlmach","pl-straightarm","pl-backext","lg-press","lg-calf","lg-hack","lg-curl","lg-rdl","lg-ext","lg-thrust","lg-adduct"]);
 const stockSrc = (id, n) => STOCK.has(id) ? "img/" + id + "-" + n + ".jpg" : "";
 function thumb(ex, mark, asSpan) {
   const src = photoGet(ex.id) || stockSrc(ex.id, 0), tag = asSpan ? "span" : "button";
@@ -659,6 +664,10 @@ function pickPhoto(id) { photoTarget = id; const inp = document.getElementById("
 /* ---------- technique notes (Arabic) for the template exercises ---------- */
 const T = (steps, tips, avoid) => ({ steps, tips, avoid });
 const TECH = {
+  "ab-cablecrunch": T(["اركع قدام الجهاز، وامسك الحبل جنب راسك.", "ثبّت وركك، ولف ظهرك لتحت كأنك تقرّب صدرك من ركبتك.", "ارجع ببطء لين تتمدد البطن."], ["الحركة من البطن، مو من الذراع أو الورك.", "ازفر وأنت نازل."], ["الجلوس على الكعبين وتحريك الورك.", "السحب بالذراع."]),
+  "ab-legraise": T(["تعلّق على البار وذراعك مفرودة.", "ارفع رجولك (أو ركبتك إذا صعبة) لين فوق مستوى الورك.", "نزّل ببطء بدون ما تتمرجح."], ["إذا ثقيلة عليك، ارفع ركبتك وهي مثنية.", "لف الحوض لقدام فوق عشان تشتغل البطن مو الورك."], ["التمرجح.", "النزول بسرعة."]),
+  "fa-wristcurl": T(["اجلس وساعدك على فخذك، وكفك لفوق، والرسغ برا الركبة.", "نزّل الدمبل لتحت بالرسغ لين آخر مدى.", "ارفعه بالرسغ بس لين فوق."], ["وزن خفيف وعدات كثيرة.", "خل الساعد ثابت على فخذك."], ["رفع الساعد عن الفخذ.", "المدى القصير."]),
+  "fa-revcurl": T(["قف والدمبل في يدك، وكفك لتحت.", "اثنِ كوعك وارفع الدمبل لين الكتف.", "نزّل ببطء."], ["خل كوعك ثابت جنبك.", "وزن أخف من الباي العادي."], ["التأرجح.", "ثني الرسغ."]),
   "lg-lcurl": T(["انبطح على الجهاز، وركبتك عند حافة المقعد، والوسادة فوق كاحلك.", "امسك المقابض وثبّت وركك على المقعد.", "اثنِ رجولك لين الوسادة تقرب من مؤخرتك.", "نزّل ببطء (٣ ثواني) لين تقرب تفرد رجولك."], ["خل وركك ملاصق للمقعد طول الوقت. لو ارتفع، الحمل يروح لأسفل الظهر.", "النزول البطيء والمدى الكامل يعوضون عن ميزة الجهاز الجالس. والـ RDL في نفس اليوم يمدد الخلفية."], ["رفع الورك عن المقعد.", "الرفس بسرعة."]),
   "pu-ohext": T(["ثبّت الحبل على البكرة تحت، واعطِ ظهرك للجهاز.", "ارفع الحبل فوق راسك، وكوعك قريب من راسك ومتجه لقدام.", "نزّل الحبل ورا راسك لين تحس بتمدد قوي في التراي.", "افرد ذراعك لفوق، وارجع ببطء."], ["التمدد تحت هو أهم جزء في الحركة، فلا تقصّر المدى.", "قدّم رجل وحدة شوي عشان يثبت جسمك."], ["فتح الكوع للجنب.", "تقويس الظهر."]),
   "kb-swing-ru": T(["قف والكتل بيل قدامك بشوي، وقدمك أعرض من الكتف.", "انحني من الورك وظهرك مستقيم، ومرّر الكتل بيل بين رجولك.", "ادفع وركك للأمام بقوة، وخل الكتل بيل يطلع لين مستوى الصدر.", "خله ينزل بين رجولك، وأنت ترجع وركك للخلف."], ["القوة من الورك والمؤخرة، مو من الذراع.", "شد بطنك ومؤخرتك فوق."], ["ثني الركبة كأنه سكوات.", "رفع الكتل بيل بالكتف."]),
@@ -697,6 +706,10 @@ const TECH = {
 /* ---------- target muscles (primary / supporting) ---------- */
 const MU = (p, s) => ({ p, s });
 const MUSCLES = {
+  "ab-cablecrunch": MU(["البطن (الجذع)"], []),
+  "ab-legraise": MU(["البطن (الجذع)"], ["الساعد (القبضة)"]),
+  "fa-wristcurl": MU(["الساعد"], []),
+  "fa-revcurl": MU(["الساعد (البراكيوراديالس)"], ["الباي", "البراكياليس"]),
   "lg-lcurl": MU(["الخلفية"], ["السمانة"]),
   "pu-ohext": MU(["التراي (الرأس الطويل)"], []),
   "kb-swing-ru": MU(["المؤخرة", "الخلفية"], ["أسفل الظهر", "الساعد (القبضة)"]),
@@ -1141,6 +1154,7 @@ function bmr() {
 
 /* ---------- Arabic exercise names ---------- */
 const AR = {
+  "ab-cablecrunch": "كرنش بالكيبل", "ab-legraise": "رفع الرجلين معلّق", "fa-wristcurl": "ساعد بالدمبل (رسغ لفوق)", "fa-revcurl": "باي عكسي بالدمبل",
   "lg-lcurl": "رفرفة خلفية منبطح",
   "pu-ohext": "تراي فوق الراس بالحبل",
   "kb-swing-ru": "سوينق روسي كتل بيل", "kb-swing-us": "سوينق أمريكي كتل بيل", "kb-lunge": "لونجز جوبلت كتل بيل", "kb-row": "تجديف منحني كتل بيل",
@@ -1156,7 +1170,7 @@ const arName = (id, fallback) => fallback || exName(id) || AR[id] || "تمرين
 const enName = () => "";
 
 /* ---------- ready-made programs ---------- */
-const RETIRED = [E("pu-tripress", "Triceps Press Machine", 3, 10, 12, 5, X), E("lg-curl", "Selector Seated Leg Curl", 3, 10, 12, 5, C)];
+const RETIRED = [E("pu-ohext", "Cable Rope Overhead Triceps Extension", 3, 10, 12, 2.5, C), E("lg-curl", "Selector Seated Leg Curl", 3, 10, 12, 5, C)];
 const libEx = new Map(allEx({ days: TEMPLATE.days.concat([KB_DAY]) }).concat(RETIRED).map(e => [e.id, e]));
 const L = id => clone(libEx.get(id));
 const G = (id, a, b) => ({ id, ex: b ? [L(a), L(b)] : [L(a)] });
@@ -1374,47 +1388,35 @@ function needsReorder(d) {
   const mine = d.groups.flatMap(g => g.ex.map(e => e.id)).sort().join(), want = t.groups.flatMap(g => g.ex.map(e => e.id)).sort().join();
   return mine === want && (order(d) !== order(t) || d.groups.some(g => g.ex.some(e => !e.pri)));
 }
-const UPD_VER = 6;
+const UPD_VER = 7;
 const OLD_PUSH = ["pu-incline", "pu-reardelt", "pu-lateral", "pu-pushdown", "pu-ohp", "pu-shrug", "pu-chest", "pu-tripress"];
 const pushV4 = d => d.id === "push" && d.groups.some(g => g.ex.some(e => e.id === "pu-tripress")) && !d.groups.some(g => g.ex.some(e => e.id === "pu-ohext")) &&
   d.groups.flatMap(g => g.ex.map(e => e.id)).every(id => OLD_PUSH.includes(id)) && d.groups.flatMap(g => g.ex).length === 8;
+const ALIAS = { "lg-curl": "lg-lcurl", "pu-ohext": "pu-tripress" };
+const layoutOf = d => d.groups.map(g => g.ex.map(e => ALIAS[e.id] || e.id).join("+")).join("|");
+function needsLayout(d) { const t = TEMPLATE.days.find(x => x.id === d.id); return !!t && layoutOf(d) !== layoutOf(t); }
 function planUpdate(P) {
   if (!P || (P.updDismissed || 0) >= UPD_VER) return null;
   const changes = [], days = P.days || [];
-  const push = days.find(d => d.id === "push");
-  const bad = push && push.groups.find(g => g.ex.length > 1 && g.ex.some(e => e.id === "pu-tripress") && g.ex.some(e => e.id === "pu-pushdown"));
-  if (bad) changes.push("فصل تمريني التراي (Triceps Press و Pushdown) عن بعض، عشان ما يكون السوبر ست على نفس العضلة.");
-  const renames = days.filter(d => OLD_NAMES[d.id] && OLD_NAMES[d.id].includes(d.name));
-  if (renames.length) changes.push("تغيير أسماء الأيام إلى: صدر · أكتاف · تراي، ظهر · باي، أرجل.");
-  if (P.key === "fl5" && !P.simple) changes.push("برنامج الـ ٥ أيام صار أبسط: ٣ بلوكات في اليوم بدل ٤ (٤٥ دقيقة تقريباً)، وكل التمارين أساسية.");
-  if (days.some(d => d.id === "legs" && d.groups.some(g => g.ex.some(e => e.id === "lg-curl")))) changes.push("يوم الأرجل: Lying Leg Curl بدال Seated Leg Curl، لأن ناديك ما فيه إلا جهاز الانبطاح.");
-  if (days.some(pushV4)) changes.push("يوم الصدر: Overhead Cable Triceps Extension بدال Triceps Press Machine، وصار أساسي. الأبحاث لقت إن تمارين التراي فوق الراس تنمّيه أكثر بشكل واضح. والـ Pushdown و Chest Press صاروا ثانوي.");
-  if (days.some(needsReorder)) changes.push("ترتيب جديد لأيامك: التمارين الأساسية أول، والثانوية آخر اليوم، وكل تمرين عليه تصنيفه. فإذا وقتك ضيق أو أنت تعبان، تسوي الأساسي بس.");
+  if (P.key === "fl5" && !P.simple) changes.push("برنامج الـ ٥ أيام صار أبسط: ٣ بلوكات في اليوم بدل ٤.");
+  if (days.some(needsLayout)) changes.push("نرجع لترتيب التمارين الأول (نوفمبر)، وكل سوبر ست فيه عضلتين مختلفتين، مع Lying Leg Curl.");
+  if (days.some(d => needsLayout(d) && d.id !== "kb")) changes.push("بلوك قصير في آخر كل يوم للعضلات الصغيرة: كرنش للبطن، وتمرينين للساعد، ورفع الرجلين. تقدر تتخطاه إذا وقتك ضيق.");
   return changes.length ? changes : null;
 }
 async function applyPlanUpdate() {
   await snapshotPlan("قبل تحديث البرنامج");
-  // your gym has the lying leg curl: swap first so the legs day matches the template and can be reordered
-  if (S.plan.days.some(d => d.id === "legs" && d.groups.some(g => g.ex.some(e => e.id === "lg-curl")))) await swapExercise("lg-curl", "lg-lcurl", "قبل تبديل Seated Leg Curl");
-  if (S.plan.key === "fl5" && !S.plan.simple) {
-    const P = clone(S.plan), nu = fatLossPlan();
-    P.days = nu.days; P.simple = nu.simple;
-    await putPlan(P); S.draft = null; S.dirty = false;
-    return;
-  }
-  const P = clone(S.plan), tpl = new Map(TEMPLATE.days.map(d => [d.id, d]));
+  const P = clone(S.plan);
+  if (P.key === "fl5" && !P.simple) { const nu = fatLossPlan(); P.days = nu.days; P.simple = nu.simple; }
   P.days.forEach(d => {
-    if (OLD_NAMES[d.id] && OLD_NAMES[d.id].includes(d.name)) d.name = tpl.get(d.id).name;
-    if (pushV4(d)) {
-      const mine = new Map(d.groups.flatMap(g => g.ex).map(e => [e.id, e]));
-      d.groups = tpl.get("push").groups.map(g => ({ id: g.id, ex: g.ex.map(e => Object.assign(mine.get(e.id) || clone(e), { pri: e.pri })) }));
-    } else if (needsReorder(d)) {
-      const mine = new Map(d.groups.flatMap(g => g.ex).map(e => [e.id, e]));
-      d.groups = tpl.get(d.id).groups.map(g => ({ id: g.id, ex: g.ex.map(e => Object.assign(mine.get(e.id), { pri: e.pri })) }));
-    }
-    if (d.id === "kb") d.groups.forEach(g => g.ex.forEach(e => { if (!e.pri) e.pri = DEFAULT_PRI[e.id] || "core"; }));
+    if (OLD_NAMES[d.id] && OLD_NAMES[d.id].includes(d.name)) d.name = TEMPLATE.days.find(x => x.id === d.id).name;
+    if (!needsLayout(d)) return;
+    const mine = new Map(d.groups.flatMap(g => g.ex).map(e => [ALIAS[e.id] || e.id, e]));
+    d.groups = TEMPLATE.days.find(x => x.id === d.id).groups.map(g => ({ id: g.id, ex: g.ex.map(e => {
+      const old = mine.get(e.id);
+      return old ? Object.assign(old.id === e.id ? old : Object.assign(clone(e), { sets: old.sets, min: old.min, max: old.max }), { pri: e.pri }) : clone(e);
+    }) }));
   });
-  if (P.title === "بوش بول ليج · سوبر ست") P.title = "٣ أيام · سوبر ست";
+  if (P.title === "٣ أيام · سوبر ست") P.title = "بوش بول ليج · سوبر ست";
   await putPlan(P); S.draft = null; S.dirty = false;
 }
 function updateCard() {
