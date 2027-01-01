@@ -248,6 +248,11 @@ input.mini{width:96px;height:36px;border:1px solid var(--border);border-radius:8
 .goal b{font-size:19px}
 .pace{display:flex;flex-direction:column;gap:4px}
 .warn-t{color:var(--warning)}
+body.in-workout .nav{display:none}
+body.in-workout .rest,body.in-workout .savebar{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+body.in-workout{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+body.in-workout.has-float{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.demo.mini{width:128px;aspect-ratio:2/1;margin-bottom:2px}
 body.has-float{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 .qw{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center}
 .qbtn{height:48px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface-elevated);font-size:24px;font-weight:600;color:var(--text-primary)}
@@ -1071,19 +1076,24 @@ function addSets(vol, m, n) {
   m.s.forEach(x => { const g = groupOf(x); if (seen[g]) return; seen[g] = 1; vol[g] = (vol[g] || 0) + n * 0.5; });
 }
 function volumeHtml() {
-  const st = weekStart(S.volWeek), en = new Date(st); en.setDate(en.getDate() + 7);
+  const avg = S.volMode === "avg4", div = avg ? 4 : 1;
+  let st = weekStart(S.volWeek), en = new Date(st); en.setDate(en.getDate() + 7);
+  if (avg) { en = new Date(); en.setHours(0, 0, 0, 0); en.setDate(en.getDate() + 1); st = new Date(en); st.setDate(st.getDate() - 28); }
   const vol = {}, unknown = new Set(); let count = 0;
   allEx(S.plan).forEach(e => { const m = musclesFor(e.id); if (m) m.p.forEach(x => { vol[groupOf(x)] = vol[groupOf(x)] || 0; }); });
   sorted().forEach(s => {
     const t = new Date(s.date); if (t < st || t >= en) return; count++;
     (s.entries || []).forEach(x => { const m = musclesFor(x.exId); if (m) addSets(vol, m, x.sets.length); else unknown.add(x.name); });
   });
+  if (avg) Object.keys(vol).forEach(k => { vol[k] = Math.round(vol[k] / div * 2) / 2; });
   const rows = Object.entries(vol).sort((a, b) => b[1] - a[1]);
   const top = Math.max(24, ...rows.map(r => r[1]));
   const last = new Date(en); last.setDate(last.getDate() - 1);
-  let h = '<section class="card vol"><div class="spread"><button class="btn sm ghost" data-act="volMove" data-dir="-1" aria-label="الأسبوع اللي قبل">→</button><div style="text-align:center"><h3 style="margin:0">الجولات الأسبوعية لكل عضلة</h3><span class="small muted">' +
-    esc(dateFmt(st.toISOString(), { day: "numeric", month: "short" })) + " – " + esc(dateFmt(last.toISOString(), { day: "numeric", month: "short" })) + " · " + count + " تمرين</span></div>" +
-    '<button class="btn sm ghost" data-act="volMove" data-dir="1" aria-label="الأسبوع اللي بعده"' + (S.volWeek >= 0 ? " disabled" : "") + ">←</button></div>";
+  const seg = '<div class="seg" role="group" aria-label="الفترة"><button data-act="volMode" data-v="week" aria-pressed="' + !avg + '">أسبوع</button><button data-act="volMode" data-v="avg4" aria-pressed="' + avg + '">متوسط ٤ أسابيع</button></div>';
+  const range = esc(dateFmt(st.toISOString(), { day: "numeric", month: "short" })) + " – " + esc(dateFmt(last.toISOString(), { day: "numeric", month: "short" })) + " · " + count + " تمرين";
+  let h = '<section class="card vol stack"><h3 style="margin:0">الجولات الأسبوعية لكل عضلة</h3>' + seg + (avg ? '<span class="small muted" style="text-align:center">' + range + "</span>" :
+    '<div class="spread"><button class="btn sm ghost" data-act="volMove" data-dir="-1" aria-label="الأسبوع اللي قبل">→</button><span class="small muted">' + range + "</span>" +
+    '<button class="btn sm ghost" data-act="volMove" data-dir="1" aria-label="الأسبوع اللي بعده"' + (S.volWeek >= 0 ? " disabled" : "") + ">←</button></div>");
   if (!rows.length) return h + '<p class="small muted" style="margin:0">ما فيه تمارين بعضلات محددة.</p></section>';
   h += '<div class="vrows">' + rows.map(([g, v]) => {
     const [lo, hi] = rangeOf(g), st2 = v < lo ? "low" : v > hi ? "high" : "ok";
@@ -1276,6 +1286,7 @@ async function applyProgram(key) {
   const pr = PROGRAMS.find(x => x.key === key); if (!pr) return;
   if (S.plan) await snapshotPlan("قبل تغيير البرنامج إلى: " + pr.title);
   const p = pr.plan(); p.title = pr.title; p.key = pr.key;
+  if (key !== "fl5") { p.cycleStart = new Date().toISOString(); p.cycleLen = 28; }
   PROFILE_KEYS.forEach(k => { if (S.plan && S.plan[k] != null) p[k] = S.plan[k]; });
   await putPlan(p); S.draft = null; S.dirty = false; S.progEdit = false;
 }
@@ -1594,6 +1605,7 @@ const TAB_OF = { coach: "more", workout: "home", prefs: "more" };
 function go(v) {
   if (!ROUTES.includes(v)) v = "home";
   if (v === "workout" && !S.active) v = "home";
+  if (v !== "more") S.profEdit = false;
   S.view = v; lsSet("gv.view", v);
   if (location.hash !== "#" + v) { try { location.hash = v; } catch (e) {} }
   render(); window.scrollTo(0, 0);
@@ -1621,7 +1633,7 @@ function render() {
   const dot = S.mode === "db" ? '<span class="dot on"></span>محفوظ في حسابك' : S.mode === "local" ? '<span class="dot local"></span>محفوظ في الجهاز' : '<span class="dot"></span>جاري التحميل';
   const tab = TAB_OF[S.view] || S.view;
   app.innerHTML =
-    '<header class="top">' + (S.view === "coach" || S.view === "prefs" ? '<button class="back" data-act="go" data-v="more">' + ICON.back + "المزيد</button>" : '<div class="brand">' + LOGO + '<div><h1>قوام</h1><small>QAWAM</small></div></div>') +
+    '<header class="top">' + (S.view === "workout" && S.active ? '<button class="back" data-act="go" data-v="home">' + ICON.back + "الرئيسية</button>" : S.view === "coach" || S.view === "prefs" ? '<button class="back" data-act="go" data-v="more">' + ICON.back + "المزيد</button>" : '<div class="brand">' + LOGO + '<div><h1>قوام</h1><small>QAWAM</small></div></div>') +
     '<div class="sync">' + dot + "</div></header>" +
     (S.ready && S.note ? '<div class="note err" role="alert">' + esc(S.note) + "</div>" : "") +
     (S.ready ? activeBar() : "") + body +
@@ -1631,6 +1643,7 @@ function render() {
     "</div></nav>" +
     ((S.view === "programs" && S.progEdit) || S.view === "more" ? '<div class="savebar" id="savebar"' + (S.dirty ? "" : " hidden") + '><span>التعديلات تنحفظ تلقائياً. أكمل أي خانة فاضية</span><button class="btn sm" data-act="revert">تراجع</button><button class="btn primary sm" data-act="savePlan">احفظ</button></div>' : "") +
     '<div id="restbox"></div>';
+  document.body.classList.toggle("in-workout", S.view === "workout" && !!S.active);
   renderRest(); renderOverlay();
   window.scrollTo(0, keepY);
 }
@@ -1642,6 +1655,20 @@ function noPlan() {
 }
 
 /* ---------- home ---------- */
+const DAY_MS = 864e5;
+function backupDue() {
+  if (S.mode !== "local" || !S.sessions.length) return false;
+  const now = Date.now(), snooze = lsGet("gv.backupSnooze") || 0;
+  if (now - snooze < 3 * DAY_MS) return false;
+  const last = lsGet("gv.lastBackup") || new Date(sorted()[0].date).getTime();
+  return now - last >= 14 * DAY_MS;
+}
+function backupCard() {
+  if (!backupDue()) return "";
+  const last = lsGet("gv.lastBackup");
+  return '<section class="card stack"><span class="eyebrow">نسخة احتياطية</span><p style="margin:0">' + (last ? "صار لك " + Math.floor((Date.now() - last) / DAY_MS) + " يوم بدون نسخة احتياطية." : "ما سويت نسخة احتياطية للحين.") +
+    ' سجلك محفوظ في الجوال بس، ولو انمسح يروح. اضغط، والصقها في الملاحظات.</p><div class="row"><button class="btn primary sm" data-act="exportCopy">انسخ النسخة الاحتياطية</button><button class="btn ghost sm" data-act="backupLater">بعدين</button></div></section>';
+}
 function viewHome() {
   const P = S.plan, hr = new Date().getHours();
   const name = P && P.uname ? "، " + esc(P.uname) : "";
@@ -1666,7 +1693,7 @@ function viewHome() {
       const hit = wk.some(s => { const t = new Date(s.date); t.setHours(0, 0, 0, 0); return +t === +d; });
       return '<div class="wd' + (hit ? " done" : td.includes(d.getDay()) ? " plan" : "") + (+d === +today ? " today" : "") + '"><span>' + WD[d.getDay()] + "</span><i>" + (hit ? "✓" : d.getDate()) + "</i></div>";
     }).join("") + "</div></section>";
-  h += cycleCard() + (pref("daily") ? dailyCard() : "");
+  h += backupCard() + cycleCard() + (pref("daily") ? dailyCard() : "");
   return h;
 }
 
@@ -1783,8 +1810,8 @@ function currentGroup(A) { const i = A.day.groups.findIndex(g => { const s = gro
 function demoHtml(ex) {
   if (!pref("demo")) return "";
   const own = photoGet(ex.id);
-  if (own) return '<button class="demo one" data-act="photo" data-ex="' + esc(ex.id) + '" aria-label="شرح التمرين"><img src="' + own + '" alt=""></button>';
-  if (STOCK.has(ex.id)) return '<button class="demo" data-act="photo" data-ex="' + esc(ex.id) + '" aria-label="شرح التمرين"><img src="' + stockSrc(ex.id, 0) + '" alt="بداية الحركة"><img src="' + stockSrc(ex.id, 1) + '" alt="نهاية الحركة"></button>';
+  if (own) return '<button class="demo one' + (history(ex.id).length >= 3 ? " mini" : "") + '" data-act="photo" data-ex="' + esc(ex.id) + '" aria-label="شرح التمرين"><img src="' + own + '" alt=""></button>';
+  if (STOCK.has(ex.id)) return '<button class="demo' + (history(ex.id).length >= 3 ? " mini" : "") + '" data-act="photo" data-ex="' + esc(ex.id) + '" aria-label="شرح التمرين"><img src="' + stockSrc(ex.id, 0) + '" alt="بداية الحركة"><img src="' + stockSrc(ex.id, 1) + '" alt="نهاية الحركة"></button>';
   return "";
 }
 const priPill = g => !pref("priority") ? "" : (groupCore(g) ? '<span class="pill pr">أساسي</span>' : '<span class="pill hold">ثانوي</span>');
@@ -1936,6 +1963,7 @@ function viewStats() {
   h += '<div class="tiles"><div class="tile"><b>' + list.length + '</b><span>كل التمارين</span></div><div class="tile"><b>' + kfmt(totalVol) + '</b><span>الحجم الكلي (كغ)</span></div><div class="tile"><b>' + prs.length + "</b><span>أرقام قياسية</span></div></div>";
   if (!list.length) return h + calendarHtml(list) + bodyHtml() + emptyState("إحصائياتك بتطلع هنا", "سجّل أول تمرين، وبعدها تشوف عدد تمارينك وحجمها وأرقامك القياسية وتطور كل تمرين.", '<button class="btn cta" data-act="go" data-v="home">ابدأ تمرين</button>');
   const b = periodBuckets(range);
+  h += volumeHtml();
   h += '<section class="card stack"><div class="sec-h"><h3>عدد التمارين</h3><span class="small muted">' + (range === "week" ? "آخر ٨ أسابيع" : "آخر ٦ شهور") + "</span></div>" +
     barChart(b.map(x => ({ label: x.label, v: x.ss.length, t: String(x.ss.length) })), "عدد التمارين") + "</section>";
   h += '<section class="card stack"><div class="sec-h"><h3>حجم التمرين الكلي</h3><span class="small muted">الوزن × العدات (كغ)</span></div>' +
@@ -1961,7 +1989,7 @@ function viewStats() {
   const shown = S.prAll ? prs : prs.slice(0, 6);
   h += '<section class="card stack"><div class="sec-h"><h3>أرقامك القياسية</h3>' + (prs.length > 6 ? '<button class="linkbtn" data-act="prAll">' + (S.prAll ? "أقل" : "عرض الكل (" + prs.length + ")") + "</button>" : "") + "</div><div>" +
     shown.map(p => '<div class="pr-row"><span class="ex-name">' + esc(p.name) + '</span><span class="v">' + fmt(p.best.w) + " كغ × " + p.best.r + '</span><span class="d">' + esc(dateFmt(p.best.date)) + '</span><span class="d" style="text-align:left">قوة تقديرية ' + fmt(p.e1) + " كغ</span></div>").join("") + "</div></section>";
-  h += volumeHtml() + bodyHtml();
+  h += bodyHtml();
   h += '<section class="card"><h3 style="margin-bottom:6px">سجل التمارين</h3><div>';
   list.slice().reverse().forEach(s => {
     const open = S.openSess === s.id;
@@ -1982,6 +2010,12 @@ function viewMore() {
   let h = '<section class="sec-h"><h2>المزيد</h2></section>';
   if (!S.plan) return h + noPlan();
   const td = Array.isArray(D.trainDays) ? D.trainDays : [];
+  const PH = { glp: "على الإبرة", taper: "يخفف الجرعة", after: "وقف الإبرة" };
+  if (D.bw > 0 && D.height > 0 && D.age > 0 && !S.profEdit) {
+    const bits = [fmt(D.bw) + " كغ", D.height + " سم", D.age + " سنة"].concat(D.phase && PH[D.phase] ? [PH[D.phase]] : []);
+    const goals = [D.goalFat ? "دهون " + D.goalFat + "٪" : "", D.goalWaist ? "خصر " + D.goalWaist + " سم" : "", "بروتين " + proteinTarget() + " غ"].filter(Boolean);
+    h += '<section class="card"><div class="profile-h" style="align-items:center"><div class="avatar">' + esc(ini) + '</div><div style="flex:1;min-width:0"><b>' + esc(D.uname || "ملفك الشخصي") + '</b><br><span class="small muted">' + esc(bits.join(" · ")) + "<br>الهدف: " + esc(goals.join(" · ")) + '</span></div><button class="btn sm ghost" data-act="profEdit">تعديل</button></div></section>';
+  } else
   h += '<section class="card stack"><div class="profile-h"><div class="avatar">' + esc(ini) + '</div><div><b>' + esc(D.uname || "ملفك الشخصي") + '</b><br><span class="small muted">' + (bmrV ? "معدل الحرق وأنت مرتاح ≈ " + bmrV + " سعرة/اليوم" : "أكمل بياناتك عشان تكون السعرات أدق") + "</span></div></div>" +
     '<div class="form-grid"><label class="full" for="unIn">اسمك<input id="unIn" data-pf="uname" value="' + esc(D.uname || "") + '" placeholder="اسمك للتحية"></label>' +
     '<label for="bwIn">الوزن (كغ)<input id="bwIn" type="text" inputmode="decimal" min="30" max="300" step="0.5" data-pf="bw" value="' + (D.bw || "") + '" placeholder="80"></label>' +
@@ -2003,7 +2037,7 @@ function viewMore() {
     '<button data-act="go" data-v="coach">' + ICON.coach + "<span>المدرب<br><small>اسأله عن تطورك، والتكنيك، وتعديل البرنامج</small></span>‹</button>" +
     '<button data-act="go" data-v="programs">' + ICON.prog2 + "<span>البرنامج والتمارين<br><small>عدّل الأيام والجولات والعدات</small></span>‹</button>" +
     '<button data-act="go" data-v="stats">' + ICON.stats + "<span>الوزن والقياسات<br><small>في إحصائياتي</small></span>‹</button></div></section>";
-  h += gymPhotosHtml();
+  if (canCloud()) h += gymPhotosHtml();
   h += '<section class="card stack"><h3>نسخة احتياطية</h3><p class="small muted">' + (S.mode === "db" ? "بياناتك محفوظة في حسابك. النسخة الاحتياطية للاحتياط فقط." : "بياناتك محفوظة في هالجهاز بس. انسخ نسخة احتياطية بين فترة وفترة.") + "</p>" +
     '<div class="row"><button class="btn sm" data-act="exportCopy">انسخ النسخة الاحتياطية</button></div>' +
     '<textarea class="inp" id="backup" aria-label="النسخة الاحتياطية" placeholder="الصق هنا نسخة احتياطية عشان تسترجعها">' + esc(S.exportText) + "</textarea>" +
@@ -2357,6 +2391,8 @@ document.addEventListener("click", async e => {
     }
     case "sheetTab": flushNote(); S.sheetTab = b.dataset.v; renderOverlay(); break;
     case "genTech": genTech(b.dataset.ex); break;
+    case "volMode": S.volMode = b.dataset.v; render(); break;
+    case "profEdit": S.profEdit = true; render(); break;
     case "volMove": S.volWeek = Math.min(0, S.volWeek + +b.dataset.dir); render(); break;
     case "bodyForm": S.bodyForm = !S.bodyForm; render(); break;
     case "bodyMore": S.bodyMore = true; render(); break;
@@ -2427,9 +2463,15 @@ document.addEventListener("click", async e => {
       const txt = JSON.stringify({ app: "iron-log", version: 1, exportedAt: new Date().toISOString(), plan: S.plan, sessions: S.sessions, photos: photoAll() });
       S.exportText = txt;
       const ta = document.getElementById("backup"); if (ta) ta.value = txt;
-      try { await navigator.clipboard.writeText(txt); toast("انسخت. الصقها في الملاحظات واحفظها."); }
-      catch (x) { if (ta) { ta.focus(); ta.select(); } toast("ما قدرت أنسخ تلقائياً. النص محدد، انسخه بنفسك."); }
+      try { await navigator.clipboard.writeText(txt); lsSet("gv.lastBackup", Date.now()); toast("انسخت. الصقها في الملاحظات واحفظها."); if (S.view === "home") render(); }
+      catch (x) {
+        if (!ta) { go("more"); setTimeout(() => { const t2 = document.getElementById("backup"); if (t2) { t2.scrollIntoView({ block: "center" }); t2.focus(); t2.select(); } }, 60); }
+        else { ta.focus(); ta.select(); }
+        lsSet("gv.lastBackup", Date.now()); toast("ما قدرت أنسخ تلقائياً. النص محدد، انسخه بنفسك.");
+      }
       break;
+    }
+    case "backupLater": { lsSet("gv.backupSnooze", Date.now()); render(); break;
     }
     case "importRun": {
       if (prevArmed !== "import") { S.armed = "import"; render(); break; }
