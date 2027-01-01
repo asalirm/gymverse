@@ -191,6 +191,7 @@ input,select,textarea{font:inherit;color:var(--text-primary)}
 .demo{width:100%;aspect-ratio:2.2/1;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--surface-elevated);display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:0}
 .demo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75)}
 .demo.one{grid-template-columns:1fr}
+.demo.s1{background:#fff}.demo.s1 img{object-fit:contain;filter:none}
 
 /* workout */
 .wbar{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -656,7 +657,8 @@ function photoSet(id, data) {
   catch (e) { toast("ما فيه مساحة كافية للصورة. احذف صور ما تحتاجها."); return false; }
 }
 function photoAll() { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("gv.img.") === 0) o[k.slice(7)] = localStorage.getItem(k); } } catch (e) {} return o; }
-const STOCK = new Set(["pu-pecdeck","ab-cablecrunch","ab-legraise","fa-wristcurl","fa-revcurl","lg-lcurl","pu-ohext","kb-swing-ru","kb-swing-us","kb-lunge","kb-row","kb-thruster","pu-incline","pu-lateral","pu-chest","pu-reardelt","pu-ohp","pu-shrug","pu-tripress","pu-pushdown","pl-pulldown","pl-cablecurl","pl-cablerow","pl-hammer","pl-machrow","pl-curlmach","pl-straightarm","pl-backext","lg-press","lg-calf","lg-hack","lg-curl","lg-rdl","lg-ext","lg-thrust","lg-adduct"]);
+const STOCK1 = new Set(["pl-bayes"]); // one picture instead of a start/end pair
+const STOCK = new Set(["pl-bayes","pu-pecdeck","ab-cablecrunch","ab-legraise","fa-wristcurl","fa-revcurl","lg-lcurl","pu-ohext","kb-swing-ru","kb-swing-us","kb-lunge","kb-row","kb-thruster","pu-incline","pu-lateral","pu-chest","pu-reardelt","pu-ohp","pu-shrug","pu-tripress","pu-pushdown","pl-pulldown","pl-cablecurl","pl-cablerow","pl-hammer","pl-machrow","pl-curlmach","pl-straightarm","pl-backext","lg-press","lg-calf","lg-hack","lg-curl","lg-rdl","lg-ext","lg-thrust","lg-adduct"]);
 const stockSrc = (id, n) => STOCK.has(id) ? "img/" + id + "-" + n + ".jpg" : "";
 function thumb(ex, mark, asSpan) {
   const src = photoGet(ex.id) || stockSrc(ex.id, 0), tag = asSpan ? "span" : "button";
@@ -1841,6 +1843,7 @@ function demoHtml(ex) {
   if (!pref("demo")) return "";
   const own = photoGet(ex.id);
   if (own) return '<button class="demo one' + (history(ex.id).length >= 3 ? " mini" : "") + '" data-act="photo" data-ex="' + esc(ex.id) + '" aria-label="شرح التمرين"><img src="' + own + '" alt=""></button>';
+  if (STOCK1.has(ex.id)) return '<button class="demo one s1' + (history(ex.id).length >= 3 ? " mini" : "") + '" data-act="photo" data-ex="' + esc(ex.id) + '" aria-label="شرح التمرين"><img src="' + stockSrc(ex.id, 0) + '" alt=""></button>';
   if (STOCK.has(ex.id)) return '<button class="demo' + (history(ex.id).length >= 3 ? " mini" : "") + '" data-act="photo" data-ex="' + esc(ex.id) + '" aria-label="شرح التمرين"><img src="' + stockSrc(ex.id, 0) + '" alt="بداية الحركة"><img src="' + stockSrc(ex.id, 1) + '" alt="نهاية الحركة"></button>';
   return "";
 }
@@ -2103,7 +2106,7 @@ function renderOverlay() {
     const id = S.photoView, src = photoGet(id), stock = STOCK.has(id), tab = S.sheetTab || "how";
     loadTech(id);
     const ex = exLookup(id) || libEx.get(id);
-    const imgs = stock ? '<div class="stock"><figure><img class="viewer-img" src="' + stockSrc(id, 0) + '" alt=""><figcaption>البداية</figcaption></figure><figure><img class="viewer-img" src="' + stockSrc(id, 1) + '" alt=""><figcaption>النهاية</figcaption></figure></div>' : "";
+    const imgs = STOCK1.has(id) ? '<img class="viewer-img" src="' + stockSrc(id, 0) + '" alt="">' : stock ? '<div class="stock"><figure><img class="viewer-img" src="' + stockSrc(id, 0) + '" alt=""><figcaption>البداية</figcaption></figure><figure><img class="viewer-img" src="' + stockSrc(id, 1) + '" alt=""><figcaption>النهاية</figcaption></figure></div>' : "";
     const tabs = [["how", "طريقة الأداء"], ["muscles", "العضلات"], ["progress", "أوزاني"], ["machine", "الجهاز"]];
     let body = "";
     if (tab === "how") body = (imgs || (src ? '<img class="viewer-img" src="' + src + '" alt="صورة جهاز ناديك">' : "")) + techHtml(id) +
@@ -2542,7 +2545,7 @@ boot();
 </script>
 
 <script>
-window.QAWAM_VERSION = "7e44392817";
+window.QAWAM_VERSION = "e6c30251e1";
 if ("serviceWorker" in navigator) addEventListener("load", () => {
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 });

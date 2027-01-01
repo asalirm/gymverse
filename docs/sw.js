@@ -1,5 +1,5 @@
 // Offline support for QAWAM. Generated into docs/sw.js by scripts/build-pwa.mjs.
-const CACHE = "qawam-262af1a07c";
+const CACHE = "qawam-c44f259eea";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 // Exercise photos (img/) are cached on first view by the fetch handler below.
 
