@@ -1305,7 +1305,7 @@ const LOGO = '<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" he
 const sessVol = s => (s.entries || []).reduce((a, en) => a + en.sets.reduce((b, x) => b + x.w * x.r, 0), 0);
 const sessSets = s => (s.entries || []).reduce((a, e) => a + e.sets.length, 0);
 const kfmt = v => (v >= 10000 ? fmt(v / 1000) + "k" : String(Math.round(v)));
-const target = () => (S.plan && Array.isArray(S.plan.trainDays) && S.plan.trainDays.length) || (S.plan ? Math.max(1, S.plan.days.length) : 3);
+const target = () => (S.plan && Array.isArray(S.plan.trainDays) && S.plan.trainDays.length) || (S.plan ? Math.max(1, S.plan.days.filter(d => !isOptional(d)).length) : 3);
 function estMinutes(day, coreOnly) {
   const rest = (S.plan && S.plan.rest) || 90;
   return Math.round(day.groups.filter(g => !coreOnly || groupCore(g)).reduce((a, g) => { const ex = coreOnly ? g.ex.filter(e => priOf(e) === "core") : g.ex; return a + Math.max(...ex.map(e => e.sets)) * (ex.length * 50 + (g.rest || rest)); }, 0) / 60);
@@ -1676,13 +1676,13 @@ function viewHome() {
   if (!P || !P.days.length) return h + noPlan();
   h += updateCard();
   if (!S.active) {
-    const nd = nextDay(), day = P.days.find(d => d.id === S.pickDay) || nd;
+    const nd = nextDay(), day = P.days.find(d => d.id === S.pickDay && !isOptional(d)) || nd;
     const n = day.groups.reduce((a, g) => a + g.ex.length, 0), hasExtra = pref("priority") && day.groups.some(g => g.ex.some(e => priOf(e) === "extra"));
     h += '<section class="card stack today-card"><span class="eyebrow">' + (day.id !== nd.id ? "اخترت" : "تمرينك الجاي") + "</span><h2>" + esc(day.name) + "</h2>" +
       '<div class="small muted">' + n + " تمارين · حوالي " + estMinutes(day) + " دقيقة</div>" +
       '<button class="btn cta big" data-act="start" data-id="' + esc(day.id) + '">ابدأ التمرين</button>' +
       (hasExtra ? '<button class="btn" data-act="startCore" data-id="' + esc(day.id) + '">وقتي ضيق: الأساسي بس · ~' + estMinutes(day, true) + " د</button>" : "") +
-      '<div class="chips" role="group" aria-label="يوم ثاني">' + P.days.map(d => '<button class="chip" data-act="pickDay" data-id="' + esc(d.id) + '" aria-pressed="' + (d.id === day.id) + '">' + esc(d.name) + (isOptional(d) ? " · اختياري" : "") + "</button>").join("") + "</div></section>";
+      '<div class="chips" role="group" aria-label="يوم ثاني">' + P.days.filter(d => !isOptional(d)).map(d => '<button class="chip" data-act="pickDay" data-id="' + esc(d.id) + '" aria-pressed="' + (d.id === day.id) + '">' + esc(d.name) + (isOptional(d) ? " · اختياري" : "") + "</button>").join("") + "</div></section>";
   }
   // this week, one glance
   const ws = weekStart(0), we = new Date(ws), td = Array.isArray(P.trainDays) ? P.trainDays : []; we.setDate(we.getDate() + 7);
@@ -1742,16 +1742,18 @@ function viewPrograms() {
   let h = '<section class="sec-h"><h2>البرامج</h2></section>' + updateCard();
   if (!P || !P.days.length) h += noPlan();
   else {
-    h += '<section class="card stack"><div class="spread"><div><span class="eyebrow">برنامجك الحالي</span><h3 style="font-size:19px">' + esc(P.title || "برنامجي") + '</h3><span class="small muted">' + P.days.length + " أيام بالدورة · راحة " + (P.rest || 90) + " ث بين السوبر ستات</span></div>" +
+    h += '<section class="card stack"><div class="spread"><div><span class="eyebrow">برنامجك الحالي</span><h3 style="font-size:19px">' + esc(P.title || "برنامجي") + '</h3><span class="small muted">' + P.days.filter(d => !isOptional(d)).length + " أيام بالدورة · راحة " + (P.rest || 90) + " ث بين السوبر ستات</span></div>" +
       '<button class="btn sm" data-act="progEdit">' + ICON.pin + "تعديل</button></div>" +
-      P.days.map(d => {
+      P.days.filter(d => !isOptional(d)).map(d => {
         const last = lastOfDay(d.id);
         return '<div class="pday"><div class="spread"><b>' + esc(d.name) + '</b><span class="small muted">' + (last ? "آخر مرة " + esc(dateFmt(last.date, { day: "numeric", month: "short" })) : "ما تمرنته قبل") + " · ~" + estMinutes(d) + " د</span></div>" +
           '<ul class="exlist">' + d.groups.map((g, gi) => g.ex.map((e, ei) => '<li><span class="k">' + (gi + 1) + (g.ex.length > 1 ? LETTERS[ei] : "") + '</span><span class="n">' + esc(arName(e.id, e.name)) + (pref("priority") && priOf(e) === "extra" ? ' <span class="pill hold">ثانوي</span>' : "") + '</span><span class="s num">' + e.sets + "×" + rng(e) + "</span></li>").join("")).join("") + "</ul>" +
           '<button class="btn primary sm" data-act="start" data-id="' + esc(d.id) + '"' + (S.active ? " disabled" : "") + ">ابدأ " + esc(d.name) + "</button></div>";
       }).join("") + "</section>";
   }
-  if (P && P.days.length && !P.days.some(d => d.id === "kb")) h += '<section class="card stack"><span class="eyebrow">يوم إضافي</span><b>كتل بيل · دائرة</b><p class="small muted">٧ تمارين ورا بعض (سوينق روسي وأمريكي، لونجز، تجديف، جوبلت برس، ثرستر، أراوند ذا ورلد) × ٣ دورات، وبعدها كارديو إلزامي. يوم اختياري: ما يدخل في دورة أيامك، تختاره من الرئيسية متى ما بغيت.</p><div><button class="btn primary sm" data-act="addKB">أضفه لبرنامجي</button></div></section>';
+  const kb = P && P.days.find(d => d.id === "kb");
+  if (P && P.days.length && (!kb || isOptional(kb))) { const kl = kb && lastOfDay("kb");
+    h += '<section class="card stack"><div class="spread"><span class="eyebrow">تمرين إضافي · مو من برنامجك</span><span class="small muted">' + (kl ? "آخر مرة " + esc(dateFmt(kl.date, { day: "numeric", month: "short" })) : "ما تمرنته قبل") + '</span></div><b>كتل بيل · دائرة</b><p class="small muted">٧ تمارين ورا بعض (سوينق روسي وأمريكي، لونجز، تجديف، جوبلت برس، ثرستر، أراوند ذا ورلد) × ٣ دورات، وبعدها كارديو. ما يطلع في الرئيسية ولا يدخل في دورة أيامك، تبدأه من هنا متى ما بغيت.</p><div><button class="btn primary sm" data-act="startKB"' + (S.active ? " disabled" : "") + '>ابدأ الكتل بيل</button></div></section>'; }
   if (P && P.days.length && pref("priority")) h += '<section class="card stack"><div class="row"><span class="pill pr">أساسي</span><span class="pill hold">ثانوي</span></div><p class="small muted">' + PRI_WHY + "</p></section>";
   h += '<section class="stack"><h3>برامج جاهزة</h3>' + PROGRAMS.map(pr => {
     const cur = P && P.key === pr.key, armed = S.armed === "prog:" + pr.key;
@@ -2443,6 +2445,14 @@ document.addEventListener("click", async e => {
     case "addToG": D.days[d].groups[g].ex.push(newEx()); markDirty(); render(); break;
     case "mvD": { const j = d + +b.dataset.dir; if (j >= 0 && j < D.days.length) { [D.days[d], D.days[j]] = [D.days[j], D.days[d]]; markDirty(); } render(); break; }
     case "cardioReq": D.days[d].cardioRequired = !D.days[d].cardioRequired; markDirty(); render(); break;
+    case "startKB": {
+      if (!S.plan || S.active) break;
+      if (!S.plan.days.some(x => x.id === "kb")) {
+        const P = clone(S.plan); P.days.push(Object.assign(clone(KB_DAY), { optional: true }));
+        try { await putPlan(P); } catch (x) { writeErr(x); break; }
+      }
+      startWorkout("kb"); break;
+    }
     case "addKB": {
       if (!S.plan) break;
       const P = clone(S.plan); if (P.days.some(x => x.id === "kb")) break;
