@@ -472,8 +472,8 @@ const TEMPLATE = { rest: 90, days: [
     { id: "pu1", ex: [E("pu-incline", "Plate Loaded Incline Chest Press Machine", 3, 8, 10, 5, C), E("pu-reardelt", "Rear Delt Machine", 3, 10, 12, 5, C)] },
     { id: "pu2", ex: [E("pu-ohp", "Selector Overhead Press Machine, Wide", 3, 8, 10, 5, C), E("pu-shrug", "Standing Dumbbell Shrugs", 3, 10, 12, 2, C)] },
     { id: "pu3", ex: [E("pu-chest", "Selector Chest Press Machine", 3, 10, 12, 5, C), E("pu-pushdown", "Standing Cable Tricep Pushdown, Straight Bar", 3, 10, 12, 2.5, C)] },
-    { id: "pu4", ex: [E("pu-ohext", "Cable Rope Overhead Triceps Extension", 3, 10, 12, 2.5, C), E("pu-lateral", "Single Arm Cable Lateral Raise", 3, 10, 12, 2.5, C)] },
-    { id: "pu5", ex: [E("ab-cablecrunch", "Cable Crunch", 2, 12, 15, 2.5, X)] } ] },
+    { id: "pu4", ex: [E("pu-ohext", "Cable Rope Overhead Triceps Extension", 3, 10, 12, 2.5, C), E("pu-lateral", "Single Arm Cable Lateral Raise", 4, 10, 12, 2.5, C)] },
+    { id: "pu5", ex: [E("pu-pecdeck", "Pec Deck Machine", 3, 10, 15, 5, C), E("ab-cablecrunch", "Cable Crunch", 2, 12, 15, 2.5, X)] } ] },
   { id: "pull", name: "ظهر · باي", groups: [
     { id: "pl1", ex: [E("pl-pulldown", "Selector Lat Pulldown, Wide Grip", 3, 8, 10, 5, C), E("pl-cablecurl", "Standing Cable Bicep Curl, Straight Bar", 3, 10, 12, 2.5, C)] },
     { id: "pl2", ex: [E("pl-cablerow", "Seated Cable Row, Close Grip (V-Bar)", 3, 8, 10, 5, C), E("pl-hammer", "Dumbbell Hammer Curl", 3, 10, 12, 2, C)] },
@@ -650,7 +650,7 @@ function photoSet(id, data) {
   catch (e) { toast("ما فيه مساحة كافية للصورة. احذف صور ما تحتاجها."); return false; }
 }
 function photoAll() { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("gv.img.") === 0) o[k.slice(7)] = localStorage.getItem(k); } } catch (e) {} return o; }
-const STOCK = new Set(["ab-cablecrunch","ab-legraise","fa-wristcurl","fa-revcurl","lg-lcurl","pu-ohext","kb-swing-ru","kb-swing-us","kb-lunge","kb-row","kb-thruster","pu-incline","pu-lateral","pu-chest","pu-reardelt","pu-ohp","pu-shrug","pu-tripress","pu-pushdown","pl-pulldown","pl-cablecurl","pl-cablerow","pl-hammer","pl-machrow","pl-curlmach","pl-straightarm","pl-backext","lg-press","lg-calf","lg-hack","lg-curl","lg-rdl","lg-ext","lg-thrust","lg-adduct"]);
+const STOCK = new Set(["pu-pecdeck","ab-cablecrunch","ab-legraise","fa-wristcurl","fa-revcurl","lg-lcurl","pu-ohext","kb-swing-ru","kb-swing-us","kb-lunge","kb-row","kb-thruster","pu-incline","pu-lateral","pu-chest","pu-reardelt","pu-ohp","pu-shrug","pu-tripress","pu-pushdown","pl-pulldown","pl-cablecurl","pl-cablerow","pl-hammer","pl-machrow","pl-curlmach","pl-straightarm","pl-backext","lg-press","lg-calf","lg-hack","lg-curl","lg-rdl","lg-ext","lg-thrust","lg-adduct"]);
 const stockSrc = (id, n) => STOCK.has(id) ? "img/" + id + "-" + n + ".jpg" : "";
 function thumb(ex, mark, asSpan) {
   const src = photoGet(ex.id) || stockSrc(ex.id, 0), tag = asSpan ? "span" : "button";
@@ -681,6 +681,7 @@ function pickPhoto(id) { photoTarget = id; const inp = document.getElementById("
 /* ---------- technique notes (Arabic) for the template exercises ---------- */
 const T = (steps, tips, avoid) => ({ steps, tips, avoid });
 const TECH = {
+  "pu-pecdeck": T(["اضبط المقعد بحيث تكون المقابض على مستوى منتصف صدرك.", "ظهرك على المسند، وكوعك منحني شوي وثابت.", "ضم ذراعك لقدام بقوس لين تتقابل المقابض، واعصر صدرك ثانية.", "ارجع ببطء لين تحس بتمدد في الصدر، بدون ما يروح كتفك لورا."], ["التمدد في الرجعة هو أهم جزء، فلا تقصّر المدى.", "فكّر إنك تضم بالكوع مو بالكف."], ["ثني وفرد الكوع كأنه ضغط.", "الرجوع بسرعة أو أبعد من مرونة كتفك."]),
   "ab-cablecrunch": T(["اركع قدام الجهاز، وامسك الحبل جنب راسك.", "ثبّت وركك، ولف ظهرك لتحت كأنك تقرّب صدرك من ركبتك.", "ارجع ببطء لين تتمدد البطن."], ["الحركة من البطن، مو من الذراع أو الورك.", "ازفر وأنت نازل."], ["الجلوس على الكعبين وتحريك الورك.", "السحب بالذراع."]),
   "ab-legraise": T(["تعلّق على البار وذراعك مفرودة.", "ارفع رجولك (أو ركبتك إذا صعبة) لين فوق مستوى الورك.", "نزّل ببطء بدون ما تتمرجح."], ["إذا ثقيلة عليك، ارفع ركبتك وهي مثنية.", "لف الحوض لقدام فوق عشان تشتغل البطن مو الورك."], ["التمرجح.", "النزول بسرعة."]),
   "fa-wristcurl": T(["اجلس وساعدك على فخذك، وكفك لفوق، والرسغ برا الركبة.", "نزّل الدمبل لتحت بالرسغ لين آخر مدى.", "ارفعه بالرسغ بس لين فوق."], ["وزن خفيف وعدات كثيرة.", "خل الساعد ثابت على فخذك."], ["رفع الساعد عن الفخذ.", "المدى القصير."]),
@@ -723,6 +724,7 @@ const TECH = {
 /* ---------- target muscles (primary / supporting) ---------- */
 const MU = (p, s) => ({ p, s });
 const MUSCLES = {
+  "pu-pecdeck": MU(["الصدر"], ["مقدمة الكتف"]),
   "ab-cablecrunch": MU(["البطن (الجذع)"], []),
   "ab-legraise": MU(["البطن (الجذع)"], ["الساعد (القبضة)"]),
   "fa-wristcurl": MU(["الساعد"], []),
@@ -1171,6 +1173,7 @@ function bmr() {
 
 /* ---------- Arabic exercise names ---------- */
 const AR = {
+  "pu-pecdeck": "فراشة صدر بالجهاز (بيك ديك)",
   "ab-cablecrunch": "كرنش بالكيبل", "ab-legraise": "رفع الرجلين معلّق", "fa-wristcurl": "ساعد بالدمبل (رسغ لفوق)", "fa-revcurl": "باي عكسي بالدمبل",
   "lg-lcurl": "رفرفة خلفية منبطح",
   "pu-ohext": "تراي فوق الراس بالحبل",
@@ -1245,7 +1248,7 @@ function cycleCard() {
     '<div class="row"><button class="btn sm" data-act="go" data-v="stats">سجّل القياسات</button>' + (S.sample ? '<button class="btn sm primary" data-act="coachAsk" data-t="قيّم المرحلة: قارن قياساتي ووزني وقوتي من بدايتها لليوم، وقل لي وش أعدل.">قيّم المرحلة مع المدرب</button>' : "") +
     '<button class="btn ghost sm" data-act="cycleRestart">ابدأ مرحلة جديدة</button></div></section>';
   const wk = Math.ceil(day / 7), wks = Math.round(len / 7);
-  return '<section class="card stack"><div class="spread"><span class="eyebrow">البرنامج ثابت · الأسبوع ' + wk + " من " + wks + '</span><span class="small muted num">' + day + " / " + len + "</span></div>" + bar(day, len) +
+  return '<section class="card stack"><div class="spread"><span class="eyebrow">الأسبوع ' + wk + " من " + wks + " · المراجعة الجاية بعد " + Math.max(0, len - day + 1) + ' يوم</span><span class="small muted num">' + day + " / " + len + "</span></div>" + bar(day, len) +
     '<p class="small muted">' + (day <= 7 ? "الأسبوع الأول: خل ٣ عدات في الخزان وركّز على الأداء." : day <= len - 7 ? "خل عدة أو عدتين في الخزان، وزد الوزن لما توصل أعلى العدات." : "آخر أسبوع: حافظ على الأوزان، وجهّز قياساتك للتقييم.") + "</p></section>";
 }
 
@@ -1311,7 +1314,7 @@ const kfmt = v => (v >= 10000 ? fmt(v / 1000) + "k" : String(Math.round(v)));
 const target = () => (S.plan && Array.isArray(S.plan.trainDays) && S.plan.trainDays.length) || (S.plan ? Math.max(1, S.plan.days.length) : 3);
 function estMinutes(day, coreOnly) {
   const rest = (S.plan && S.plan.rest) || 90;
-  return Math.round(day.groups.filter(g => !coreOnly || groupCore(g)).reduce((a, g) => a + Math.max(...g.ex.map(e => e.sets)) * (g.ex.length * 50 + (g.rest || rest)), 0) / 60);
+  return Math.round(day.groups.filter(g => !coreOnly || groupCore(g)).reduce((a, g) => { const ex = coreOnly ? g.ex.filter(e => priOf(e) === "core") : g.ex; return a + Math.max(...ex.map(e => e.sets)) * (ex.length * 50 + (g.rest || rest)); }, 0) / 60);
 }
 function dayFocus(day) {
   const set = []; day.groups.forEach(g => g.ex.forEach(e => { const m = musclesFor(e.id); if (m) m.p.forEach(x => { const gg = groupOf(x); if (!set.includes(gg)) set.push(gg); }); }));
@@ -1406,12 +1409,12 @@ function needsReorder(d) {
   const mine = d.groups.flatMap(g => g.ex.map(e => e.id)).sort().join(), want = t.groups.flatMap(g => g.ex.map(e => e.id)).sort().join();
   return mine === want && (order(d) !== order(t) || d.groups.some(g => g.ex.some(e => !e.pri)));
 }
-const UPD_VER = 8;
+const UPD_VER = 9;
 const OLD_PUSH = ["pu-incline", "pu-reardelt", "pu-lateral", "pu-pushdown", "pu-ohp", "pu-shrug", "pu-chest", "pu-tripress"];
 const pushV4 = d => d.id === "push" && d.groups.some(g => g.ex.some(e => e.id === "pu-tripress")) && !d.groups.some(g => g.ex.some(e => e.id === "pu-ohext")) &&
   d.groups.flatMap(g => g.ex.map(e => e.id)).every(id => OLD_PUSH.includes(id)) && d.groups.flatMap(g => g.ex).length === 8;
 const ALIAS = { "lg-curl": "lg-lcurl", "pu-tripress": "pu-ohext" };
-const layoutOf = d => d.groups.map(g => g.ex.map(e => ALIAS[e.id] || e.id).join("+")).join("|");
+const layoutOf = d => d.groups.map(g => g.ex.map(e => ALIAS[e.id] || e.id).filter(id => id !== "pu-pecdeck").join("+")).filter(Boolean).join("|");
 function needsLayout(d) { const t = TEMPLATE.days.find(x => x.id === d.id); return !!t && layoutOf(d) !== layoutOf(t); }
 function planUpdate(P) {
   if (!P || (P.updDismissed || 0) >= UPD_VER) return null;
@@ -1419,7 +1422,10 @@ function planUpdate(P) {
   if (P.key === "fl5" && !P.simple) changes.push("برنامج الـ ٥ أيام صار أبسط: ٣ بلوكات في اليوم بدل ٤.");
   const tri = days.some(d => d.id === "push" && d.groups.some(g => g.ex.some(e => e.id === "pu-tripress")));
   if (tri) changes.push("Overhead Cable Triceps Extension بدال Triceps Press Machine، بنفس جولاتك (الرأس الطويل للتراي يتمدد بس والذراع فوق الراس).");
-  if (P.key !== "fl5" && (!P.cycleStart || P.cycleLen !== 56)) changes.push("نثبّت البرنامج ٨ أسابيع من اليوم، وبعدها نقيّم بالأرقام.");
+  const push = days.find(d => d.id === "push");
+  if (push && !push.groups.some(g => g.ex.some(e => e.id === "pu-pecdeck"))) changes.push("Pec Deck في آخر يوم الصدر مع الـ Cable Crunch: يشغّل الصدر وهو ممدود بدون ما يتعب التراي.");
+  if (push && push.groups.some(g => g.ex.some(e => e.id === "pu-lateral" && e.sets < 4))) changes.push("Lateral Raise ٤ جولات بدل ٣: الكتف الجانبي هو اللي يعطي العرض.");
+  if (P.key !== "fl5" && (!P.cycleStart || P.cycleLen !== 28)) changes.push("نراجع البرنامج كل ٤ أسابيع بالأرقام. والجولات والأوزان تعدّلها أي وقت.");
   if (days.some(needsLayout)) changes.push("نرجع لترتيب التمارين الأول (نوفمبر)، وكل سوبر ست فيه عضلتين مختلفتين، مع Lying Leg Curl.");
   if (days.some(d => needsLayout(d) && d.id !== "kb")) changes.push("بلوك قصير في آخر كل يوم للعضلات الصغيرة: كرنش للبطن، وتمرينين للساعد، ورفع الرجلين. تقدر تتخطاه إذا وقتك ضيق.");
   return changes.length ? changes : null;
@@ -1428,7 +1434,7 @@ async function applyPlanUpdate() {
   await snapshotPlan("قبل تحديث البرنامج");
   if (S.plan.days.some(d => d.id === "push" && d.groups.some(g => g.ex.some(e => e.id === "pu-tripress")))) await swapExercise("pu-tripress", "pu-ohext", "قبل تبديل Triceps Press");
   const P = clone(S.plan);
-  if (P.key !== "fl5" && (!P.cycleStart || P.cycleLen !== 56)) { P.cycleStart = new Date().toISOString(); P.cycleLen = 56; }
+  if (P.key !== "fl5" && (!P.cycleStart || P.cycleLen !== 28)) { if (!P.cycleStart) P.cycleStart = new Date().toISOString(); P.cycleLen = 28; }
   if (P.key === "fl5" && !P.simple) { const nu = fatLossPlan(); P.days = nu.days; P.simple = nu.simple; }
   P.days.forEach(d => {
     if (OLD_NAMES[d.id] && OLD_NAMES[d.id].includes(d.name)) d.name = TEMPLATE.days.find(x => x.id === d.id).name;
@@ -1439,6 +1445,15 @@ async function applyPlanUpdate() {
       return old ? Object.assign(old.id === e.id ? old : Object.assign(clone(e), { sets: old.sets, min: old.min, max: old.max }), { pri: e.pri }) : clone(e);
     }) }));
   });
+  // pec deck and the extra lateral-raise set, keeping everything else as it is
+  const push = P.days.find(d => d.id === "push");
+  if (push) {
+    if (!push.groups.some(g => g.ex.some(e => e.id === "pu-pecdeck"))) {
+      const pec = clone(libEx.get("pu-pecdeck")), last = push.groups.find(g => g.ex.some(e => e.id === "ab-cablecrunch"));
+      if (last) last.ex.unshift(pec); else push.groups.push({ id: "pu5", ex: [pec] });
+    }
+    push.groups.forEach(g => g.ex.forEach(e => { if (e.id === "pu-lateral" && e.sets < 4) e.sets = 4; }));
+  }
   if (P.title === "٣ أيام · سوبر ست") P.title = "بوش بول ليج · سوبر ست";
   await putPlan(P); S.draft = null; S.dirty = false;
 }
@@ -1652,7 +1667,7 @@ function viewHome() {
   h += updateCard();
   if (!S.active) {
     const nd = nextDay(), day = P.days.find(d => d.id === S.pickDay) || nd;
-    const n = day.groups.reduce((a, g) => a + g.ex.length, 0), hasExtra = pref("priority") && day.groups.some(g => !groupCore(g));
+    const n = day.groups.reduce((a, g) => a + g.ex.length, 0), hasExtra = pref("priority") && day.groups.some(g => g.ex.some(e => priOf(e) === "extra"));
     h += '<section class="card stack today-card"><span class="eyebrow">' + (day.id !== nd.id ? "اخترت" : "تمرينك الجاي") + "</span><h2>" + esc(day.name) + "</h2>" +
       '<div class="small muted">' + n + " تمارين · حوالي " + estMinutes(day) + " دقيقة</div>" +
       '<button class="btn cta big" data-act="start" data-id="' + esc(day.id) + '">ابدأ التمرين</button>' +
@@ -2464,7 +2479,7 @@ boot();
 </script>
 
 <script>
-window.QAWAM_VERSION = "4e03214818";
+window.QAWAM_VERSION = "b01284d8d0";
 if ("serviceWorker" in navigator) addEventListener("load", () => {
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 });
